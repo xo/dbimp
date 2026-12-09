@@ -38,8 +38,8 @@ func TestClassOf(t *testing.T) {
 		"any":           classNone,
 		"":              classNone,
 	} {
-		if got := classOf(typ); got != want {
-			t.Errorf("classOf(%q) = %d, want %d", typ, got, want)
+		if got := dbimp.AffinityOf(typ); got != want {
+			t.Errorf("AffinityOf(%q) = %d, want %d", typ, got, want)
 		}
 	}
 }

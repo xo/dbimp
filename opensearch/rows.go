@@ -208,12 +208,6 @@ func (r *rows) setBody(body io.ReadCloser) {
 	r.arr = nil
 }
 
-// open reads the first page up to its first row. An error here comes before
-// any row, so it does not wrap dbimp.ErrIncomplete (D107).
-func (r *rows) open() error {
-	return r.beginPage()
-}
-
 // skipPage reads the rest of the current page, and returns its cursor, or ""
 // if it has none or the read passed maxSkip or failed. The read ends after
 // stopTimeout, which closes the body, so a server that stops sending cannot

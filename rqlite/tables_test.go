@@ -3,6 +3,7 @@ package rqlite //nolint:testpackage // The tables read the types of the driver, 
 import (
 	"testing"
 
+	"github.com/xo/dbimp"
 	"github.com/xo/dbimp/dbimptest"
 )
 
@@ -15,7 +16,7 @@ const doc = "../docs/RQLITE.md"
 func TestTables(t *testing.T) {
 	t.Parallel()
 	row := func(name, goType string) dbimptest.TypeRow {
-		r := &rows{types: []string{name}, classes: []class{classOf(name)}}
+		r := &rows{types: []string{name}, classes: []class{dbimp.AffinityOf(name)}}
 		nullable, _ := r.ColumnTypeNullable(0)
 		return dbimptest.TypeRow{Wire: name, Go: goType, ScanType: r.ColumnTypeScanType(0).String(), DatabaseType: r.ColumnTypeDatabaseTypeName(0), Nullable: nullable}
 	}

@@ -168,7 +168,9 @@ func (c *conn) query(ctx context.Context, query string, args []driver.NamedValue
 	}
 	r := newRows(ctx, c.c, res.Body)
 	r.describe = describe(text)
-	if err := r.open(); err != nil {
+	// An error in the first page comes before any row, so it does not wrap
+	// dbimp.ErrIncomplete (D107).
+	if err := r.beginPage(); err != nil {
 		_ = r.Close()
 		return nil, err
 	}

@@ -29,12 +29,6 @@ const (
 	classTimestamp = dbimp.AffinityTimestamp
 )
 
-// classOf returns the class of the declared type typ, as the server names it
-// in types, such as "bigint" or "varchar(10)" (D140).
-func classOf(typ string) class {
-	return dbimp.AffinityOf(typ)
-}
-
 // decode returns the value v of a column of the class c as its Go value
 // (D140). A NULL is nil. A value whose JSON form cannot have the Go type of
 // its column, such as 'abc' in an INTEGER column, has the Go type of its

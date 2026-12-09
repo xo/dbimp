@@ -255,7 +255,7 @@ func (r *rows) readMember(name string) error {
 		}
 		r.classes = make([]class, len(r.types))
 		for i, t := range r.types {
-			r.classes[i] = classOf(t)
+			r.classes[i] = dbimp.AffinityOf(t)
 		}
 	case "error":
 		msg, err := dbimp.String(v)

@@ -92,7 +92,7 @@ func readCursor(ctx context.Context, r *rows, res *http.Response) error {
 		e, err := r.next()
 		switch {
 		case errors.Is(err, io.EOF):
-			return r.finish()
+			return r.release()
 		case err != nil:
 			return r.fail(err)
 		case e.Type == "step_begin":
@@ -153,7 +153,7 @@ func (r *rows) NextRow() error {
 		e, err := r.next()
 		switch {
 		case errors.Is(err, io.EOF):
-			if err := r.finish(); err != nil {
+			if err := r.release(); err != nil {
 				return err
 			}
 			return io.EOF
@@ -243,11 +243,6 @@ func (r *rows) fail(err error) error {
 		return fmt.Errorf("reading the result: %w: %w", dbimp.ErrIncomplete, err)
 	}
 	return err
-}
-
-// finish ends the rows at the end of the answer.
-func (r *rows) finish() error {
-	return r.release()
 }
 
 // release closes the stream of rows that are not in a transaction, frees the
