@@ -36,6 +36,9 @@ The drivers use the Go standard library, with
 [docs/TARGETS.md](docs/TARGETS.md) names the databases it aims to support,
 and the order of the work.
 
+The site [dbimp.xoxo.sh](https://dbimp.xoxo.sh) shows each driver with a
+working program, a recording and a page for people and for agents.
+
 ## Use
 
 Each driver is its own package, and there is no package that imports every
