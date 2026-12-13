@@ -63,6 +63,9 @@ type Config struct {
 	Port int
 	// TLS is true to speak HTTPS.
 	TLS bool
+	// TLSOptions sets up the check of the certificate, as tls_ca, tls_server_name
+	// and tls_skip_verify. It has effect only when TLS is true (D238).
+	TLSOptions dbimp.TLS
 	// User and Password are the credentials. The password can be a token
 	// (D94).
 	User     string
@@ -84,7 +87,7 @@ func ParseDSN(dsn string) (*Config, error) {
 	if err != nil {
 		return nil, err
 	}
-	q, err := dbimp.NewQuery(u, keyTLS, keyCancel, keyBatch, keyAuth)
+	q, err := dbimp.NewQuery(u, keyTLS, dbimp.KeyTLSCA, dbimp.KeyTLSServerName, dbimp.KeyTLSSkipVerify, keyCancel, keyBatch, keyAuth)
 	if err != nil {
 		return nil, err
 	}
@@ -104,6 +107,9 @@ func ParseDSN(dsn string) (*Config, error) {
 		cfg.Password, _ = u.User.Password()
 	}
 	if cfg.TLS, err = q.Bool(keyTLS, false); err != nil {
+		return nil, err
+	}
+	if cfg.TLSOptions, err = dbimp.ParseTLS(q, cfg.TLS); err != nil {
 		return nil, err
 	}
 	if cfg.Auth, err = q.Auth(keyAuth); err != nil {
@@ -160,6 +166,7 @@ func (cfg *Config) FormatDSN() string {
 	if cfg.TLS {
 		q.Set(keyTLS, "true")
 	}
+	cfg.TLSOptions.Values(q)
 	if cfg.Cancel != "" && cfg.Cancel != CancelTag {
 		q.Set(keyCancel, cfg.Cancel)
 	}

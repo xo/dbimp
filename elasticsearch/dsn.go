@@ -47,6 +47,9 @@ type Config struct {
 	Port int
 	// TLS is true to speak HTTPS.
 	TLS bool
+	// TLSOptions sets up the check of the certificate, as tls_ca, tls_server_name
+	// and tls_skip_verify. It has effect only when TLS is true (D238).
+	TLSOptions dbimp.TLS
 	// Auth is AuthBasic or AuthAPIKey, and AuthBasic by default.
 	Auth string
 	// User and Password are the credentials. With AuthBasic the driver sends
@@ -80,7 +83,7 @@ func ParseDSN(dsn string) (*Config, error) {
 	if err != nil {
 		return nil, err
 	}
-	q, err := dbimp.NewQuery(u, keyTLS, keyAuth, keyFetchSize, keyTimeZone, keyLeniency, keyCatalog)
+	q, err := dbimp.NewQuery(u, keyTLS, dbimp.KeyTLSCA, dbimp.KeyTLSServerName, dbimp.KeyTLSSkipVerify, keyAuth, keyFetchSize, keyTimeZone, keyLeniency, keyCatalog)
 	if err != nil {
 		return nil, err
 	}
@@ -102,6 +105,9 @@ func ParseDSN(dsn string) (*Config, error) {
 		cfg.Password, _ = u.User.Password()
 	}
 	if cfg.TLS, err = q.Bool(keyTLS, false); err != nil {
+		return nil, err
+	}
+	if cfg.TLSOptions, err = dbimp.ParseTLS(q, cfg.TLS); err != nil {
 		return nil, err
 	}
 	if cfg.Auth != AuthBasic && cfg.Auth != AuthAPIKey {
@@ -147,6 +153,7 @@ func (cfg *Config) FormatDSN() string {
 	if cfg.TLS {
 		q.Set(keyTLS, "true")
 	}
+	cfg.TLSOptions.Values(q)
 	if cfg.Auth != "" && cfg.Auth != AuthBasic {
 		q.Set(keyAuth, cfg.Auth)
 	}

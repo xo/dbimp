@@ -3,7 +3,6 @@ package elasticsearch
 import (
 	"bytes"
 	"context"
-	"crypto/tls"
 	"database/sql/driver"
 	"fmt"
 	"io"
@@ -30,15 +29,15 @@ type Connector struct {
 	base      string
 	transport *http.Transport
 	client    *http.Client
+	// tlsErr is the error of the TLS options of the Config. NewConnector
+	// returns no error, so Connect returns this one (D238).
+	tlsErr error
 }
 
 // NewConnector returns a Connector for cfg. The connector keeps a copy of
 // cfg, and fills each field that is zero with its default.
 func NewConnector(cfg Config) *Connector {
-	var tlsCfg *tls.Config
-	if cfg.TLS {
-		tlsCfg = &tls.Config{MinVersion: tls.VersionTLS12}
-	}
+	tlsCfg, tlsErr := cfg.TLSOptions.Config(cfg.TLS)
 	if cfg.Port == 0 {
 		cfg.Port = defaultPort
 	}
@@ -56,6 +55,7 @@ func NewConnector(cfg Config) *Connector {
 		cfg:       cfg,
 		base:      cfg.baseURL(),
 		transport: t,
+		tlsErr:    tlsErr,
 		// The driver follows no redirect, so the credentials go to the host
 		// of the DSN only (D167).
 		client: dbimp.NewClient(t, false),
@@ -65,6 +65,9 @@ func NewConnector(cfg Config) *Connector {
 // Connect satisfies driver.Connector. A connection holds nothing on the
 // server, so it sends no request.
 func (c *Connector) Connect(context.Context) (driver.Conn, error) {
+	if c.tlsErr != nil {
+		return nil, fmt.Errorf("setting up TLS: %w", c.tlsErr)
+	}
 	return &conn{c: c}, nil
 }
 
