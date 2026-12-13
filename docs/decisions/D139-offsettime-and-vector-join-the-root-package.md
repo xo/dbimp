@@ -2,7 +2,7 @@
 
 Status: Amends D63 and D138.
 
-Ken decided this on 2026-09-30, after W21 left `neo4j.Time` and
+A maintainer decided this on 2026-09-30, after W21 left `neo4j.Time` and
 `neo4j.Vector` as the last types of their kinds in a driver.
 
 - A time of day with an offset, such as the `TIME` of Neo4j and the

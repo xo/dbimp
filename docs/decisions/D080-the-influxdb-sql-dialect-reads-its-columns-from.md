@@ -2,7 +2,7 @@
 
 Status: Amends D77.
 
-Ken decided on 2026-09-28 how the dialect `influxdb` learns the columns of a
+A maintainer decided on 2026-09-28 how the dialect `influxdb` learns the columns of a
 result. Step 6 measured the three facts that D77 left open, on InfluxDB
 3.9.13 and 3.11.5:
 
@@ -46,7 +46,7 @@ A float that is not finite comes only from a SQL expression, such as
 `null`, and leaves out the key of a real NULL. Only `format=csv` writes them
 as text: `NaN`, `inf` and `-inf`.
 
-Ken decided on 2026-09-29:
+A maintainer decided on 2026-09-29:
 
 - An explicit `null` in a float column is `math.NaN()`, and never a NULL. So
   +Inf and -Inf read as NaN in the JSON of SQL. A key that the row does not
@@ -62,6 +62,6 @@ because it answers 0 for a division by zero (measured).
 The key applies only to the dialect `influxdb`. InfluxQL names its columns,
 so the driver ignores the key when `sqlmode` chooses InfluxQL (D78).
 
-Ken did not take a third value, `csv`, which reads the header of
+A maintainer did not take a third value, `csv`, which reads the header of
 `format=csv`. The header names no column for a result with no rows, every
 value is text, and a NULL and an empty string are the same field.

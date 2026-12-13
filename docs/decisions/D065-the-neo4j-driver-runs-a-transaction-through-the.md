@@ -4,7 +4,7 @@ Status: Amended by D69.
 
 D69 amends the last point: the transaction keeps the context of `BeginTx`.
 
-Ken accepted this on 2026-09-27. It decides item 7 of step 9 for Neo4j.
+A maintainer accepted this on 2026-09-27. It decides item 7 of step 9 for Neo4j.
 `BeginTx` sends `POST /db/<database>/query/v2/tx` with no statement, and keeps
 the id that the server returns. Each statement of the transaction goes to
 `/query/v2/tx/<id>`. `Commit` sends `POST /query/v2/tx/<id>/commit`, and

@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-10-01, after step 14 of the Avatica driver. He
+A maintainer decided this on 2026-10-01, after step 14 of the Avatica driver. He
 answered open questions 1 and 2 of [AVATICA.md](../AVATICA.md) with no.
 
 - The driver does not convert a `DATE` before 1582-10-15. The server sends

@@ -2,7 +2,7 @@
 
 Status: Amends D110.
 
-Ken decided this on 2026-09-29, when W14 of [BACKLOG.md](../BACKLOG.md) gave
+A maintainer decided this on 2026-09-29, when W14 of [BACKLOG.md](../BACKLOG.md) gave
 the InfluxDB and Neo4j drivers the key `auth` of D94. `auth=bearer` means
 that the secret of the URL is a token, and the driver sends it in the
 header `Authorization`, with no user, in the scheme that the server takes.

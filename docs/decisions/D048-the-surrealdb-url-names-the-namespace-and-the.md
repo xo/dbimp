@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-27. It decides the form of item 3 of step 9 for
+A maintainer decided this on 2026-09-27. It decides the form of item 3 of step 9 for
 SurrealDB. The URL is
 `surrealdb://user:pass@host:port/<namespace>/<database>`, such as
 `surrealdb://root:pw@127.0.0.1:8000/dbmeta/dbmeta`. Every request of

@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided on 2026-09-28 how the dialect `influxql` asks `/query` for a
+A maintainer decided on 2026-09-28 how the dialect `influxql` asks `/query` for a
 result and reads it. This is item 8 of step 9 of [DRIVER.md](../DRIVER.md)
 (D21). Step 6 measured these facts on InfluxDB 1.11.8, 1.13.1, 2.8.0, 2.9.1,
 3.9.13, 3.10.6 and 3.11.5:
@@ -64,7 +64,7 @@ The value of a column named `time` is a `time.Time`, which the driver reads
 from its text in RFC 3339 (measured on every release). Its location is the
 offset that the text names: UTC for `Z`, and a fixed zone for the offset of a
 `tz()` clause, such as `+09:00`. A number in that column stays a number,
-because the driver sends no `epoch` and so the server writes none. Ken added
+because the driver sends no `epoch` and so the server writes none. A maintainer added
 this rule to this decision on 2026-09-29, as the type table of step 10 holds
 it.
 

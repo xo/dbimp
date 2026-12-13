@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-27. The package of a driver takes the name of the
+A maintainer decided this on 2026-09-27. The package of a driver takes the name of the
 database it targets, and never the name of the query language. The
 Couchbase driver is `github.com/xo/dbimp/couchbase`, not `n1ql`. A driver
 that serves several products takes the name of the product that the others

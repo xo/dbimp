@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-10-01, at step 9 of the libSQL driver. This is items
+A maintainer decided this on 2026-10-01, at step 9 of the libSQL driver. This is items
 10 and 11 of step 9 of [DRIVER.md](../DRIVER.md) for libSQL.
 
 - An answer can name a `base_url`, to which the next requests of its stream

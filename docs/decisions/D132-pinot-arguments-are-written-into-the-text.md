@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-30, at step 9 of the Apache Pinot driver.
+A maintainer decided this on 2026-09-30, at step 9 of the Apache Pinot driver.
 This is item 6 of step 9 of [DRIVER.md](../DRIVER.md) for Apache Pinot. The
 Broker binds no parameters: its body has no field for them, and the Java
 and the Go clients write each value into the text ([PINOT.md](../PINOT.md)).

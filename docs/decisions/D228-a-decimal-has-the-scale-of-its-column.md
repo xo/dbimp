@@ -5,7 +5,7 @@ Status: Decided on 2026-11-04.
 The `tblfmt` session reported that `usql` printed `toDecimal64(1.5, 2)` on ClickHouse 26.9 as `1.5`.
 `tblfmt` v0.21.2 writes an `*apd.Decimal` with every digit of its coefficient, as `psql` writes a
 numeric, so the scale that the value carries is the scale that the user sees. ClickHouse sends a
-decimal without its trailing zeros, and the value had the exponent -1 and not -2. Ken told this session
+decimal without its trailing zeros, and the value had the exponent -1 and not -2. A maintainer told this session
 on 2026-11-04 to survey every driver and to fix them all in the same way (D33 says that a decimal is an
 `*apd.Decimal`, and this decision adds the scale).
 
@@ -26,7 +26,7 @@ on 2026-11-04 to survey every driver and to fix them all in the same way (D33 sa
    can drop the zeros.
 5. These drivers do not call it, and the reason is written beside each:
    - `bigquery` and `spanner` name no scale for a value, because NUMERIC has a fixed scale of 9 on the
-     server and the server sends the text with no trailing zeros (recorded). Ken decided on 2026-11-04
+     server and the server sends the text with no trailing zeros (recorded). A maintainer decided on 2026-11-04
      not to pad them to 9 digits, because the scale is not one that a person wrote for the column.
    - `pinot` and `influxdb` name no scale in the metadata of a column.
    - `druid`, `dynamodb`, `surrealdb`, `cosmos`, `couchbase`, `elasticsearch`, `opensearch`, `solr`,

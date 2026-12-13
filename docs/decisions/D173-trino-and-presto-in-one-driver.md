@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken named Trino and Presto as the next target on 2026-10-07, at step 1 of
+A maintainer named Trino and Presto as the next target on 2026-10-07, at step 1 of
 [DRIVER.md](../DRIVER.md), and decided that one driver serves both.
 
 - The package is `trino`, and it registers the name `trino` (D26 and D28).
@@ -18,4 +18,4 @@ Ken named Trino and Presto as the next target on 2026-10-07, at step 1 of
   `prestodb/presto-go-client`, are the drivers that this one can replace
   (D24).
 - The driver goes through steps 2 to 9 of DRIVER.md as the other drivers did,
-  and Ken decides its design in step 9.
+  and a maintainer decides its design in step 9.

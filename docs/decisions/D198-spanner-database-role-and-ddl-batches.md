@@ -3,7 +3,7 @@
 Status: Decided.
 
 `dbmeta` measured the Spanner driver on the hosted service on 2026-10-11 and asked
-for two things. Ken decided on 2026-10-11 to add both in the next release (W43).
+for two things. A maintainer decided on 2026-10-11 to add both in the next release (W43).
 
 1. The DSN has the key `database_role`. When it is set, the session that the driver
    makes sends it as the database role of the session (`creatorRole`), so that

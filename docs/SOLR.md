@@ -53,7 +53,7 @@ that is not measured says so. The sources are these:
 - SQL in Solr cannot write. `INSERT`, `UPDATE` and `DELETE` fail, and a
   write goes through the update handler, which is not SQL (recorded: "crud:
   sql insert", "crud: sql update", "crud: sql delete" and "crud: insert").
-  DRIVER.md says to stop and ask Ken when a server refuses one of insert,
+  DRIVER.md says to stop and ask a maintainer when a server refuses one of insert,
   update and delete. See the open questions.
 
 ## Requests
@@ -127,7 +127,6 @@ These facts come from the sources, and are not measured:
 
 ## The DSN
 
-- Step 9 decides the URL (D27 and D35). `dburl` has no scheme to follow.
 - The dbmeta entry gives each principal as `http://user:password@host:port`,
   with `admin` and `dbmeta_user`, and the port 8983 in the container. The
   path `/solr` is part of every request.
@@ -135,7 +134,9 @@ These facts come from the sources, and are not measured:
   that the user can read serves. Its `FROM` names the table.
 - D166 decides the DSN: `solr://user:password@host:8983/<collection>`. The
   path names the collection whose handler takes the statement. The keys are
-  `tls` and `mode`, and the driver refuses every other key. The port stays
+  `tls` and `mode`, and the driver refuses every other key. D238 adds
+  `tls_ca`, `tls_server_name` and `tls_skip_verify`, which need `tls=true`.
+  The port stays
   8983 with `tls=true`. `dbrun` prints the `url` `solr://user:password@host:port`
   with no path (measured with `dbrun dsn --json` on 2026-10-07), so a test
   adds the path of its collection, and a statement of a DSN with no path needs
@@ -145,9 +146,9 @@ These facts come from the sources, and are not measured:
   mode cut a `GROUP BY` at 100 groups with no sign (Responses).
   `WithParameter("aggregationMode", "map_reduce")` turns it on for one
   statement, and the integration tests use that to show the cut.
-- The driver registers the name `solr` with no alias (D28). `dburl` has no
-  scheme for Solr yet, so the scheme `solr` is the name of the driver and not a
-  scheme of `dburl`.
+- The driver registers the name `solr` with no alias (D28). `dburl` has the
+  scheme `solr`, with the `GoPackage` `github.com/xo/dbimp/solr` (read in
+  `dburl/scheme.go` on 2026-12-14).
 
 ## Responses
 
@@ -220,7 +221,7 @@ These facts come from the sources, and are not measured:
 
 The column Kind names the kind of each type in [TYPES.md](TYPES.md), which
 maps every kind onto its Go type (D135 and D137). Step 8a wrote this table
-on 2026-10-02, and Ken decided it in D166. A row names the class of the
+on 2026-10-02, and a maintainer decided it in D166. A row names the class of the
 field type in the schema of Solr, because the result names none. The driver
 learns the SQL type of each column from `metadata.COLUMNS`, which is the
 database type of the table, and the class of the field type from the luke
@@ -668,7 +669,7 @@ Step 8a asked both models on 2026-10-02 to review the type table against
 
 ## Open questions
 
-Ken settled the first seven questions of step 8a on 2026-10-02, and D163 and
+A maintainer settled the first seven questions of step 8a on 2026-10-02, and D163 and
 D166 hold the answers:
 
 1. The driver reads only. It sends what the SQL takes, and returns the
@@ -684,16 +685,17 @@ D166 hold the answers:
    (D166). The driver answers `SELECT version()` for the administrator only,
    and the ordinary user gets the HTTP 403 (D181).
 
-The steps after step 9 met these questions. Ken closed question 8 on
-2026-10-07 (D178, item 4). Questions 9 to 15 still wait for Ken. The driver
-follows the first answer of each one, and says so:
+The steps after step 9 met these questions. A maintainer closed question 8 on
+2026-10-07 (D178, item 4), and questions 9 and 11 to 14 on the same day (D178,
+items 12 and 15). Questions 10 and 15 stay open. The driver follows the first
+answer of each one, and says so:
 
 8. Closed by D178, item 4. D166 said that the driver reads the class of the
    field type from `metadata.COLUMNS`. It cannot: `metadata.COLUMNS` names `VARCHAR` for a
    boolean, a binary and a UUID, and `typeName` names the Java class of the
    SQL type (recorded: "the types of the columns"). The class of the field
    type is in the luke handler, which both principals can read (recorded:
-   "the luke handler"). Ken decided on 2026-10-07 that the driver reads both, as
+   "the luke handler"). A maintainer decided on 2026-10-07 that the driver reads both, as
    two statements for each table, and keeps the schema for the connection. The
    type table names the luke handler in the three cells that D166 names. This
    amends item 3 of D166.

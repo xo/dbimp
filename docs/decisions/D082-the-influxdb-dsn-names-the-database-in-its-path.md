@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided on 2026-09-28 the DSN of the `influxdb` driver, which is item 3
+A maintainer decided on 2026-09-28 the DSN of the `influxdb` driver, which is item 3
 of step 9 of [DRIVER.md](../DRIVER.md). The DSN is a standard URL of the
 form that `dburl` gives (D27 and D35):
 

@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-30, at step 9 of the Apache Pinot driver. The
+A maintainer decided this on 2026-09-30, at step 9 of the Apache Pinot driver. The
 single-stage engine, the default of the server, returns 10 rows for a query
 with no `LIMIT`, with nothing that says that it cut the result, and it runs
 no join. The multi-stage engine returned the whole table of 97,889 rows, and

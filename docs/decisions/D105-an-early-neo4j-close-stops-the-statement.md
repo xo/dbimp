@@ -2,7 +2,7 @@
 
 Status: Amends D66.
 
-Ken decided this on 2026-09-29, after Gemini and DeepSeek were asked. D66
+A maintainer decided this on 2026-09-29, after Gemini and DeepSeek were asked. D66
 said that `Rows.Close` reads the body to its end, so that an error after the
 rows is never lost. The code never did that. It closed the body and read
 nothing more, as D36 and step 12 of [DRIVER.md](../DRIVER.md) say. Both
@@ -10,7 +10,7 @@ models said that the code is right: a caller who closes early does not want
 the rest, and to drain a large answer only to see its last error costs the
 whole result. They differed on the statement that runs on. Gemini said to
 leave it to the context. DeepSeek said to stop it, as the end of a context
-does, and Ken chose that.
+does, and a maintainer chose that.
 
 Outside a transaction:
 

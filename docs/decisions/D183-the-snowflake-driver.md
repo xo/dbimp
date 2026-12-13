@@ -3,7 +3,7 @@
 Status: Decided.
 
 These are the items of step 9 of [DRIVER.md](../DRIVER.md) for Snowflake (W34
-and D182). Each fact is in [SNOWFLAKE.md](../SNOWFLAKE.md). Ken decided them
+and D182). Each fact is in [SNOWFLAKE.md](../SNOWFLAKE.md). A maintainer decided them
 on 2026-10-09, after step 8a showed that a driver is possible over HTTP and
 JSON with no Arrow.
 
@@ -67,7 +67,7 @@ JSON with no Arrow.
 14. The rows of a Snowflake query fetch the next partitions with the context of
     the statement, through a closure, so hard rule 4 of AGENTS.md names them, as
     it names the other rows that fetch pages.
-15. Ken reviewed the choices that the first version made where items 1 to 13
+15. A maintainer reviewed the choices that the first version made where items 1 to 13
     were silent, on 2026-10-10:
     - A `fixed` type has two entries in `features.json` and two rows in the type
       table: one for scale 0 and precision 18 or less, which is an `int64` of the

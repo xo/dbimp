@@ -2,7 +2,7 @@
 
 Status: Amended by D138.
 
-Ken decided this on 2026-09-29, at step 9 of the Databend driver.
+A maintainer decided this on 2026-09-29, at step 9 of the Databend driver.
 This is items 4 and 5 of step 9 of [DRIVER.md](../DRIVER.md) for Databend,
 and step 10 writes the type table from it. Every value arrives as a JSON
 string or `null`, and `schema` names the type of each column

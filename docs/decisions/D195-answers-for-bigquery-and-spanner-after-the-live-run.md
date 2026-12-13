@@ -2,7 +2,7 @@
 
 Status: Decided. Amends D189 and D191. Amended by D216.
 
-These are answers of Ken after the first live run of the drivers. He decided
+These are answers of a maintainer after the first live run of the drivers. He decided
 them on 2026-10-11.
 
 1. A JSON null and a SQL NULL of BigQuery are both nil. This amends item 7 of
@@ -16,7 +16,7 @@ them on 2026-10-11.
    `beginTransaction`, the statement and `commit`. The rows commit when they end
    or close, also when the caller closes the rows of `THEN RETURN` early, so that
    `QueryRow` keeps its write. An error rolls back. This adds to item 6 of D191.
-4. The BigQuery driver makes these choices, which Ken accepted on 2026-10-11:
+4. The BigQuery driver makes these choices, which a maintainer accepted on 2026-10-11:
    - The first request sends `timeoutMs` of 3000, so that the driver can poll. A
      context that ends during that first request cannot cancel the job, because
      no job id exists yet.
@@ -39,13 +39,13 @@ them on 2026-10-11.
    in `stats`.
 6. The Spanner driver ignores the user of the URL and still refuses a password.
    `dbmeta` puts a user in every URL to name the principal, and the emulator checks
-   nothing. This amends item 12 of D191, which refused user information. Ken
+   nothing. This amends item 12 of D191, which refused user information. A maintainer
    decided it on 2026-10-11.
 7. The BigQuery driver sends no Authorization header when the DSN has an endpoint
    and no key file and no token, because that is an emulator, which has no login.
    The url that `dbrun` prints for the emulator has no `disable_auth`, and CI ran
    the integration tests with that url. This is a choice of the main session,
-   which Ken accepted (D199 item 5). The key `disable_auth` still works.
+   which a maintainer accepted (D199 item 5). The key `disable_auth` still works.
 8. The tests of Elasticsearch, OpenSearch and Solr accept the answers of both
    kinds of ordinary user for the version. `dbmeta` 893681d let that user read the
    release, and CI moved to a `dbmeta` that holds it, so a 403 is no longer the

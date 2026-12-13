@@ -19,7 +19,7 @@ the script. The script drops every table that it makes, at its start and at its 
 A fact marked "source: documentation" comes from the Databricks documentation of the
 Statement Execution API and of OAuth. This work made no network call, so the agent
 wrote those facts from what it knows of the documentation and did not open it on
-2026-10-10. Ken or a later pass must make sure of each one before a decision rests
+2026-10-10. A maintainer or a later pass must make sure of each one before a decision rests
 on it. The live run of 2026-10-11 (see Integration tests) tested the driver against the
 real service, and this document names each fact that it settled.
 
@@ -56,7 +56,7 @@ finished in about 5 seconds.
   SQL scripts (recorded: "a select of the rows", "an insert and its answer", "an update and its
   answer", "a delete and its answer", "a merge and its answer", "a truncate", "an alter table that
   adds a column", "a create view", "a script with a compound statement"). The priority is
-  the request of Ken on 2026-10-10 (D188).
+  the request of a maintainer on 2026-10-10 (D188).
 - Whether it can be a driver: yes, over HTTP and JSON with no Arrow. No condition
   of "When it cannot be a driver" failed on the recordings, and one is at risk.
   - The columns and their order come before the first row. The member `manifest`
@@ -459,7 +459,7 @@ differ for the integers: `TINYINT` is `BYTE`, `SMALLINT` is `SHORT` and `BIGINT`
   (read of `internal/rows/rows.go`, 2026-10-10).
 
 The mapping is in the table below. The table was written by hand for step 8a, and `TestTables`
-generates it from the code now. Ken decided the mapping in D193 items 6 and 7. A column type that this table does not
+generates it from the code now. A maintainer decided the mapping in D193 items 6 and 7. A column type that this table does not
 name, such as `CHAR(n)`, `VARCHAR(n)` or `TIME`, reads as a `string`, which is the text that the server sent.
 
 <!-- dbimp:types -->
@@ -968,9 +968,9 @@ source in the module cache, 2026-10-10):
 
 ## Open questions
 
-Ken decided the step 9 items on 2026-10-10, in D193, and he accepted the choices of the
+A maintainer decided the step 9 items on 2026-10-10, in D193, and he accepted the choices of the
 package on 2026-10-11 (D193 item 12). The first six lines are the answers of D193. Questions 1, 2, 5 to 9,
-11, 12 and 14 are decided. Questions 3, 4, 10, 13 and 15 are open.
+11, 12 and 14 are decided in D193, and questions 10, 13 and 15 in D199. Questions 3 and 4 are open.
 
 - Decided, D193: `INLINE` only, with an error on `truncated` or on a statement that fails for the size of the result. A
   later release can add `EXTERNAL_LINKS` after a recording of a second chunk and of the body of a link.
@@ -997,7 +997,7 @@ package on 2026-10-11 (D193 item 12). The first six lines are the answers of D19
 5. Decided (the tests ran). The tests that `features.json` names exist, in `databricks/features_integration_test.go` and
    `databricks/roundtrip_integration_test.go`. They ran on a workspace on 2026-10-11 and passed (see Integration tests).
 
-The package made these choices where no document answered. Ken accepted the ones that D193 item 12 names. The others stay open, and each one says so:
+The package made these choices where no document answered. A maintainer accepted the ones that D193 item 12 names. The others stay open, and each one says so:
 
 6. Decided (D193 item 12). The type of a NULL parameter. A `nil` argument has no Go type, so the driver sends the type `VOID`. No recording shows
    what the server does with it. The other choice is `STRING`, which fails for a column of a number under ANSI mode,

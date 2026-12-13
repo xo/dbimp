@@ -2,7 +2,7 @@
 
 Status: Amends D81.
 
-Ken accepted this on 2026-09-29, after the tests of `usql` against `v0.4.0`.
+A maintainer accepted this on 2026-09-29, after the tests of `usql` against `v0.4.0`.
 D81 named the first column of each InfluxQL result set `name`, as the `csv`
 output of the `influx` command does. Many series have a column `name` of
 their own, so a set can have two columns of that name. `SHOW DATABASES` gave

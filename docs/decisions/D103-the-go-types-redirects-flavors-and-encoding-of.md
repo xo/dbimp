@@ -4,7 +4,7 @@ Status: Decided.
 
 The review of D97 found on 2026-09-29 that no decision covers items 4, 10,
 11 and 12 of step 9 of [DRIVER.md](../DRIVER.md) for ArangoDB, although the
-driver makes each choice. Ken accepted the choices
+driver makes each choice. A maintainer accepted the choices
 that the code makes on 2026-09-29. [ARANGODB.md](../ARANGODB.md) holds the facts.
 
 - Item 4, the Go types. The answer is JSON, and the driver reads it with

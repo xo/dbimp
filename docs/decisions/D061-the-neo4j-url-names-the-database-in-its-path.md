@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken chose the form and accepted this on 2026-09-27. It decides item 3 of step
+A maintainer chose the form and accepted this on 2026-09-27. It decides item 3 of step
 9 for Neo4j. The URL is `neo4j://user:pass@host:port/<database>`, such as
 `neo4j://neo4j:pw@127.0.0.1:7474/dbmeta`. Every request of the Query API names
 a database in its path (measured). The path is one segment, decoded by the

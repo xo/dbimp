@@ -2,7 +2,7 @@
 
 Status: Amends D16.
 
-Ken decided this on 2026-09-27, and it amends S of D16. A query language for
+A maintainer decided this on 2026-09-27, and it amends S of D16. A query language for
 graphs that a person types by hand, with clauses such as `MATCH`, `WHERE` and
 `RETURN`, meets S, as Cypher does. So Neo4j is P1 by D17. Each later target
 of this kind, such as ArangoDB with AQL, is still judged on its own in step 2

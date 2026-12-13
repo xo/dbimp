@@ -2,7 +2,7 @@
 
 Status: Amends D185. Amended by D187.
 
-Ken decided on 2026-10-10, at step 2 of [DRIVER.md](../DRIVER.md), that dbimp
+A maintainer decided on 2026-10-10, at step 2 of [DRIVER.md](../DRIVER.md), that dbimp
 writes no driver for Google Cloud Spanner. It fails H: the only Spanner server
 that `dbrun` starts serves no REST API (D16, D17 and D185).
 
@@ -24,7 +24,7 @@ This amends D185, which named Spanner as a target for a REST driver.
 - The classic Cloud Spanner emulator serves REST on port 9020, but `dbmeta`
   dropped it (dbmeta D215), so no server here can test a REST driver.
 - A driver that speaks gRPC needs a binary encoding, which D185, D13 and hard
-  rule 6 forbid without the approval of Ken for one database, and Ken did not
+  rule 6 forbid without the approval of a maintainer for one database, and a maintainer did not
   give it.
 - `usql` reaches Spanner with `googleapis/go-sql-spanner` already, so nothing
   is lost for a user.
@@ -32,5 +32,5 @@ This amends D185, which named Spanner as a target for a REST driver.
 ## When this can change
 
 A server that `dbrun` starts and that serves the REST API of Spanner, or the
-approval of Ken for a driver on gRPC, reopens the question. The measurement
+approval of a maintainer for a driver on gRPC, reopens the question. The measurement
 starts again at step 2.

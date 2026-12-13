@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-27, and approved CBOR for SurrealDB by D13. It
+A maintainer decided this on 2026-09-27, and approved CBOR for SurrealDB by D13. It
 decides item 12 of step 9 for SurrealDB.
 
 The driver sends each request and reads each response in CBOR, with

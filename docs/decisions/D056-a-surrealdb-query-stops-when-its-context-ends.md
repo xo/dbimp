@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken accepted this on 2026-09-27. It decides items 9 and 10 of step 9 for SurrealDB. The server stops a
+A maintainer accepted this on 2026-09-27. It decides items 9 and 10 of step 9 for SurrealDB. The server stops a
 query when the client disconnects. `SLEEP 3s; CREATE cancel:x` was left after
 1 second, and `cancel:x` did not exist 4 seconds later, on 2.7.0 and 3.3.0
 (measured). So the driver closes the body when the context ends, as D36

@@ -2,7 +2,7 @@
 
 Status: Amended by D126.
 
-Ken decided this on 2026-09-29, at step 9 of the Databend driver.
+A maintainer decided this on 2026-09-29, at step 9 of the Databend driver.
 The server keeps no session for a client of HTTP. Each response returns
 `session`, with the database, the role and the settings that the statement
 left, such as after `USE` or `SET` ([DATABEND.md](../DATABEND.md)).
@@ -23,4 +23,4 @@ left, such as after `USE` or `SET` ([DATABEND.md](../DATABEND.md)).
   exception.
 - The driver sends no cookie, so a temporary table stays unsupported: the
   server refuses one without a cookie (measured). A caller who needs one
-  asks Ken for a key that turns the cookie on.
+  asks a maintainer for a key that turns the cookie on.

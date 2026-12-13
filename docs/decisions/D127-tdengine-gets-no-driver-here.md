@@ -2,7 +2,7 @@
 
 Status: Amends D73 and D74.
 
-Ken decided on 2026-09-29, at step 6 of the TDengine driver, that dbimp
+A maintainer decided on 2026-09-29, at step 6 of the TDengine driver, that dbimp
 writes no driver for TDengine, and that it moves to P3 in
 [TARGETS.md](../TARGETS.md). It meets a condition of "When it cannot be a
 driver" in [DRIVER.md](../DRIVER.md): the server cuts a result short and

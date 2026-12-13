@@ -11,7 +11,7 @@ HTTPS (D14). A query is SQL, a dialect like SQL, JSON, or another language
 that a person can type by hand. The ideal target can be started by `dbrun`,
 speaks HTTP, and has a dialect like SQL (D16). The module uses the standard
 library, `github.com/cockroachdb/apd/v3` for decimals, and a binary encoding
-only when Ken approves it for one database (D13).
+only when a maintainer approves it for one database (D13).
 
 A second goal is to reduce the dependencies of `usql`, so a driver here can
 replace a driver that `usql` imports now (D24).
@@ -46,7 +46,7 @@ targets and their order are in [docs/TARGETS.md](docs/TARGETS.md).
 These hold in every `xo` repository, for every coding agent (D71, from
 dbmeta D110).
 
-1. Stage changes for review. Commit and push only when Ken says so.
+1. Stage changes for review. Commit and push only when a maintainer says so.
 2. Load the `simple-english` skill before you write any text that a person
    reads: a document, a code comment, an error message or a commit message.
    Follow it for that text.
@@ -115,7 +115,7 @@ Each decision is a file in `docs/decisions/` (D72).
 A document that is not in this table does not exist. If you cannot find where
 something is written down, it is not written down. Do not decide an open
 question yourself. The open questions are at the end of `docs/PLAN.md` and
-of each `docs/<PRODUCT>.md`. Ask Ken.
+of each `docs/<PRODUCT>.md`. Ask a maintainer.
 
 ## Hard rules
 
@@ -155,9 +155,9 @@ of each `docs/<PRODUCT>.md`. Ask Ken.
    D8.
 6. The module depends on the standard library, on
    `github.com/cockroachdb/apd/v3` for decimals (D33), and on a package for a
-   binary encoding only when Ken approves it for one database. HTTP, JSON,
+   binary encoding only when a maintainer approves it for one database. HTTP, JSON,
    TLS, authentication, request signing and the parser for placeholders are
-   written here. Ask Ken before you add any package. `depguard` in
+   written here. Ask a maintainer before you add any package. `depguard` in
    `.golangci.yml` holds the list. See D13.
 7. Never import `dburl`, `dbmeta`, `usql` or `dbtpl`. Read their source when
    you need a fact, and run `dbrun` from a checkout of `dbmeta` as a tool.
@@ -172,8 +172,8 @@ of each `docs/<PRODUCT>.md`. Ask Ken.
     See D9.
 11. Register a driver from `init`, never from a test body. `go test
     -count=2` fails on a second registration, and that is why CI runs it.
-12. Ken reviews the staged changes. Stage your work and stop. Commit, push,
-    tag or publish a release only when Ken says so, and ask again for each
+12. A maintainer reviews the staged changes. Stage your work and stop. Commit, push,
+    tag or publish a release only when a maintainer says so, and ask again for each
     one. Steps 18 to 20 of [docs/DRIVER.md](docs/DRIVER.md) hold the order.
 
 ## Layout

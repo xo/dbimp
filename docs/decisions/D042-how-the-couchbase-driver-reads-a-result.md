@@ -4,7 +4,7 @@ Status: Amended by D107.
 
 D107 amends the error: it wraps `dbimp.ErrIncomplete` only after a row.
 
-Ken accepted this on 2026-09-27.
+A maintainer accepted this on 2026-09-27.
 
 A result is one response, and it does not page. The driver reads the
 `signature` for the columns, then each row of `results` as `Rows.Next` asks

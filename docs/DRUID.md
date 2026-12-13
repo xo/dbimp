@@ -47,7 +47,7 @@ and each one that is not measured says so. The sources, each read on
   `DELETE` fail on both APIs. `REPLACE` of a span of time replaces the rows
   of that span, and a `REPLACE` with no rows removes them (recorded: "crud:
   insert", "crud: update", "crud: replace one day", "crud: delete" and
-  "crud: delete one day with replace"). DRIVER.md says to stop and ask Ken
+  "crud: delete one day with replace"). DRIVER.md says to stop and ask a maintainer
   when a server refuses one of insert, select, update and delete. See the
   open questions.
 - The priority is in [TARGETS.md](TARGETS.md): Druid is number 10 of the
@@ -210,7 +210,7 @@ These facts come from the sources, and are not measured:
 
 The column Kind names the kind of each type in [TYPES.md](TYPES.md), which
 maps every kind onto its Go type (D135 and D137). Step 8a wrote this table
-for Ken to review. The wire type is the SQL type of `sqlTypesHeader`, except
+for a maintainer to review. The wire type is the SQL type of `sqlTypesHeader`, except
 for `OTHER`, which the native type of `typesHeader` names.
 
 <!-- dbimp:types -->
@@ -617,7 +617,7 @@ answered:
 
 ## Open questions
 
-Ken settled the first four questions of step 8 on 2026-10-02, and D163 and
+A maintainer settled the first four questions of step 8 on 2026-10-02, and D163 and
 D164 hold the answers:
 
 1. The driver reads only. It sends `INSERT` and `REPLACE` to the SQL API,
@@ -632,7 +632,7 @@ Two facts wait for `dbmeta`, and not for the driver (D164): `dbmeta_user`
 cannot read the version, and the nano quickstart has two task slots, so the
 tests run one task at a time.
 
-Ken answered the questions of the steps after step 9 on 2026-10-07, and D164
+A maintainer answered the questions of the steps after step 9 on 2026-10-07, and D164
 holds the answers:
 
 1. The driver reads a plain string whose text is a JSON array of two or more
@@ -644,7 +644,7 @@ holds the answers:
 3. The port is 8888 when the DSN names none, with `tls=true` too, as Pinot
    keeps 8099 (D129).
 4. `dbrun` gives the `url` of each principal as `http://`, and the tests read
-   it as the DSN `druid://` (`druid/integration_test.go`). Ken asked the
+   it as the DSN `druid://` (`druid/integration_test.go`). A maintainer asked the
    `dbmeta` session to give the six new entries the scheme of their driver,
    as D156 did for Avatica. Until it does, the conversion stays in the
    tests.

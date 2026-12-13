@@ -4,7 +4,7 @@ Status: Decided.
 
 These are the other items of step 9 of [DRIVER.md](../DRIVER.md) for
 ClickHouse (W32, D174 and D176). Each fact is in
-[CLICKHOUSE.md](../CLICKHOUSE.md). Ken decided them on 2026-10-07.
+[CLICKHOUSE.md](../CLICKHOUSE.md). A maintainer decided them on 2026-10-07.
 
 1. The Go types are the type table of CLICKHOUSE.md, with these two new
    kinds in [TYPES.md](../TYPES.md):

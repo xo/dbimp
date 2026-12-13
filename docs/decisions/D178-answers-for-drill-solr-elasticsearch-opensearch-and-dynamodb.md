@@ -3,7 +3,7 @@
 Status: Decided.
 
 These are the answers to open questions of the drivers for Drill, Solr,
-Elasticsearch, OpenSearch and DynamoDB (W26 to W30). Ken decided them on
+Elasticsearch, OpenSearch and DynamoDB (W26 to W30). A maintainer decided them on
 2026-10-07.
 
 1. Drill keeps the session cookie, as D165 item 10 says. The settings
@@ -49,12 +49,12 @@ Elasticsearch, OpenSearch and DynamoDB (W26 to W30). Ken decided them on
 9. The DynamoDB driver keeps the exported type `dynamodb.Set`, a `[]any` that a
    caller binds as a set. Its first element names the kind: `SS` for a string,
    `NS` for a number and `BS` for a `[]byte`. A set that the driver reads is a
-   `[]any`, which is a list when a caller writes it back. Ken decided on
+   `[]any`, which is a list when a caller writes it back. A maintainer decided on
    2026-10-07 to keep it for now, and it can be removed later, as the `Row`
    type of Trino was.
 10. The keys of the DynamoDB DSN are `tls`, `region` and `token`. The key
     `token` holds the session token of temporary credentials, and it is empty
-    by default. This amends item 2 of D169. Ken decided on 2026-10-07 to add
+    by default. This amends item 2 of D169. A maintainer decided on 2026-10-07 to add
     the key `token`.
 11. The OpenSearch driver serves no flavor and sends no request for the
     release. This amends item 10 of D168, which said that the release comes
@@ -73,9 +73,9 @@ Elasticsearch, OpenSearch and DynamoDB (W26 to W30). Ken decided them on
     changed returns an error that wraps `dbimp.ErrNotSupported` from
     `RowsAffected`, with the reason. It returns the count whenever the server
     sends one, as the Trino driver does with `updateCount`. It never returns 0
-    or -1 in place of the error. Ken decided this on 2026-10-07. Every driver
+    or -1 in place of the error. A maintainer decided this on 2026-10-07. Every driver
     here follows it already.
-15. Ken confirmed on 2026-10-07 the choices that the agents made where a
+15. A maintainer confirmed on 2026-10-07 the choices that the agents made where a
     decision named none:
     - Trino: `QueryContext` waits for the first row, or for the end of an
       answer with none, as the official client does (question 12 of TRINO.md).
@@ -99,7 +99,7 @@ Elasticsearch, OpenSearch and DynamoDB (W26 to W30). Ken decided them on
       `Error` keeps no `Item`, and a DSN with no user or no password is refused
       (questions 3 and 8 of DYNAMODB.md, and the DSN of D169).
 
-16. Ken decided on 2026-10-07 that `dburl` writes the key `flavor` of a Trino
+16. A maintainer decided on 2026-10-07 that `dburl` writes the key `flavor` of a Trino
     or Presto URL from its scheme: `trino://` writes `flavor=trino` and
     `presto://` writes `flavor=presto`, unless the URL names a flavor. The
     driver is unchanged, because `flavor` is a key of its DSN already (D175),
@@ -112,5 +112,5 @@ Elasticsearch, OpenSearch and DynamoDB (W26 to W30). Ken decided them on
     and does not fail the row. The schema of that server is wrong, so the value
     is a decoded value and not text in place of one (hard rule 3).
     `ColumnTypeScanType` still names the type of the schema. OPENSEARCH.md
-    says that this is a fault of 2.19.6. Ken decided this on 2026-10-08, at the
+    says that this is a fault of 2.19.6. A maintainer decided this on 2026-10-08, at the
     request of `dbmeta`, which has no column source on 2.19.6 otherwise.

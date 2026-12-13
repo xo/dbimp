@@ -3,7 +3,7 @@
 Status: Decided.
 
 These are the answers to the step 9 questions of
-[DATABRICKS.md](../DATABRICKS.md) (W39). Ken decided them on 2026-10-10.
+[DATABRICKS.md](../DATABRICKS.md) (W39). A maintainer decided them on 2026-10-10.
 
 1. The package is `databricks`, and it registers the name `databricks` with no
    alias (D26, D28 and D30). It uses no binary encoding (D13). It reads the format
@@ -53,7 +53,7 @@ These are the answers to the step 9 questions of
 11. The host in the DSN is written as the workspace names it, and the driver uses
     HTTPS on port 443. A key of the query, such as `tls=false`, lets a test use a
     plain HTTP server.
-12. Ken accepted these choices of the driver on 2026-10-11:
+12. A maintainer accepted these choices of the driver on 2026-10-11:
     - A nil argument is sent with the type `VOID`. A live run accepted it.
     - When the deadline of the context is under 50 seconds, the driver sends
       `wait_timeout` of `0s` and polls, so that it can cancel the statement.

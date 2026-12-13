@@ -6,7 +6,7 @@ D69, D90 and D91 add three more exceptions: a Neo4j transaction, the rows of
 an ArangoDB cursor, and an ArangoDB transaction. Hard rule 4 of `AGENTS.md`
 lists all four.
 
-Ken decided this on 2026-09-27. It is the one exception to hard rule 4,
+A maintainer decided this on 2026-09-27. It is the one exception to hard rule 4,
 which says that the library never stores a context. `driver.Tx.Commit` and
 `driver.Tx.Rollback` take no context, and `COMMIT WORK` and `ROLLBACK WORK`
 are requests that need one. `database/sql` defines the context of `BeginTx`

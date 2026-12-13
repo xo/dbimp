@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-10-01, at step 9 of the Avatica driver. This is
+A maintainer decided this on 2026-10-01, at step 9 of the Avatica driver. This is
 item 6 of step 9 of [DRIVER.md](../DRIVER.md) for Avatica.
 
 - A statement with arguments sends `prepare`, and then `execute` with the

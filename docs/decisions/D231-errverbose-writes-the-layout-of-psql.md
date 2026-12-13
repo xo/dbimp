@@ -3,7 +3,7 @@
 Status: Decided on 2026-11-08.
 
 D230 gave each driver a method `ErrVerbose`, and wrote the message and then `Name: value` lines. The
-`usql` session reported that Ken wants the output of `\errverbose` to look as close as possible to the
+`usql` session reported that a maintainer wants the output of `\errverbose` to look as close as possible to the
 output of `psql` for every database, so that it is the same across them. This decision replaces the
 format of items 1, 2 and 4 of D230. The method, its name and its signature stay, and so do the gate and
 the rule that a response with several errors has a method of its own.

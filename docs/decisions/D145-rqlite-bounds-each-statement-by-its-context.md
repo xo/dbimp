@@ -2,7 +2,7 @@
 
 Status: Amended by D146.
 
-Ken decided this on 2026-09-30, at step 9 of the rqlite driver. This is item
+A maintainer decided this on 2026-09-30, at step 9 of the rqlite driver. This is item
 9 of step 9 of [DRIVER.md](../DRIVER.md) for rqlite.
 
 - The server stops a read when the client disconnects (measured), so a read

@@ -13,7 +13,7 @@ that the driver serves no Alternator, and how it orders its columns.
    endpoint as the host and no path. The keys are `tls` (true by default),
    `region`, which has no default and must be set, and `token`, the session
    token of temporary credentials, which is empty by default. Any other key is
-   refused. The secret is the password of the URL (D94). Ken decided this form on
+   refused. The secret is the password of the URL (D94). A maintainer decided this form on
    2026-10-02, in place of the form of `dburl` today, whose host is the
    region and whose endpoint is a key.
 3. The Go types are the type table of DYNAMODB.md. A number `N` is an
@@ -24,7 +24,7 @@ that the driver serves no Alternator, and how it orders its columns.
 5. The server binds each `?` as a typed value. The driver refuses a count of
    arguments that is not the count of the placeholders, because the server
    takes too many with no error.
-6. `BeginTx` returns `dbimp.ErrNotSupported`, as Ken decided on 2026-10-02.
+6. `BeginTx` returns `dbimp.ErrNotSupported`, as a maintainer decided on 2026-10-02.
    DynamoDB runs a transaction only as one request of reads only or of
    writes only, `ExecuteTransaction`, which `database/sql` cannot express.
 7. The driver reads each page and follows `NextToken` to the end. A page can

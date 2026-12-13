@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided on 2026-09-28 which releases of InfluxDB the tests of the
+A maintainer decided on 2026-09-28 which releases of InfluxDB the tests of the
 driver of D78 run. Each release is an image of `docker.io/library/influxdb`
 that is still rebuilt (Docker Hub, read on 2026-09-28):
 
@@ -25,7 +25,7 @@ Gemini and DeepSeek were asked on 2026-09-28. Gemini said that the API of
 InfluxDB 1 and InfluxDB 2 is frozen in maintenance, so the newest of each
 serves a push, and that InfluxDB 3 changes fast, so its floor and its
 ceiling both run on a push. DeepSeek said that every floor and ceiling runs
-on a push. Ken chose Gemini's form. The `dbrun` entry of InfluxDB 3 Core
+on a push. A maintainer chose Gemini's form. The `dbrun` entry of InfluxDB 3 Core
 already has 3.9.13 and 3.11.5 as Tested and 3.10.6 as Nightly
 (dbmeta D112). InfluxDB 1 and InfluxDB 2 need entries of their own.
 

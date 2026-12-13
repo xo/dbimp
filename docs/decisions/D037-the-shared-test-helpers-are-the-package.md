@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken accepted this on 2026-09-27. D4 puts the code that the drivers share in
+A maintainer accepted this on 2026-09-27. D4 puts the code that the drivers share in
 the root package. The helpers for the tests of a driver are the exception.
 They are the package `github.com/xo/dbimp/dbimptest`, which only a test
 imports.

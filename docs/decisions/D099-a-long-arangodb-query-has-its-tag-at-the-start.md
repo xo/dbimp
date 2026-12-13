@@ -2,7 +2,7 @@
 
 Status: Amends D90.
 
-Ken decided this on 2026-09-29. D90 ends each query with the comment of
+A maintainer decided this on 2026-09-29. D90 ends each query with the comment of
 `cancel=tag`, on a line of its own, and the driver finds a query to kill by
 that comment in `/_api/query/current`. That list keeps only the first 4096
 bytes of the text of a query, which is `maxQueryStringLength` of

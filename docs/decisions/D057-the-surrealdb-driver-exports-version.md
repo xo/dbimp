@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-27, for step 16 of [DRIVER.md](../DRIVER.md). No
+A maintainer decided this on 2026-09-27, for step 16 of [DRIVER.md](../DRIVER.md). No
 statement of SurrealQL returns the version, and only the RPC method
 `version` and `GET /version` do, for both principals (measured on 2.7.0 and
 3.3.0). The `Version` function of a driver of `usql` gets only the methods

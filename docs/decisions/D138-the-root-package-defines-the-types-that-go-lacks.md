@@ -2,7 +2,7 @@
 
 Status: Amends D63, D118, D135 and D136, and amended by D139.
 
-Ken decided this on 2026-09-30, from the table of [TYPES.md](../TYPES.md)
+A maintainer decided this on 2026-09-30, from the table of [TYPES.md](../TYPES.md)
 and the reviews of Gemini and DeepSeek. W21 carries it out.
 
 Four kinds appear in at least two drivers, and Go has no type for any of
@@ -17,14 +17,14 @@ the package `dbimp` defines each one, with the standard library only:
 | local timestamp | `type LocalDateTime struct{ Date Date; Time LocalTime }` |
 | interval | `type Interval struct{ Months, Days int32; Nanoseconds int64 }` |
 
-- Ken asked both models for a better name than `TimeOfDay`, and both chose
+- A maintainer asked both models for a better name than `TimeOfDay`, and both chose
   `LocalTime`. It pairs with `LocalDateTime`, it is the name of java.time and
   of Neo4j, and `dbimp.Time` would read like `time.Time`.
-- Ken asked whether `LocalTimestamp` names the third type better. Both
+- A maintainer asked whether `LocalTimestamp` names the third type better. Both
   models kept `LocalDateTime`: a Go reader takes a timestamp for an instant,
   and the type is a `Date` and a `LocalTime`, as in java.time, JDBC 4.2 and
   Neo4j.
-- Ken asked whether to import `cloud.google.com/go/civil`, and to name its
+- A maintainer asked whether to import `cloud.google.com/go/civil`, and to name its
   types with aliases. He chose to write the types here: `civil` has no
   interval, which dbimp writes anyway, its types are not an exact match,
   and it is a package of the root module `cloud.google.com/go`, whose graph

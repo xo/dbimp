@@ -12,6 +12,6 @@ context:
   page by page after `QueryContext` returns.
 
 A request that frees something on the server takes the context without its end, with a limit of 10 seconds, as D215
-does. Ken accepted the design of the driver on 2026-11-09 by D235, which sends `CancelOperation`, `CloseOperation` and
+does. A maintainer accepted the design of the driver on 2026-11-09 by D235, which sends `CancelOperation`, `CloseOperation` and
 `CloseSession`. This decision amends the text of rule 4 in AGENTS.md, which names the connection and the rows of a Hive
 query.

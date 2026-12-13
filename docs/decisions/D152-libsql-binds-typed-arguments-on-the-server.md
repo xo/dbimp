@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-10-01, at step 9 of the libSQL driver. This is items
+A maintainer decided this on 2026-10-01, at step 9 of the libSQL driver. This is items
 5, 6, 9 and 12 of step 9 of [DRIVER.md](../DRIVER.md) for libSQL.
 
 - NULL and a value that is missing are one value, because SQLite has no

@@ -13,7 +13,7 @@ of its steps, as step 6 measured:
   not an update.
 - InfluxDB 3 Core cannot delete one point (D85).
 
-Ken decided on 2026-09-28 that RoundTrip skips an update to NULL with a log
+A maintainer decided on 2026-09-28 that RoundTrip skips an update to NULL with a log
 line. He accepted the rest of this decision, which extends that choice, on
 2026-09-29:
 

@@ -28,26 +28,39 @@ conventions that `dbmeta` described for the `xo` repositories. W4 came from
 the review of the targets on the same day, from what the `cql` session
 learned when it rewrote `xo/cql`. W5 came from D23, and from what the `n1ql`
 session measured on the Couchbase query service. W6 came from the advice of
-the `dbmeta` session on `docs/DRIVER.md`. W7 came from Ken on 2026-09-27,
+the `dbmeta` session on `docs/DRIVER.md`. W7 came from a maintainer on 2026-09-27,
 who asked that every driver test CRUD, the features of its database and
-every native type, after it asks two models what they are. W8 came from Ken
-on 2026-09-27, who named SurrealDB as the second target, and W9 from Ken the
+every native type, after it asks two models what they are. W8 came from a maintainer
+on 2026-09-27, who named SurrealDB as the second target, and W9 from a maintainer the
 same day, who named Neo4j as the third. W10 came from the `dbmeta` session on
 2026-09-27, which found two faults of the SurrealDB driver through `usql`. W11
-came from Ken on 2026-09-27, who set the order of the drivers after Neo4j
-in D73. W12 came from that order, and D88 dropped it. W13 came from Ken on
+came from a maintainer on 2026-09-27, who set the order of the drivers after Neo4j
+in D73. W12 came from that order, and D88 dropped it. W13 came from a maintainer on
 2026-09-29, who asked for the ArangoDB driver, W14 from D94 and D110, and W15
-from D109. W16 came from Ken on 2026-09-29, who named Databend as the next
-target at step 1, W17 from D119, and W18 from Ken on 2026-09-29, who
-named TDengine as the next target at step 1. W19 came from Ken on
+from D109. W16 came from a maintainer on 2026-09-29, who named Databend as the next
+target at step 1, W17 from D119, and W18 from a maintainer on 2026-09-29, who
+named TDengine as the next target at step 1. W19 came from a maintainer on
 2026-09-30, who named Apache Pinot as the next target at step 1. W20 came
-from Ken on 2026-09-30, who asked for one table of every type of every
-driver after D135, and W21 from D138. W22 came from Ken on 2026-09-30,
-who named rqlite as the next target at step 1. W23 came from Ken on 2026-10-01,
-who named libSQL and Turso as the next target at step 1. W24 came from Ken on
-2026-10-01, who named Avatica as the next driver at step 1. W25 to W31 and W32 came
-from Ken on 2026-10-01, who named Druid, Drill, Solr, Elasticsearch,
-OpenSearch and DynamoDB as the next six at step 1 (D162).
+from a maintainer on 2026-09-30, who asked for one table of every type of every
+driver after D135, and W21 from D138. W22 came from a maintainer on 2026-09-30,
+who named rqlite as the next target at step 1. W23 came from a maintainer on 2026-10-01,
+who named libSQL and Turso as the next target at step 1. W24 came from a maintainer on
+2026-10-01, who named Avatica as the next driver at step 1. W25 to W30 came
+from a maintainer on 2026-10-01, who named Druid, Drill, Solr, Elasticsearch,
+OpenSearch and DynamoDB as the next six at step 1 (D162). W31 came from a maintainer
+on 2026-10-07, who added Trino and Presto (D173), and W32 from a maintainer the same
+day, who added ClickHouse (D174). W33 came from a maintainer on 2026-10-08,
+who named VoltDB as the next target at step 1 (D179). W34 came from a maintainer on
+2026-10-08 (D182). W35 to W37 and W39 came from a maintainer on 2026-10-10, who named
+BigQuery, Cosmos DB, Athena and Databricks (D184 and D188). W38 came from a maintainer
+on 2026-10-10 (D185). W40 came from a maintainer on 2026-10-10, with D190. W41, W43 and
+W45 came from `dbmeta` on 2026-10-11, and a maintainer decided each the same day
+(D190, D198 and D201). W42 and W46 came from `usql` on 2026-10-11. W44 came
+from a maintainer on 2026-10-11 (D200). W47 and W48 came from a maintainer on 2026-10-29. W49
+and W50 came from a maintainer and `dbmeta` on 2026-10-30. W51 came from `usql` on
+2026-11-02, W52 from `tblfmt` on 2026-11-04, W53 from `cassandra` on
+2026-11-04, and W54 and W55 from `usql` on 2026-11-08. W56 came from a maintainer on
+2026-11-09.
 
 ## W1. Set up the repository in the xo layout. Done.
 
@@ -55,7 +68,7 @@ Write the three root documents, `docs/PLAN.md` and this file, the lint
 configuration, the CI workflow, the tests for the documents and the skills,
 and the copies of the two agent skills. See D3, D10, D11 and D12.
 
-Ken reviewed it and it went into the first commit on 2026-09-27.
+A maintainer reviewed it and it went into the first commit on 2026-09-27.
 
 ## W2. Add the first driver. Done.
 
@@ -68,15 +81,15 @@ W5 wrote the Couchbase driver, and `v0.1.0` released it on 2026-09-27.
 ## W3. Run the integration tests in CI. Done.
 
 The jobs `releases` and `integration` went into `.github/workflows/test.yml`
-on 2026-09-27, staged for Ken to review, with the pin `ec91128` and the
+on 2026-09-27, staged for a maintainer to review, with the pin `ec91128` and the
 owner `dbimp-ci`. The products come from the folders of `testdata/`, because
-a driver has the name of its product (D30). Ken committed them on
+a driver has the name of its product (D30). A maintainer committed them on
 2026-09-27, and the first run passed on couchbase-7.2.9 and couchbase-8.0.3
 as both principals:
 https://github.com/xo/dbimp/actions/runs/36309539254.
 
 `dbmeta` committed dbmeta D101 and dbmeta D102 on 2026-09-27, as `eb35c7c`.
-The pin moved to that commit, staged for Ken to review. From dbmeta D102,
+The pin moved to that commit, staged for a maintainer to review. From dbmeta D102,
 `dbrun list --json` and `dbrun dsn --json` have a field `principals`, with
 the administrator first and then the ordinary user, each with its own `url`. The workflow reads the
 `url` of the principal with the role `user`, and no longer builds that DSN
@@ -144,7 +157,7 @@ D36 for reading and closing a result. Cover each of these points, which the
 
 [DESIGN.md](DESIGN.md) holds the design, and the last section maps each
 point above to the code. The code is in the root package and in `dbimptest`
-(D37). Ken committed it on 2026-09-27 as `f1dfe6d`.
+(D37). A maintainer committed it on 2026-09-27 as `f1dfe6d`.
 
 ## W5. Write the Couchbase driver. Done.
 
@@ -154,7 +167,7 @@ It replaces `xo/n1ql`. Do W4 and W6 first, then follow
 fact about the query service and every fault of `go_n1ql` that the driver
 must not repeat.
 
-Ken decided the questions of step 9 in D38 to D42. The driver has
+A maintainer decided the questions of step 9 in D38 to D42. The driver has
 transactions from its first release (D41), so step 6 also records
 `COMMIT WORK`, a `txid` that expired, and a `txid` sent after the end.
 
@@ -170,15 +183,15 @@ integration tests read `COUCHBASE_DSN` (D9).
 
 The `dbmeta` session added the ordinary user on 2026-09-27 (D31, and
 dbmeta D96). Two questions about the output of `dbrun dsn --json` remain,
-and each is a change to `dbrun`, so it goes to Ken through the `dbmeta`
+and each is a change to `dbrun`, so it goes to a maintainer through the `dbmeta`
 session once step 9 settles the URL. The first asks how `dbrun` prints the
 `couchbase://` URL: as a second field, or in a form for each consumer. The
 second asks whether it also prints a DSN for the ordinary user. `dbrun` now
 prints the `couchbase://` URL in the field `url`, so the first question is
-answered. Ken answered the second on 2026-09-27: `dbrun` prints every
+answered. A maintainer answered the second on 2026-09-27: `dbrun` prints every
 principal (dbmeta D102).
 
-Steps 8 to 15 went in on 2026-09-27, staged for Ken to review. The package
+Steps 8 to 15 went in on 2026-09-27, staged for a maintainer to review. The package
 `couchbase` holds the driver, with its DSN, contract, replay and table tests.
 `couchbase/integration_test.go` names a test for each entry of the survey,
 and every one passed on 7.2.9, 7.6.12 and 8.0.3 as both principals on
@@ -192,8 +205,8 @@ which each have a test now:
 4. A large float that is a whole number arrives as its digits, and is a
    `*apd.Decimal`, which D39 said never arrives.
 
-Ken committed steps 8 to 17 on 2026-09-27 as `373a7d6`. The workflow passed
-on it: https://github.com/xo/dbimp/actions/runs/36309539254. Ken approved
+A maintainer committed steps 8 to 17 on 2026-09-27 as `373a7d6`. The workflow passed
+on it: https://github.com/xo/dbimp/actions/runs/36309539254. A maintainer approved
 the tag, and the release `v0.1.0` is public:
 https://github.com/xo/dbimp/releases/tag/v0.1.0.
 
@@ -203,25 +216,25 @@ The requests of step 16 went to the sessions of `dburl`, `usql` and
 1. `dburl`: rename the scheme to `couchbase` with `n1ql` as an alias, set
    `GoPackage` to `github.com/xo/dbimp/couchbase` and `RequiresCGO` to
    false, and make the generator write the URL of D35. Whether the
-   `Dialect` becomes `couchbase` now is a question for Ken.
+   `Dialect` becomes `couchbase` now is a question for a maintainer.
 2. `usql`: import the driver, drop the `strconv.Unquote` in `Version`,
    change the prefix of its errors, and add a long `txtimeout` default
    (D46).
-3. `dbmeta`: measure its model on the driver, and ask Ken whether
+3. `dbmeta`: measure its model on the driver, and ask a maintainer whether
    `dbrun dsn --json` prints a DSN for the ordinary user.
 
 The `dburl` session reported on 2026-09-27 that its change is staged for
-Ken. The `Driver` of the scheme is `couchbase`, with the aliases `n1ql` and
+a maintainer. The `Driver` of the scheme is `couchbase`, with the aliases `n1ql` and
 `n1`, and the `Dialect` is `couchbase`. Its generator writes no default
 port, because the driver picks 8093 or 18093 from `tls`. It checked the
-output of the generator against `couchbase.ParseDSN` at `v0.1.0`. Ken
+output of the generator against `couchbase.ParseDSN` at `v0.1.0`. A maintainer
 then ruled that the generator writes the default port, as rule 7 of `dburl`
 says: 8093, or 18093 when `tls` is true by `strconv.ParseBool`, which is how
 the driver reads it. `dburl` released it as `v0.33.0` on 2026-09-27, as
 dburl D25. dburl D34 later removed that port, because the driver picks it.
 
 The `usql` session reported on 2026-09-27 that its change is staged for
-Ken. `drivers/couchbase` imports the driver at `v0.1.0`, reads the version
+a maintainer. `drivers/couchbase` imports the driver at `v0.1.0`, reads the version
 with no `strconv.Unquote`, reports the code and the message of an `Error`,
 and adds `txtimeout=30m` to a URL that has none. It does not set
 `durability_level`. It can commit only after `dburl` tags the rename of the
@@ -229,17 +242,17 @@ scheme, because `usql` pins `dburl` `v0.32.0`, where the scheme is still
 `n1ql`. `dburl` `v0.33.0` has the rename, and the `usql` session was told.
 
 The `usql` session reported on 2026-09-27 that its change is staged for
-Ken, on `dburl` `v0.33.0`, and that its tests pass. `couchbase://` and
+a maintainer, on `dburl` `v0.33.0`, and that its tests pass. `couchbase://` and
 `n1ql://` both reach the driver through `usql`.
 
 The `dbmeta` session reported on 2026-09-27 that its change is staged for
-Ken. It uses the driver at `v0.1.0`, and renames its dialect from `n1ql` to
+a maintainer. It uses the driver at `v0.1.0`, and renames its dialect from `n1ql` to
 `couchbase` (dbmeta D101). It measured its model on 8.0.3 through the
 driver, as both principals.
 
 Each of the three sessions reported that its change is staged, so this item
 is done. `usql` committed its change on 2026-09-27 as `8407785`, on `dbimp`
-`v0.1.0` and `dburl` `v0.33.0`. Ken decided that `usql` does not set
+`v0.1.0` and `dburl` `v0.33.0`. A maintainer decided that `usql` does not set
 `durability_level`. Its README explains `durability_level=none` for a server
 of one node instead.
 
@@ -271,13 +284,13 @@ forgot" in [DRIVER.md](DRIVER.md) lists them. When the gates went in, the
 repository had no driver, so each gate passed with nothing to read. `gates_self_test.go` makes
 sure that each gate passes a complete driver and fails an incomplete one.
 The code and the design of W4 went in with the gates, on 2026-09-27, staged
-for Ken to review. Ken committed them the same day as `f1dfe6d`.
+for a maintainer to review. A maintainer committed them the same day as `f1dfe6d`.
 
 ## W7. Add the survey of features and the round trip of types. Done.
 
 Steps 5a and 14a of [DRIVER.md](DRIVER.md) needed three things, which went
-in on 2026-09-27, staged for Ken to review. Gemini and DeepSeek proposed the
-parts, and Ken asked for them.
+in on 2026-09-27, staged for a maintainer to review. Gemini and DeepSeek proposed the
+parts, and a maintainer asked for them.
 
 1. `dbimptest.Features` is the form of `testdata/<driver>/features.json`.
 2. `dbimptest.RoundTrip` runs the round trip of one type. It runs every step
@@ -289,18 +302,18 @@ parts, and Ken asked for them.
    the gate itself.
 
 [DESIGN.md](DESIGN.md) describes the first two, and the table in
-[DRIVER.md](DRIVER.md) lists the gate. Ken committed them on 2026-09-27 as
+[DRIVER.md](DRIVER.md) lists the gate. A maintainer committed them on 2026-09-27 as
 `c9795a5`.
 
 Two ideas of the models were not taken. A gate on the history of git, which
 makes sure that the survey came before the tests, breaks when a branch is
-rebased or squashed, and Ken reviews the order of the work anyway. A linter
+rebased or squashed, and a maintainer reviews the order of the work anyway. A linter
 that looks for a comparison after each `Scan` is a guess, and the helper
 does the comparing itself.
 
 ## W8. Write the SurrealDB driver. Done.
 
-Ken named SurrealDB as the second target on 2026-09-27 (Q1 in
+A maintainer named SurrealDB as the second target on 2026-09-27 (Q1 in
 [PLAN.md](PLAN.md)). Follow [DRIVER.md](DRIVER.md) from step 2.
 [SURREALDB.md](SURREALDB.md) holds every fact about its HTTP interface.
 
@@ -309,7 +322,7 @@ the Nightly tier, from dbmeta D103 at commit `78f1e44`, with the ordinary
 user `dbmeta_user`. When the work began, `dburl` had no scheme for
 SurrealDB, and `usql` had no driver for it.
 
-Steps 1 to 15 and 17 went in on 2026-09-27, staged for Ken to review. Ken
+Steps 1 to 15 and 17 went in on 2026-09-27, staged for a maintainer to review. A maintainer
 decided D47 to D57. The package `surrealdb` holds the driver, with its DSN,
 contract, replay, codec and table tests. `surrealdb/integration_test.go`
 names a test for each entry of the survey, and every one passed on 2.7.0,
@@ -322,7 +335,7 @@ recording command.
 The fuzz test of the DSN found a fault that `v0.1.0` has for Couchbase too:
 `net/url` reads the host `::` as `:`. `dbimp.ParseURL` now refuses it.
 
-Step 16 wrote these requests. Step 20 sends them after Ken approves the
+Step 16 wrote these requests. Step 20 sends them after a maintainer approves the
 release that holds the driver, and each names that tag:
 
 1. `dburl`: add a scheme whose `Driver` and `Dialect` are `surrealdb` (D47),
@@ -331,36 +344,36 @@ release that holds the driver, and each names that tag:
    `surrealdb://user:pass@host:port/<namespace>/<database>`, and passes the
    keys `tls`, `auth` and `encoding` through (D48, D49 and D51). It adds no
    port, because the driver uses 8000 (dburl D34). Aliases such as `surreal` are for
-   `dburl` and Ken.
+   `dburl` and a maintainer.
 2. `usql`: add `drivers/surrealdb`, which imports the driver. Its `Version`
    asserts `*sql.DB`, takes a `Conn`, and calls `surrealdb.Version` inside
    `Conn.Raw` (D57). Each statement of a query is a result set (D52), so it
    shows each one.
 3. `dbmeta`: nothing to change now. Its entry already holds what the tests
-   need. A model for SurrealDB is a question for Ken.
+   need. A model for SurrealDB is a question for a maintainer.
 
-Ken committed steps 1 to 17 on 2026-09-27 as `bd0f165`, and the workflow
+A maintainer committed steps 1 to 17 on 2026-09-27 as `bd0f165`, and the workflow
 passed on it, with 2.7.0 and 3.3.0 as both principals:
 https://github.com/xo/dbimp/actions/runs/36316196918. That is the gate of
-step 18. At Ken's request, the session tagged `v0.2.0` on `82c1902` the same day. It holds the
+step 18. At a maintainer's request, the session tagged `v0.2.0` on `82c1902` the same day. It holds the
 driver, and `dburl` released the scheme `surrealdb` in `v0.34.0`, checked
 against `v0.2.0` (dburl D26). The `usql` session added `drivers/surrealdb` on
 `v0.2.0` before step 20, in its commit `54c12a4` (W10). The release notes
 and the GitHub release of step 19, and the requests of step 20, waited for
-Ken. On 2026-09-29, Ken closed this item as overtaken: `v0.4.0` and
+a maintainer. On 2026-09-29, a maintainer closed this item as overtaken: `v0.4.0` and
 `v0.5.0` are the GitHub releases that hold the driver, and the step 20 of
 `v0.5.0` in W13 reached `dburl`, `dbmeta` and `usql`. The tag `v0.2.0` stays,
 with no GitHub release.
 
 ## W9. Write the Neo4j driver. Done.
 
-Ken named Neo4j as the third target on 2026-09-27 (Q1 in
+A maintainer named Neo4j as the third target on 2026-09-27 (Q1 in
 [PLAN.md](PLAN.md)). Cypher meets S by D58, so it is P1. `dbrun` runs the
 Enterprise Edition under the evaluation agreement (D59). Follow
 [DRIVER.md](DRIVER.md).
 
 When the work began, `dburl` had no scheme for Neo4j, and `usql` had no
-driver for it. Ken chose the aliases `nj`, `neo` and `n4j`. The `dbmeta`
+driver for it. A maintainer chose the aliases `nj`, `neo` and `n4j`. The `dbmeta`
 session was asked for the entry of step 4 on 2026-09-27, with the facts
 below, which this session read and did not measure:
 
@@ -380,14 +393,14 @@ below, which this session read and did not measure:
   keys and types of relationship, and cannot make an index or a constraint,
   so it is the proposal for the ordinary user.
 
-Steps 3 and 5a went in on 2026-09-27, staged for Ken to review:
+Steps 3 and 5a went in on 2026-09-27, staged for a maintainer to review:
 [NEO4J.md](NEO4J.md) is the draft of step 3, and
 `testdata/neo4j/features.json` is the survey, with every entry not measured.
 The Query API of 5.19 and later, `POST /db/<database>/query/v2`, is the
 interface to measure. It names the columns before the rows, and it has
 explicit transactions from 5.26.
 
-Steps 4 to 9 went in on 2026-09-27, staged for Ken to review:
+Steps 4 to 9 went in on 2026-09-27, staged for a maintainer to review:
 
 - Step 4: dbmeta commit `1335428` on `main` holds the entry, from
   dbmeta D106, with `neo4j-5.26.31` and `neo4j-2026.09.0` in the Tested tier.
@@ -399,11 +412,11 @@ Steps 4 to 9 went in on 2026-09-27, staged for Ken to review:
   are in the Second opinions of [NEO4J.md](NEO4J.md).
 - Step 8: [NEO4J.md](NEO4J.md) was complete, apart from the type table and
   the interface table of step 10.
-- Step 9: D60 to D69 in [decisions/](decisions/README.md). Ken chose the path, the
+- Step 9: D60 to D69 in [decisions/](decisions/README.md). A maintainer chose the path, the
   positional arguments, the three ways to cancel, the temporal types and the
   context of a transaction, and accepted the ten decisions, on 2026-09-27.
 
-Steps 10 to 17 went in on 2026-09-27, staged for Ken to review:
+Steps 10 to 17 went in on 2026-09-27, staged for a maintainer to review:
 
 - Step 10: `neo4j/tables_test.go` writes the type table and the interface
   table into [NEO4J.md](NEO4J.md).
@@ -423,11 +436,11 @@ The work found a fault in the root package: `dbimp.ArrayRows` took a row
 with fewer values than columns, and kept the values of the row before in
 the gap. It now returns `ErrColumnCount`, as [DESIGN.md](DESIGN.md) says.
 
-Step 16 wrote these requests. Step 20 sends them after Ken approves the
+Step 16 wrote these requests. Step 20 sends them after a maintainer approves the
 release that holds the driver, and each names that tag:
 
 1. `dburl`: add a scheme whose `Driver` and `Dialect` are `neo4j` (D60),
-   with the aliases `nj`, `neo` and `n4j` that Ken chose, the `GoPackage`
+   with the aliases `nj`, `neo` and `n4j` that a maintainer chose, the `GoPackage`
    `github.com/xo/dbimp/neo4j` and `RequiresCGO` false. Its generator writes
    `neo4j://user:pass@host:port/<database>`, and passes the keys `tls` and
    `cancel` through (D61 and D67). It adds no port, because the driver uses
@@ -441,14 +454,14 @@ release that holds the driver, and each names that tag:
    no columns, which `tblfmt` writes as `psql` does from `v0.19.1` (tblfmt
    D31).
 3. `dbmeta`: nothing to change now. `dbrun` names the URL of Neo4j from
-   dbmeta D109. A model for Neo4j is a question for Ken.
+   dbmeta D109. A model for Neo4j is a question for a maintainer.
 
-Ken committed steps 1 to 17 on 2026-09-27 as `b475894`, and the workflow
+A maintainer committed steps 1 to 17 on 2026-09-27 as `b475894`, and the workflow
 passed on it, on 5.26.31 and 2026.09.0:
 https://github.com/xo/dbimp/actions/runs/36330535630. That is the gate of
 step 18. The tag `v0.3.0` is on `b475894`, and `v0.4.0` is the first GitHub
 release that holds the driver. The release notes of `v0.3.0`, and the
-requests of step 20, waited for Ken. On 2026-09-29, Ken closed this item as
+requests of step 20, waited for a maintainer. On 2026-09-29, a maintainer closed this item as
 overtaken: `v0.4.0` and `v0.5.0` hold the driver, and the step 20 of
 `v0.5.0` in W13 reached `dburl`, `dbmeta` and `usql`. The tag `v0.3.0`
 stays, with no GitHub release. dburl D28 added
@@ -466,7 +479,7 @@ the SurrealDB driver, against 3.3.0 on 2026-09-27. It found two faults:
    not change (Q12 in [PLAN.md](PLAN.md)).
 2. A record id inside an array prints as the fields of `RecordID`, such as
    `[{"Table": "book", "ID": "earthsea"}]`. D70 gives it `MarshalText`, and
-   `TestRecordIDText` holds it. That change is committed in `b475894`, and Ken
+   `TestRecordIDText` holds it. That change is committed in `b475894`, and a maintainer
    accepted D70 on 2026-09-29.
 
 The session also reported that a `usql` user who writes `$1` gets a parse
@@ -480,7 +493,7 @@ the recordings of 3.3.0, from the source of `usql` and of `tblfmt` v0.16.0,
 and from `tblfmt` run on a result set with no rows.
 
 A fix reaches `usql` only in a new release of `dbimp`, by steps 18 to 20 of
-[DRIVER.md](DRIVER.md). The first fault needs nothing more, and Ken accepted
+[DRIVER.md](DRIVER.md). The first fault needs nothing more, and a maintainer accepted
 D70 on 2026-09-29, so this item is done. The tag `v0.3.0` holds the fix of
 the second fault, and `usql` has it through `v0.4.0`.
 
@@ -491,15 +504,15 @@ InfluxDB was the next target, by D73. Follow [DRIVER.md](DRIVER.md) from step
 rqlite, libSQL and then Avatica (D73, D74 and D88). Each one gets a work
 item of its own when its turn comes.
 
-Step 3 went in on 2026-09-28 for each target that D73 names, staged for Ken
+Step 3 went in on 2026-09-28 for each target that D73 names, staged for a maintainer
 to review: [INFLUXDB.md](INFLUXDB.md), [CRATEDB.md](CRATEDB.md),
 [ARANGODB.md](ARANGODB.md), [DATABEND.md](DATABEND.md),
 [TDENGINE.md](TDENGINE.md), [PINOT.md](PINOT.md), [RQLITE.md](RQLITE.md) and
 [LIBSQL.md](LIBSQL.md). Each is a draft, with every fact not measured, and
-each lists its open questions for Ken at its end. D76 names the Databend,
+each lists its open questions for a maintainer at its end. D76 names the Databend,
 libSQL and CrateDB drivers ahead of their turn.
 
-Ken decided these on 2026-09-28, and they are staged for his review:
+A maintainer decided these on 2026-09-28, and they are staged for his review:
 
 - D75: Flux meets S, so Flux does not rule out InfluxDB 2.
 - D77: a JSON result that is an array of objects becomes rows by rule 2 of
@@ -519,7 +532,7 @@ On 2026-09-28, dbmeta D112 and dbmeta D114 added the `dbrun` entries for
 InfluxDB 3, and for InfluxDB 1 and 2. `dbmeta` committed them the same day,
 so step 4 is done.
 
-Steps 5 to 8 went in on 2026-09-28, staged for Ken to review:
+Steps 5 to 8 went in on 2026-09-28, staged for a maintainer to review:
 
 - Step 5a: `testdata/influxdb/features.json` asked Gemini, DeepSeek and four
   clients. Every entry has a verdict from a server.
@@ -533,18 +546,18 @@ Steps 5 to 8 went in on 2026-09-28, staged for Ken to review:
   3.11.5.
 - Step 8: [INFLUXDB.md](INFLUXDB.md) holds every measured fact.
 
-Ken decided the rest of step 9 on the same day: D80 (the columns of SQL
+A maintainer decided the rest of step 9 on the same day: D80 (the columns of SQL
 come from `DESCRIBE`), D81 (a series of InfluxQL is a result set with its
 name and its tags), D82 (the DSN), and D83 (chunks only on InfluxDB 1, the
 gaps in `statement_id`, and the numbers of InfluxQL).
 
-Steps 10 to 17 went in on 2026-09-28, staged for Ken to review:
+Steps 10 to 17 went in on 2026-09-28, staged for a maintainer to review:
 
 - Steps 10 to 13: the package `influxdb/`, its type table and interface
   table in [INFLUXDB.md](INFLUXDB.md), the contract, the replay of every
   recording, and the DSN tests. The fuzz test ran for 60 seconds, with 20
   million inputs, and found nothing.
-- Ken decided D85 on the same day: the driver takes INSERT of the `influx`
+- A maintainer decided D85 on the same day: the driver takes INSERT of the `influx`
   shell and sends it to `/write`, and sends DELETE to the server. On
   2026-09-29 he accepted D86, the three fields that let RoundTrip serve
   InfluxDB, and added the rule for the column time to D83.
@@ -575,22 +588,22 @@ the driver:
    `influxdb.Dialect`, each inside `sql.Conn.Raw` (D78). An InfluxQL result
    has a result set for each series, so it needs `NextResultSet` (D81).
 
-Ken committed steps 1 to 17 on 2026-09-29 as `8548135` and `e29bd29`. The
+A maintainer committed steps 1 to 17 on 2026-09-29 as `8548135` and `e29bd29`. The
 workflow passed on `e29bd29`, on 1.13.1, 2.9.1, 3.9.13 and 3.11.5, which is
 the gate of step 18:
-https://github.com/xo/dbimp/actions/runs/36469657061. At Ken's request, the
+https://github.com/xo/dbimp/actions/runs/36469657061. At a maintainer's request, the
 session tagged `v0.4.0` on `e29bd29` and published it the same day, which is the
 gate of step 19: https://github.com/xo/dbimp/releases/tag/v0.4.0. The
-requests of step 20 waited for Ken. On 2026-09-29, Ken closed this item as
+requests of step 20 waited for a maintainer. On 2026-09-29, a maintainer closed this item as
 overtaken: the step 20 of `v0.5.0` in W13 reached `dburl`, `dbmeta` and
 `usql`, and `usql` checked the InfluxDB driver of `v0.5.0` on a server.
 
 ## W12. Write the CrateDB driver. Dropped.
 
-CrateDB was second in the order after Neo4j (D73). Ken decided on
+CrateDB was second in the order after Neo4j (D73). A maintainer decided on
 2026-09-29 that dbimp writes no driver for it (D88). `usql` reaches it with
 `pgx` on the PostgreSQL wire protocol, which the `dbmeta` session measured
-on 6.4.5 that day, and `dbmeta` reads it through a dialect of its own. Ken
+on 6.4.5 that day, and `dbmeta` reads it through a dialect of its own. A maintainer
 asks the `dbmeta` session for the dialects of CrateDB and CockroachDB
 himself. Step 3 of the driver is in [CRATEDB.md](CRATEDB.md), which stays as
 the record of why. ArangoDB is the next driver.
@@ -599,7 +612,7 @@ the record of why. ArangoDB is the next driver.
 
 ArangoDB is the next target, by D73 and D88. Follow [DRIVER.md](DRIVER.md).
 Step 1 is done by D73, and step 2 by D75 and the entry of dbmeta D112, which
-starts 3.12.12. Step 3 is in [ARANGODB.md](ARANGODB.md). Ken asked on
+starts 3.12.12. Step 3 is in [ARANGODB.md](ARANGODB.md). A maintainer asked on
 2026-09-29 for the work to begin.
 
 Steps 4 to 17a went in on 2026-09-29:
@@ -609,7 +622,7 @@ Steps 4 to 17a went in on 2026-09-29:
   a header too, for `x-arango-trx-id`.
 - Step 7: the leads of Gemini and DeepSeek were tested. In the second round,
   on 2026-09-29, DeepSeek gave no answer.
-- Step 9: Ken decided D89 to D94, D99, D103, D104 and D106 on 2026-09-29.
+- Step 9: a maintainer decided D89 to D94, D99, D103, D104 and D106 on 2026-09-29.
   D94 is the convention of every HTTP driver: the secret is the password,
   and `auth=basic|bearer`.
 - Steps 10 to 14a: the package `arangodb/`, its tables, the contract, the
@@ -620,13 +633,13 @@ Steps 4 to 17a went in on 2026-09-29:
   integration tests passed against that commit on 2026-09-29, as both
   principals. `actionlint` passes on the workflow.
 - Step 17a: `## Compared with Couchbase` is in ARANGODB.md, and D97 gave
-  SurrealDB, Neo4j and InfluxDB the same section. Ken reviewed them before
+  SurrealDB, Neo4j and InfluxDB the same section. A maintainer reviewed them before
   step 18 (D97).
 
-Ken committed steps 4 to 17a on 2026-09-29 as `109da2c` and `611397c`. The
+A maintainer committed steps 4 to 17a on 2026-09-29 as `109da2c` and `611397c`. The
 workflow passed on `611397c`, on every release of every driver, with
 `arangodb-3.12.12` for the first time, which is the gate of step 18:
-https://github.com/xo/dbimp/actions/runs/36501952076. At Ken's request, the
+https://github.com/xo/dbimp/actions/runs/36501952076. At a maintainer's request, the
 session tagged `v0.5.0` on `c6167b3`, on which the workflow passed too, and
 published it the same day, which is the gate of step 19:
 https://github.com/xo/dbimp/releases/tag/v0.5.0.
@@ -642,7 +655,7 @@ Step 20 sent the requests below on 2026-09-29, each naming `v0.5.0`:
   `v0.4.0`, are fixed.
 - `dbmeta` has no model for ArangoDB, InfluxDB or Neo4j, and uses only the
   Couchbase driver, at `v0.1.0`. It moves its test module to `v0.5.0`, and
-  runs the three releases of Couchbase, after Ken decides on the change that
+  runs the three releases of Couchbase, after a maintainer decides on the change that
   it has staged. So this item stays open until `dbmeta` reports.
 
 `dbmeta` moved its test module from dbimp `v0.1.0` straight to `v0.6.0`
@@ -691,7 +704,7 @@ and sends no user.
 Couchbase stays with basic authentication, and SurrealDB keeps its key
 `auth` for the level of the user (D110). Record it in the next release.
 
-It went in on 2026-09-29. Ken decided D116: `auth=bearer` sends `Token` to
+It went in on 2026-09-29. A maintainer decided D116: `auth=bearer` sends `Token` to
 InfluxDB 2, which refuses `Bearer`, and `Bearer` to every other release and
 to Neo4j. The root package holds `dbimp.SetAuth` and `Query.Auth`, which the
 ArangoDB, InfluxDB and Neo4j drivers share. `TestIntegrationBearer` passed on
@@ -752,7 +765,7 @@ ArangoDB 3.12.12, SurrealDB 2.7.0 and 3.3.0, InfluxDB 1.13.1, 2.9.1 and
 
 ## W16. Write the Databend driver. Done.
 
-Databend is the next target, by D73 and D88. Ken named it at step 1 on
+Databend is the next target, by D73 and D88. A maintainer named it at step 1 on
 2026-09-29. Follow [DRIVER.md](DRIVER.md). Step 3 is in
 [DATABEND.md](DATABEND.md), and D76 decides that this driver replaces the
 Go driver in `usql` and `dburl`.
@@ -774,7 +787,7 @@ Steps 5a to 8 went in on 2026-09-29:
 - Step 8: DATABEND.md holds the measured facts. Each entry of
   `features.json` has a verdict.
 
-Step 9 is D117 to D123, which Ken decided on 2026-09-29. D124, which he
+Step 9 is D117 to D123, which a maintainer decided on 2026-09-29. D124, which he
 decided the same day, amends D120: a decimal argument goes as a string,
 because the server reads a JSON number with a fraction as a `Float64`.
 
@@ -794,15 +807,15 @@ Steps 10 to 17a went in on 2026-09-29:
   move, and its two Databend jobs failed on the key `sslmode`, as expected.
 - Step 16: `SELECT version();` gives the version to both principals. The
   requests below wait for the release.
-- Step 17a: `## Compared with Couchbase` is in DATABEND.md, and Ken
+- Step 17a: `## Compared with Couchbase` is in DATABEND.md, and a maintainer
   reviewed it on 2026-09-29. He decided D125 for the one difference that no
   decision explained: `RowsAffected` returns an error for a statement whose
   result names no count, such as `REPLACE INTO`.
 
-Ken committed steps 2 to 17a on 2026-09-29 as `198a3ed`, and the pin as
+A maintainer committed steps 2 to 17a on 2026-09-29 as `198a3ed`, and the pin as
 `54e9563`. The workflow passed on `54e9563`, on every release of every
 driver, with both releases of Databend for the first time, which is the gate
-of step 18: https://github.com/xo/dbimp/actions/runs/36566730781. At Ken's
+of step 18: https://github.com/xo/dbimp/actions/runs/36566730781. At a maintainer's
 request, the session tagged `v0.6.0` on `54e9563` and published it the same
 day, which is the gate of step 19:
 https://github.com/xo/dbimp/releases/tag/v0.6.0. The release also holds the
@@ -819,12 +832,12 @@ Databend.
 `usql` staged its switch to `v0.6.0` and dburl `v0.37.0`, and measured it on
 both releases. It found that D122 dropped `USE` and `SET` between its
 statements, because `database/sql` calls `ResetSession` each time a
-connection goes back to the pool. Ken decided D126 the same day, which drops
+connection goes back to the pool. A maintainer decided D126 the same day, which drops
 `ResetSession`. It also found that a DDL statement, whose result names no
 count, gives no `RowsAffected` (D125), and `usql` maps that error to 0 in its
 driver. D126 needs a release, which this item waits for.
 
-At Ken's request, the session released D126 in `v0.6.1` on `42e2f36`, on
+At a maintainer's request, the session released D126 in `v0.6.1` on `42e2f36`, on
 which the workflow passed on every release, and sent it to `usql` the same
 day: https://github.com/xo/dbimp/releases/tag/v0.6.1.
 
@@ -849,10 +862,12 @@ back, and a transaction worked. That closed this item.
 
 ## W17. Read Databend in Arrow as well as JSON
 
-This item has the lowest priority of the backlog. Ken asked for it on
+This item has the lowest priority of the backlog. A maintainer asked for it on
 2026-09-29, in D119. The Databend driver reads JSON only. Arrow is a binary
-encoding, so it needs Ken's approval before any code (D13), whether a
-package or a reader written here.
+encoding, so it needed a maintainer's approval before any code (D13). A maintainer approved it
+on 2026-12-14, written here with the standard library, in the package
+`github.com/xo/dbimp/arrow` so that no other driver links it (D239). The item
+is still open: the measurement below comes first.
 
 - Measure what Arrow carries on each release in the range, from 1.2.899,
   which the Go driver needs: the request with `arrow_result_version_max`
@@ -863,7 +878,7 @@ package or a reader written here.
 
 ## W18. Write the TDengine driver. Dropped.
 
-TDengine is the next target, by D73 and D88. Ken named it at step 1 on
+TDengine is the next target, by D73 and D88. A maintainer named it at step 1 on
 2026-09-29. Follow [DRIVER.md](DRIVER.md). Step 3 is in
 [TDENGINE.md](TDENGINE.md). `usql` has no driver for TDengine, so this
 driver replaces none (D24), and `dburl` holds the provisional scheme
@@ -873,34 +888,34 @@ Step 6 measures first the question at the end of TDENGINE.md: whether the
 server drops an error that comes after some rows, and whether
 `restfulRowLimit` cuts a result with no sign. Either one meets a condition
 of "When it cannot be a driver" in DRIVER.md, and then the work stops for
-Ken.
+a maintainer.
 
 Step 2 went in on 2026-09-29: R, H and S hold on 3.3.8.8 and 3.4.2.8, as
 both principals. The first measurement of step 6 stopped the work: a query
 killed while its result streams ends with a valid body, `code` 0 and a
 `rows` that counts only what was sent, on both releases (TDENGINE.md,
 Errors). So the server cuts a result short with no sign (D21), and the work
-waits for Ken.
+waits for a maintainer.
 
-Ken asked on 2026-09-29 for the WebSocket interface to be measured first.
+A maintainer asked on 2026-09-29 for the WebSocket interface to be measured first.
 It reports the failure that REST loses: after `DROP DATABASE` during the
 fetches, the next `fetch` answered `code` 24 on both releases, where REST
 ended with `code` 0 and a partial `rows`. Its rows arrive as binary blocks
 of taosd, and it is no request of HTTP for each statement (D14). The work
-waits for Ken again.
+waits for a maintainer again.
 
-Ken decided the same day that dbimp writes no driver for TDengine, and moved
+A maintainer decided the same day that dbimp writes no driver for TDengine, and moved
 it to P3 (D127). TDENGINE.md stays as the record of why. Apache Pinot is the
 next target.
 
 ## W19. Write the Apache Pinot driver. Done.
 
-Apache Pinot is the next target, by D73 and D127. Ken named it at step 1 on
+Apache Pinot is the next target, by D73 and D127. A maintainer named it at step 1 on
 2026-09-30. Follow [DRIVER.md](DRIVER.md). Step 3 is in [PINOT.md](PINOT.md).
 `usql` has no driver for Pinot, so this driver replaces none (D24), and
 `dburl` holds the provisional scheme `pinot` (dburl D36).
 
-Step 6 measures first two points that can stop the work for Ken: Pinot takes
+Step 6 measures first two points that can stop the work for a maintainer: Pinot takes
 no insert, update or delete of rows through SQL, which DRIVER.md names as a
 stop, and the Broker builds each whole result before it sends it, which
 the cursor of `getCursor=true` can page.
@@ -908,7 +923,7 @@ the cursor of `getCursor=true` can page.
 Step 2 went in on 2026-09-30: R, H and S hold on 1.4.0 and 1.5.1, as both
 principals. The first measurements of step 6 found that the Broker refuses
 every insert, update and delete of rows, on both engines, and that the cursor
-pages a result (PINOT.md, Parameters). The work waited for Ken, as DRIVER.md
+pages a result (PINOT.md, Parameters). The work waited for a maintainer, as DRIVER.md
 says for a server that refuses one of insert, select, update and delete, and
 he decided D128 the same day: the driver runs queries and takes no write.
 
@@ -920,7 +935,7 @@ Steps 5a to 9 went in on 2026-09-30:
   recorder gained `-second` and `"server": "second"`, so that the setup of
   the script makes its tables and loads its rows through the Controller,
   which the `dbmeta` session publishes as the second port of the entry.
-- Step 9 is D128 to D133, which Ken decided on 2026-09-30. He accepted
+- Step 9 is D128 to D133, which a maintainer decided on 2026-09-30. He accepted
   D134 the same day, after the commit. It amends D133: the driver cancels
   only a query whose answer has not arrived.
 
@@ -945,15 +960,15 @@ Steps 10 to 17a went in on 2026-09-30:
   principal. `SELECT version()` fails with 700, and `GET /version` of the
   Broker is HTTP 404. The Controller gives it with no user (PINOT.md,
   Principals). The requests below wait for the release.
-- Step 17a: `## Compared with Couchbase` is in PINOT.md, and Ken
+- Step 17a: `## Compared with Couchbase` is in PINOT.md, and a maintainer
   reviewed it on 2026-09-30.
 
-Ken committed the type work of W20 and W21 and the pin on 2026-09-30 as
+A maintainer committed the type work of W20 and W21 and the pin on 2026-09-30 as
 `25131b5`. The workflow passed on `25131b5`, on every release of every
 driver, with both releases of Pinot for the first time, which is the gate
 of step 18: https://github.com/xo/dbimp/actions/runs/36682954332. Its first
 attempt failed on `TestIntegrationErrors` of Databend 1.2.881 only, and a
-second attempt of that job passed. At Ken's request, the session tagged
+second attempt of that job passed. At a maintainer's request, the session tagged
 `v0.7.0` on `25131b5` and published it the same day, which is the gate of
 step 19: https://github.com/xo/dbimp/releases/tag/v0.7.0.
 
@@ -973,7 +988,7 @@ types of D138 and D139 printed as ISO 8601 on Neo4j, Databend and InfluxDB,
 and nothing in `usql` named a type that `v0.7.0` removed. That closed this
 item.
 
-Ken committed steps 2 to 17a on 2026-09-30 as `7f29343`. He settled the
+A maintainer committed steps 2 to 17a on 2026-09-30 as `7f29343`. He settled the
 `JSON` column that the multi-stage engine names `STRING` the same day with
 D135: a value has the Go type that fits the type that the server names.
 
@@ -994,7 +1009,7 @@ D135: a value has the Go type that fits the type that the server names.
 
 ## W20. Map the types of every driver onto one list of kinds. Done.
 
-Ken asked for this on 2026-09-30, after D135. He asked for a table of every
+A maintainer asked for this on 2026-09-30, after D135. He asked for a table of every
 type that every driver supports, with its Go type, for the types that the
 root package would share, and for a step of [DRIVER.md](DRIVER.md) that maps
 the types of a new driver, with two models, before any code is written.
@@ -1012,13 +1027,13 @@ The first part went in on 2026-09-30:
   documents, and step 8a of [DRIVER.md](DRIVER.md). The type table of each
   product document has the column Kind, which `TestEveryTypeHasAKind` holds.
 
-Ken reviewed the staged changes, which held the table of
+A maintainer reviewed the staged changes, which held the table of
 [TYPES.md](TYPES.md), and committed them on 2026-09-30 as `25131b5`. That
 closed this item.
 
 ## W21. Define the types of D138. Done.
 
-Ken decided D138 on 2026-09-30, and D139, which adds `OffsetTime` and
+A maintainer decided D138 on 2026-09-30, and D139, which adds `OffsetTime` and
 `Vector`, the same day. This item carries both out.
 
 The work went in on 2026-09-30:
@@ -1042,20 +1057,20 @@ The work went in on 2026-09-30:
   1.2.881 and 1.2.948, and InfluxDB 1.13.1, 2.9.1, 3.9.13 and 3.11.5, before
   D139. They ran again on Neo4j and Databend after it.
 
-Ken committed the work on 2026-09-30 as `25131b5`, and approved its
+A maintainer committed the work on 2026-09-30 as `25131b5`, and approved its
 release in `v0.7.0` the same day. The notes of the release say which Go type
 changes for a caller of each driver. That closed this item.
 
 ## W22. Write the rqlite driver. Done.
 
-rqlite is the next target, by D73. Ken named it at step 1 on 2026-09-30,
+rqlite is the next target, by D73. A maintainer named it at step 1 on 2026-09-30,
 after the release of `v0.7.0`. Follow [DRIVER.md](DRIVER.md). Step 3 is in
 [RQLITE.md](RQLITE.md). `usql` has no driver for rqlite, so this driver
 replaces none (D24), and `dburl` holds the provisional scheme `rqlite`
 (dburl D36). The `dbmeta` session staged a model for rqlite the same day
 (dbmeta D148), which runs through gorqlite until this driver exists.
 
-Steps 2 to 8a went in on 2026-09-30, staged for Ken's review:
+Steps 2 to 8a went in on 2026-09-30, staged for a maintainer's review:
 
 - Step 2: `dbrun` starts `rqlite-9.4.5` and `rqlite-10.3.6`, both in the
   Staged tier with the cadence `tested`. `POST /db/query` answered
@@ -1073,13 +1088,13 @@ Steps 2 to 8a went in on 2026-09-30, staged for Ken's review:
   the server, among them that a read runs on after the client leaves.
 - Step 8: RQLITE.md holds the measured facts, and each entry of
   `features.json` has a verdict.
-- Step 8a: the type table of RQLITE.md, which both models reviewed. Ken
+- Step 8a: the type table of RQLITE.md, which both models reviewed. A maintainer
   reviewed it on 2026-09-30 and decided D140: a column follows the rules of
   affinity of SQLite, a value that does not fit its column keeps the Go type
   of its JSON form, a `DATE` is a `dbimp.Date` and a `DATETIME` a
   `dbimp.LocalDateTime`, and `ANY` is not a supported type.
 
-Step 9 is D141 to D145, which Ken decided on 2026-09-30: the DSN
+Step 9 is D141 to D145, which a maintainer decided on 2026-09-30: the DSN
 `rqlite://user:password@host:port` with the keys `tls`, `level` and
 `freshness` (D141), one statement a request, a query on `/db/request` and a
 count of 0 for a statement that changes no rows (D142), each argument bound
@@ -1087,7 +1102,7 @@ on the server, with a string of the form `x'...'` written as a literal
 (D143), no transactions (D144), and `db_timeout` from the deadline of the
 context (D145).
 
-Steps 10 to 17a went in on 2026-09-30, staged for Ken's review:
+Steps 10 to 17a went in on 2026-09-30, staged for a maintainer's review:
 
 - Steps 10 to 13: the package `rqlite/`, its tables, the contract, the
   replay tests, the unit tests of the types, the arguments and the options,
@@ -1095,7 +1110,7 @@ Steps 10 to 17a went in on 2026-09-30, staged for Ken's review:
 - Steps 14 and 14a: the integration tests passed on 9.4.5 and 10.3.6, as
   both principals, 127 on each with none skipped, with the round trip of
   every type. They found that 9.4.5 ignores `db_timeout` for a read on
-  `/db/request`. Ken decided D146 the same day: `WithTimeout` ends the
+  `/db/request`. A maintainer decided D146 the same day: `WithTimeout` ends the
   request at that time too, which stops a read on both releases. They also
   found that a BLOB in a column with no declared type is damaged when it is
   in the first row, and that a read of a table hides a later index from the
@@ -1103,7 +1118,7 @@ Steps 10 to 17a went in on 2026-09-30, staged for Ken's review:
 - Step 15: the workflow needs no change but its pin. The `url` of the entry
   of `dbrun` is an `http` URL, which the driver refuses. The session asked
   the `dbmeta` session on 2026-09-30 for the form of D141, and it staged
-  the change the same day, for Ken's review there. The integration tests
+  the change the same day, for a maintainer's review there. The integration tests
   passed with the `url` that the staged `dbrun` prints, 127 on each release
   with none skipped. The `dbmeta` session committed it as dbmeta `f7e3cbb`
   on 2026-09-30, with its rqlite model, and the pin moved there from
@@ -1112,13 +1127,13 @@ Steps 10 to 17a went in on 2026-09-30, staged for Ken's review:
   principals, and the header `X-Rqlite-Version` gives the release of
   rqlite on every answer. The requests below wait for the release.
 - Step 17a: `## Compared with Couchbase` is in RQLITE.md. Every difference
-  that a caller sees has a decision, or is a fact of the server. Ken
+  that a caller sees has a decision, or is a fact of the server. A maintainer
   reviewed it on 2026-09-30.
 
-Ken committed steps 2 to 17a and the pin on 2026-09-30 as `af64706`. The
+A maintainer committed steps 2 to 17a and the pin on 2026-09-30 as `af64706`. The
 workflow passed on `af64706`, on every release of every driver, with both
 releases of rqlite for the first time, which is the gate of step 18:
-https://github.com/xo/dbimp/actions/runs/36701186227. At Ken's request, the
+https://github.com/xo/dbimp/actions/runs/36701186227. At a maintainer's request, the
 session tagged `v0.8.0` on `af64706` and published it the same day, which
 is the gate of step 19: https://github.com/xo/dbimp/releases/tag/v0.8.0.
 Step 20 sent the requests below on 2026-10-01, each naming `v0.8.0`. The
@@ -1165,7 +1180,7 @@ driver, as both principals. That closed this item.
 
 ## W23. Write the libSQL and Turso driver. Done.
 
-libSQL and Turso are the next target, by D73. Ken named them at step 1 on
+libSQL and Turso are the next target, by D73. A maintainer named them at step 1 on
 2026-10-01. Follow [DRIVER.md](DRIVER.md). Step 3 is in
 [LIBSQL.md](LIBSQL.md), and D76 names the package `libsql`, with `turso` as an
 alias in `dburl`. `usql` has no driver for libSQL, so this driver replaces
@@ -1175,7 +1190,7 @@ Step 2 went in on 2026-10-01. `dbrun` starts `libsql-0.24.33`, in the Staged
 tier with the cadence `tested`. `POST /v2/pipeline` answered
 `SELECT sqlite_version()` as the administrator, so R, H and S hold.
 
-Step 4: the entry has one user, by basic authentication. Ken decided on
+Step 4: the entry has one user, by basic authentication. A maintainer decided on
 2026-10-01 that it gets an ordinary user through a JWT. The session asked
 the `dbmeta` session the same day for an entry that starts `sqld` with an
 Ed25519 key, and prints the administrator with a token that can write and
@@ -1192,13 +1207,13 @@ Steps 5a to 9 went in on 2026-10-01:
 - Step 7: both models were asked, and each lead was tested. Both were wrong
   that a disconnect leaves a statement running.
 - Steps 8 and 8a: LIBSQL.md holds the measured facts and the type table,
-  which Ken reviewed. He decided D147 the same day.
-- Step 9 is D148 to D152, which Ken decided on 2026-10-01.
+  which a maintainer reviewed. He decided D147 the same day.
+- Step 9 is D148 to D152, which a maintainer decided on 2026-10-01.
 - Step 15: the pin moved to dbmeta `a59c0c1`, which prints the URL of D148
   for each principal, after dbmeta `b868c8d`, which holds the entry with
   its two tokens (dbmeta D153), and dbmeta `9b691b3`.
 
-Steps 10 to 17a went in on 2026-10-01, staged for Ken's review:
+Steps 10 to 17a went in on 2026-10-01, staged for a maintainer's review:
 
 - The rules of affinity of SQLite moved from `rqlite` to the root package,
   as `dbimp.Affinity` and `dbimp.AffinityOf`, because two drivers need them
@@ -1234,14 +1249,14 @@ Steps 10 to 17a went in on 2026-10-01, staged for Ken's review:
    principals. The driver has transactions on a stream, which expires after
    10 seconds with no statement (D150).
 
-Ken committed steps 2 to 17a and the pin on 2026-10-01 as `5397646`. Its
+A maintainer committed steps 2 to 17a and the pin on 2026-10-01 as `5397646`. Its
 workflow failed on `TestIntegrationLargeResult` of libSQL only: the stream of
 a cursor of 300000 rows expired while CI read it slowly, and its close got
-`STREAM_EXPIRED`. At Ken's request, the session committed the fix as
+`STREAM_EXPIRED`. At a maintainer's request, the session committed the fix as
 `c81d449`, which takes that code at the close as a stream that is closed
 already. The workflow passed on `c81d449`, on every release of every driver,
 which is the gate of step 18:
-https://github.com/xo/dbimp/actions/runs/36776177993. At Ken's request, the
+https://github.com/xo/dbimp/actions/runs/36776177993. At a maintainer's request, the
 session tagged `v0.9.0` on `c81d449` and published it the same day, which is
 the gate of step 19: https://github.com/xo/dbimp/releases/tag/v0.9.0.
 
@@ -1261,16 +1276,16 @@ driver documents, a write with the token that can only read was refused,
 transaction idle for 12 seconds failed with `STREAM_EXPIRED` and lost its
 row. `dbmeta` has no model for libSQL, so it has nothing to move.
 
-## W24. Write the Avatica driver
+## W24. Write the Avatica driver. Done.
 
-Apache Calcite Avatica is the next target, by D74. Ken named it at step 1
+Apache Calcite Avatica is the next target, by D74. A maintainer named it at step 1
 on 2026-10-01, as the next driver after libSQL. Follow [DRIVER.md](DRIVER.md).
 Step 3 is in [AVATICA.md](AVATICA.md). `usql` and `dburl` reach Avatica
 through `github.com/apache/calcite-avatica-go`, which this driver can
 replace (D24).
 
 Step 2 went in on 2026-10-01. `avatica-1.29.0` answered a body of JSON with
-an `ErrorResponse` in protobuf. Ken decided the same day that the driver
+an `ErrorResponse` in protobuf. A maintainer decided the same day that the driver
 speaks JSON only (D153), and that Druid gets a driver of its own and is no
 flavor of this one (D154). The session asked the `dbmeta` session the same
 day to start the Avatica and Phoenix entries with JSON, and it staged the
@@ -1295,13 +1310,13 @@ Steps 4 to 9 went in on 2026-10-01:
 - Step 7: both models were asked, and each lead was tested. The server runs
   a query to its end after the client leaves, and after `closeStatement`.
 - Steps 8 and 8a: AVATICA.md holds the measured facts and the type table,
-  which Ken reviewed. He decided D155 the same day.
-- Step 9 is D156 to D159, which Ken decided on 2026-10-01.
+  which a maintainer reviewed. He decided D155 the same day.
+- Step 9 is D156 to D159, which a maintainer decided on 2026-10-01.
 - Step 15: the pin moved to dbmeta `585a1f8`, which starts the Avatica and
   Phoenix entries with JSON and prints the URL of D156 for each principal
   (dbmeta D155).
 
-Steps 10 to 17a went in on 2026-10-01, staged for Ken's review:
+Steps 10 to 17a went in on 2026-10-01, staged for a maintainer's review:
 
 - Steps 10 to 13: the package `avatica/`, its tables, the contract, the
   replay tests, the unit tests of the values, the calls, the options and the
@@ -1320,7 +1335,7 @@ Steps 10 to 17a went in on 2026-10-01, staged for Ken's review:
   users. The requests below wait for the release.
 - Step 17a: `## Compared with Couchbase` is in AVATICA.md. Two differences
   have no decision yet: `WithTimeout` above zero fails, and `LastInsertId`
-  fails. AVATICA.md lists five more open questions, and Ken answered each
+  fails. AVATICA.md lists five more open questions, and a maintainer answered each
   the same day. The driver keeps the calendar of the server and binds no
   array or interval (D160). Hard rule 4 takes the three contexts that the
   driver keeps. The end of a transaction sets `readOnly` and
@@ -1343,36 +1358,36 @@ Steps 10 to 17a went in on 2026-10-01, staged for Ken's review:
    `VALUES (DATABASE_VERSION())` on HSQLDB. On Phoenix, the version is in
    `databaseProperties`, which the driver does not send.
 
-Ken committed steps 2 to 17a on 2026-10-01 as `bb7b044`, and the workflow
+A maintainer committed steps 2 to 17a on 2026-10-01 as `bb7b044`, and the workflow
 change of D161 as `68b2e0d`. The session moved the pin to dbmeta `585a1f8`
 as `c010ab3`, after the `dbmeta` session committed D155 there. The
 workflow passed on `c010ab3`, on every release of every driver and on
-`phoenix-2.0-5.0` for the first time. At Ken's request, a review of the
+`phoenix-2.0-5.0` for the first time. At a maintainer's request, a review of the
 other drivers then found two faults in how a transaction ends, which
 `68425cf` fixes in `libsql` and `databend` (D150 and D122). The workflow
 passed on `68425cf`, which is the gate of step 18:
-https://github.com/xo/dbimp/actions/runs/36799423965. At Ken's request, the
+https://github.com/xo/dbimp/actions/runs/36799423965. At a maintainer's request, the
 session tagged `v0.10.0` on `68425cf` and published it the same day, which
 is the gate of step 19: https://github.com/xo/dbimp/releases/tag/v0.10.0.
 
-Step 20 waits for Ken. The requests above name `v0.10.0`.
+Step 20 waits for a maintainer. The requests above name `v0.10.0`.
 
-Step 20 sent the requests of step 16 on 2026-10-07, at Ken's word, to the
+Step 20 sent the requests of step 16 on 2026-10-07, at a maintainer's word, to the
 `dburl`, `usql` and `dbmeta` sessions, each naming `v0.10.0`. This item
 stays open until each session reports its change as staged.
 
-## W25. Write the Apache Druid driver
+## W25. Write the Apache Druid driver. Done.
 
-Apache Druid is a target after Avatica, by D162. Ken named it at step 1 on
+Apache Druid is a target after Avatica, by D162. A maintainer named it at step 1 on
 2026-10-01. Follow [DRIVER.md](DRIVER.md). Step 3 goes in
 [DRUID.md](DRUID.md), and the package is `druid`. `dbrun` starts `druid-36.0.0` and `druid-37.0.0`. D154 gave it a driver of its own. `dburl` has no scheme for it, and `usql` has no driver.
 The six drivers of D162 go through step 9 together, before step 10 of any.
 
 Steps 2 to 9 went in on 2026-10-01 and 2026-10-02: the recordings of
 `druid-36.0.0` and `druid-37.0.0` as both principals, the survey, and
-DRUID.md with its type table. Ken decided D163 and D164 on 2026-10-02.
+DRUID.md with its type table. A maintainer decided D163 and D164 on 2026-10-02.
 
-Steps 10 to 17a went in on 2026-10-02, staged for Ken's review:
+Steps 10 to 17a went in on 2026-10-02, staged for a maintainer's review:
 
 - Steps 10 to 13: the package `druid/`, its tables, the contract, the replay
   tests, the unit tests, and the DSN tests. The fuzz test ran for 60 seconds
@@ -1394,8 +1409,8 @@ Steps 10 to 17a went in on 2026-10-02, staged for Ken's review:
    Its `Version` can run `SELECT server_type, version FROM sys.servers`,
    which answers HTTP 403 to `dbmeta_user`.
 
-Ken committed steps 2 to 17a as `5bf3b5b`, and the fixes of the cancel and of
-the CI as `f134612` and `6c20b76`. At Ken's word, the session tagged
+A maintainer committed steps 2 to 17a as `5bf3b5b`, and the fixes of the cancel and of
+the CI as `f134612` and `6c20b76`. At a maintainer's word, the session tagged
 `v0.11.0` on `6c20b76` and published it on 2026-10-07, which is the gate of
 step 19, before the integration jobs of Druid had finished:
 https://github.com/xo/dbimp/releases/tag/v0.11.0. The driver was tested on
@@ -1404,9 +1419,9 @@ requests of step 16 on the same day. The `dburl` session released the scheme
 `druid` in dburl `v0.42.0` as provisional, and waits to check it against
 `v0.11.0`. The `dbmeta` session builds its Dialect for Druid on the driver.
 
-## W26. Write the Apache Drill driver
+## W26. Write the Apache Drill driver. Done.
 
-Apache Drill is a target after Avatica, by D162. Ken named it at step 1 on
+Apache Drill is a target after Avatica, by D162. A maintainer named it at step 1 on
 2026-10-01. Follow [DRIVER.md](DRIVER.md). Step 3 goes in
 [DRILL.md](DRILL.md), and the package is `drill`. `dbrun` starts `drill-1.21.2` and `drill-1.22.0`. `dburl` has no scheme for it, and `usql` has no driver.
 The six drivers of D162 go through step 9 together, before step 10 of any.
@@ -1431,7 +1446,7 @@ Steps 2 to 9 went in on 2026-10-02, and D165 holds the decisions. Steps 10 to
   `usql` to run. `SELECT version FROM sys.version` gave the version to both
   principals on both releases (DRILL.md, Principals).
 - Step 17a: `## Compared with Couchbase` is in DRILL.md. Question 9 there is
-  closed by D178, and open questions 10 to 15 wait for Ken.
+  closed by D178, and open questions 10 to 15 wait for a maintainer.
 
 1. To `dburl`: the scheme `drill` names `github.com/xo/dbimp/drill`, with
    `RequiresCGO` false. D165 settles the DSN: `drill://user:password@host:8047`,
@@ -1452,9 +1467,9 @@ Steps 2 to 9 went in on 2026-10-02, and D165 holds the decisions. Steps 10 to
 
 Do not send these requests before the tag of step 19 (step 20).
 
-## W27. Write the Apache Solr driver
+## W27. Write the Apache Solr driver. Done.
 
-Apache Solr is a target after Avatica, by D162. Ken named it at step 1 on
+Apache Solr is a target after Avatica, by D162. A maintainer named it at step 1 on
 2026-10-01. Follow [DRIVER.md](DRIVER.md). Step 3 goes in
 [SOLR.md](SOLR.md), and the package is `solr`. `dbrun` starts `solr-9.9.0`, `solr-9.10.1` and `solr-10.0.0`. `dburl` has no scheme for it, and `usql` has no driver.
 The six drivers of D162 go through step 9 together, before step 10 of any.
@@ -1483,7 +1498,7 @@ Steps 2 to 9 went in on 2026-10-02, and D166 holds the decisions. Steps 10 to
 - Step 17a: `## Compared with Couchbase` is in SOLR.md. Question 8 there is
   closed by D178 (item 4): the class of the field type comes from the luke
   handler, because `metadata.COLUMNS` does not name it, which amends D166.
-  Open questions 9 to 15 wait for Ken.
+  Open questions 9 to 15 wait for a maintainer.
 
 1. To `dburl`: add the scheme `solr` with `GoPackage`
    `github.com/xo/dbimp/solr` and `RequiresCGO` false. D166 settles the DSN:
@@ -1506,14 +1521,14 @@ Steps 2 to 9 went in on 2026-10-02, and D166 holds the decisions. Steps 10 to
 
 Do not send these requests before the tag of step 19 (step 20).
 
-## W28. Write the Elasticsearch driver
+## W28. Write the Elasticsearch driver. Done.
 
-Elasticsearch is a target after Avatica, by D162. Ken named it at step 1 on
+Elasticsearch is a target after Avatica, by D162. A maintainer named it at step 1 on
 2026-10-01. Follow [DRIVER.md](DRIVER.md). Step 3 goes in
 [ELASTICSEARCH.md](ELASTICSEARCH.md), and the package is `elasticsearch`. `dbrun` starts `elasticsearch-8.19.22`, `elasticsearch-9.4.6` and `elasticsearch-9.5.3`. The driver reads SQL through `_sql`. `dburl` has no scheme for it, and `usql` has no driver.
 The six drivers of D162 go through step 9 together, before step 10 of any.
 
-Steps 2 to 9 went in on 2026-10-01 and 2026-10-02, and Ken decided step 9 on
+Steps 2 to 9 went in on 2026-10-01 and 2026-10-02, and a maintainer decided step 9 on
 2026-10-02 (D167). Steps 10 to 17a went in on 2026-10-07, and were committed
 on 2026-10-07 as `d0753b1`:
 
@@ -1528,7 +1543,7 @@ on 2026-10-07 as `d0753b1`:
   `dbmeta_user` and the URL `elasticsearch://`. Only the comment of the pin
   changed.
 - Step 17a: `## Compared with Couchbase` is in ELASTICSEARCH.md. Questions 6 and 7
-  there are closed by D178, and open questions 8 to 13 wait for Ken.
+  there are closed by D178, and open questions 8 to 13 wait for a maintainer.
 
 1. To `dburl`: add the scheme `elasticsearch`, which has none today, with the
    `GoPackage` `github.com/xo/dbimp/elasticsearch` and `RequiresCGO` false. D167
@@ -1538,7 +1553,7 @@ on 2026-10-07 as `d0753b1`:
    too. Any other key is refused.
 2. To `dbmeta`: no change is needed for the driver, because `dbmeta` has no model
    for Elasticsearch, and its entry prints the URL with the scheme
-   `elasticsearch`. If Ken wants the version, give `dbmeta_user` the cluster
+   `elasticsearch`. If a maintainer wants the version, give `dbmeta_user` the cluster
    privilege `monitor`, which lets it read `GET /` (ELASTICSEARCH.md, Principals).
 3. To `usql`: add `drivers/elasticsearch/elasticsearch.go`, which imports
    `github.com/xo/dbimp/elasticsearch`. There is no driver to replace. The driver
@@ -1549,9 +1564,9 @@ on 2026-10-07 as `d0753b1`:
 
 Do not send these requests before the tag of step 19 (step 20).
 
-## W29. Write the OpenSearch driver
+## W29. Write the OpenSearch driver. Done.
 
-OpenSearch is a target after Avatica, by D162. Ken named it at step 1 on
+OpenSearch is a target after Avatica, by D162. A maintainer named it at step 1 on
 2026-10-01. Follow [DRIVER.md](DRIVER.md). Step 3 goes in
 [OPENSEARCH.md](OPENSEARCH.md), and the package is `opensearch`. `dbrun` starts `opensearch-2.19.6` and `opensearch-3.9.0`. `dburl` has no scheme for it, and `usql` has no driver.
 The six drivers of D162 go through step 9 together, before step 10 of any.
@@ -1573,7 +1588,7 @@ Steps 10 to 17a went in on 2026-10-07, and were committed on 2026-10-07 as
   only its comment changed. `actionlint` passes.
 - Step 17a: `## Compared with Couchbase` is in OPENSEARCH.md. Questions 11, 13, 14
   and 17 there are closed by D178, and open questions 12, 15, 16 and 18 wait
-  for Ken.
+  for a maintainer.
 
 1. To `dburl`: the scheme `opensearch` names `github.com/xo/dbimp/opensearch`. D168
    settles the DSN: `opensearch://user:password@host:9200`, with no path, the keys
@@ -1594,11 +1609,11 @@ Steps 10 to 17a went in on 2026-10-07, and were committed on 2026-10-07 as
 
 Do not send these requests before the tag of step 19 (step 20).
 
-## W30. Write the Amazon DynamoDB driver
+## W30. Write the Amazon DynamoDB driver. Done.
 
-Amazon DynamoDB is a target after Avatica, by D162. Ken named it at step 1 on
+Amazon DynamoDB is a target after Avatica, by D162. A maintainer named it at step 1 on
 2026-10-01. Follow [DRIVER.md](DRIVER.md). Step 3 goes in
-[DYNAMODB.md](DYNAMODB.md), and the package is `dynamodb`. `dbrun` starts `dynamodb-3.2.0` and `dynamodb-3.3.1`, and ScyllaDB Alternator as `alternator-2025.1` and `alternator-2026.3`, which D163 dropped from the driver. Ken removed its recordings on 2026-10-07, so Alternator is not part of this driver. DynamoDB Local checks no key, so it has no ordinary user. `usql` reaches DynamoDB through `btnguyen2k/godynamo`, under the `dburl` scheme `godynamo`, and this driver can replace it (D24).
+[DYNAMODB.md](DYNAMODB.md), and the package is `dynamodb`. `dbrun` starts `dynamodb-3.2.0` and `dynamodb-3.3.1`, and ScyllaDB Alternator as `alternator-2025.1` and `alternator-2026.3`, which D163 dropped from the driver. A maintainer removed its recordings on 2026-10-07, so Alternator is not part of this driver. DynamoDB Local checks no key, so it has no ordinary user. `usql` reaches DynamoDB through `btnguyen2k/godynamo`, under the `dburl` scheme `godynamo`, and this driver can replace it (D24).
 The six drivers of D162 go through step 9 together, before step 10 of any.
 
 Steps 10 to 17a went in on 2026-10-07, and were committed on 2026-10-07 as
@@ -1615,7 +1630,7 @@ Steps 10 to 17a went in on 2026-10-07, and were committed on 2026-10-07 as
   The tests found two facts about the server, `ORDER BY sk DESC` and the limit
   of 8192 characters of a statement (DYNAMODB.md, Responses).
 - Step 15: the list of releases in `.github/workflows/test.yml` had a filter
-  that dropped the releases of Alternator for this driver. Ken removed the
+  that dropped the releases of Alternator for this driver. A maintainer removed the
   recordings of Alternator on 2026-10-07, so the filter is gone. `dbrun` prints the DSN with no `tls` key, so the tests
   add `tls=false` for a host on this machine.
 - Step 17a: `## Compared with Couchbase` is in DYNAMODB.md. The rows of the
@@ -1637,9 +1652,9 @@ The requests of step 16 wait for the tag of step 19:
    `github.com/xo/dbimp/dynamodb` in place of `btnguyen2k/godynamo`. The
    driver has no `Version`, because DynamoDB has no statement for it.
 
-## W31. Write the Trino and Presto driver
+## W31. Write the Trino and Presto driver. Done.
 
-Trino and Presto are the next target, by D173. Ken named them on 2026-10-07
+Trino and Presto are the next target, by D173. A maintainer named them on 2026-10-07
 at step 1. Follow [DRIVER.md](DRIVER.md). Step 3 goes in
 [TRINO.md](TRINO.md). One driver, `trino`, serves both, and Presto is a
 flavor (D173). `dbrun` starts `trino-476`, `trino-483` and `presto-0.299`,
@@ -1649,10 +1664,10 @@ and `usql` has a driver for each (`trinodb/trino-go-client` and
 
 Steps 2 to 9 went in on 2026-10-07: the recordings of `trino-476`,
 `trino-483` and `presto-0.299`, the survey, TRINO.md with its type table, and
-D175, which Ken decided the same day. The recorder gained the follow of an
+D175, which a maintainer decided the same day. The recorder gained the follow of an
 absolute `nextUri` and the capture of a response header.
 
-Steps 10 to 17a went in on 2026-10-07, staged for Ken's review:
+Steps 10 to 17a went in on 2026-10-07, staged for a maintainer's review:
 
 - Steps 10 to 13: the package `trino/`, its tables, the contract, the replay
   tests over the recorded polls, the unit tests of the values, the options and
@@ -1673,15 +1688,15 @@ Steps 10 to 17a went in on 2026-10-07, staged for Ken's review:
    `github.com/xo/dbimp/trino`. Its `Version` can read `GET /v1/info` or run
    `SELECT version()` on Trino, and Presto has no `version()`.
 
-Ken committed the driver as `79ed261`, and the removal of the `Row` type as
-`52cf9a2`. At Ken's word, the session tagged `v0.12.0` on `52cf9a2` after CI
+A maintainer committed the driver as `79ed261`, and the removal of the `Row` type as
+`52cf9a2`. At a maintainer's word, the session tagged `v0.12.0` on `52cf9a2` after CI
 passed 30 of 30 jobs, and published it on 2026-10-07:
 https://github.com/xo/dbimp/releases/tag/v0.12.0. Step 20 sent the requests
 above on the same day.
 
-## W32. Write the ClickHouse driver
+## W32. Write the ClickHouse driver. Done.
 
-ClickHouse is the next target after Trino and Presto, by D174. Ken named it
+ClickHouse is the next target after Trino and Presto, by D174. A maintainer named it
 on 2026-10-07 at step 1. Follow [DRIVER.md](DRIVER.md). Step 3 goes in
 [CLICKHOUSE.md](CLICKHOUSE.md), and the package is `clickhouse`. `dbrun`
 starts `clickhouse-25.3`, `clickhouse-25.8` and `clickhouse-26.9`, which
@@ -1691,13 +1706,13 @@ speaks the native protocol by default. This driver speaks HTTP only, so it
 replaces that client in `usql` only if it matches it for a caller (D24).
 
 Steps 2 to 8a went in on 2026-10-07, over HTTP, on `clickhouse-25.3`,
-`clickhouse-25.8` and `clickhouse-26.9`. Ken decided the format, the
+`clickhouse-25.8` and `clickhouse-26.9`. A maintainer decided the format, the
 parameters, the end of a result, the cancel and `UPDATE` the same day (D176),
 and the Go types, the DSN, transactions, redirects and flavors (D177), which
 ends step 9. `dbmeta` v0.3.0 prints the port 8123, an `api` address and the user
 `dbmeta_user`, which step 14 needs. The next step is step 10.
 
-Steps 10 to 17a went in on 2026-10-07, staged for Ken's review:
+Steps 10 to 17a went in on 2026-10-07, staged for a maintainer's review:
 
 - Steps 10 to 13: the package `clickhouse/`, its tables, the contract, the replay
   tests over the recorded exchanges, the unit tests of the types, the parameters,
@@ -1710,7 +1725,7 @@ Steps 10 to 17a went in on 2026-10-07, staged for Ken's review:
   tests read, and its pin of `dbmeta` must move to the commit that holds the
   staged change (CLICKHOUSE.md, Open questions).
 - Step 17a: `## Compared with Couchbase` is in CLICKHOUSE.md. Question 15 there is
-  decided, and open questions 16 to 23 wait for Ken.
+  decided, and open questions 16 to 23 wait for a maintainer.
 
 1. To `dburl`: the scheme `clickhouse` names `github.com/xo/dbimp/clickhouse`.
    D177 settles the DSN: `clickhouse://user:password@host:8123/database`, with the
@@ -1730,22 +1745,22 @@ Steps 10 to 17a went in on 2026-10-07, staged for Ken's review:
 
 Do not send these requests before the tag of step 19 (step 20).
 
-Ken committed the driver as `db7a4eb`, and the pin of `dbmeta` at `v0.3.0` as
-`54d087b`. At Ken's word, the session tagged `v0.13.0` on `54d087b` after CI
+A maintainer committed the driver as `db7a4eb`, and the pin of `dbmeta` at `v0.3.0` as
+`54d087b`. At a maintainer's word, the session tagged `v0.13.0` on `54d087b` after CI
 passed 32 of 32 jobs, and published it on 2026-10-07:
-https://github.com/xo/dbimp/releases/tag/v0.13.0. Step 20 waits for Ken.
+https://github.com/xo/dbimp/releases/tag/v0.13.0. Step 20 waits for a maintainer.
 
-## W33. Write the VoltDB driver. Closed, no driver.
+## W33. Write the VoltDB driver. Dropped.
 
-VoltDB was the next target after ClickHouse, by D179. Ken named it on
+VoltDB was the next target after ClickHouse, by D179. A maintainer named it on
 2026-10-08 at step 1. Step 2 found that neither release that `dbrun` starts
-serves an HTTP interface, so Ken decided on the same day that dbimp writes no
+serves an HTTP interface, so a maintainer decided on the same day that dbimp writes no
 driver for it (D180). [VOLTDB.md](VOLTDB.md) holds the facts. `usql` keeps its
 driver on the native protocol.
 
-## W34. Measure Snowflake for a driver
+## W34. Measure Snowflake for a driver. Done.
 
-Ken asked on 2026-10-08, by D182, for a measurement of Snowflake over its SQL
+A maintainer asked on 2026-10-08, by D182, for a measurement of Snowflake over its SQL
 REST API. Follow [DRIVER.md](DRIVER.md) steps 2 to 8a. Step 3 goes in
 [SNOWFLAKE.md](SNOWFLAKE.md), and the package would be `snowflake`. `dbrun`
 names the entry `snowflake`, a hosted service with a live trial account, and
@@ -1760,7 +1775,7 @@ a hosted driver out of its jobs. Steps 18 to 20 are done.
 
 ## W35. Write the Google BigQuery driver. Done.
 
-Ken asked for it on 2026-10-10, by D184. Follow [DRIVER.md](DRIVER.md). Step 3
+A maintainer asked for it on 2026-10-10, by D184. Follow [DRIVER.md](DRIVER.md). Step 3
 goes in [BIGQUERY.md](BIGQUERY.md), and the package is `bigquery`. `dbrun`
 starts `bigquery-0.7.2` and `bigquery-0.8.1`, the community emulator, which
 `dbmeta` reads already. `dburl` has the scheme `bigquery`, and `usql` has a
@@ -1796,7 +1811,7 @@ The requests of step 16 follow. Step 20 sent them after the tag, on 2026-10-11.
 
 ## W36. Write the Azure Cosmos DB driver. Done.
 
-Ken asked for it on 2026-10-10, by D184. Follow [DRIVER.md](DRIVER.md). Step 3
+A maintainer asked for it on 2026-10-10, by D184. Follow [DRIVER.md](DRIVER.md). Step 3
 goes in [COSMOS.md](COSMOS.md), and the package is `cosmos`. `dbrun` starts
 `cosmos-EN20260907`, the emulator. `dburl` has the scheme `cosmos`, and `usql`
 has a driver on `btnguyen2k/gocosmos`. The `usql` session reported on
@@ -1833,13 +1848,13 @@ driver with an empty `drivers.Driver{}`.
 
 ## W37. Write the Amazon Athena driver. Done.
 
-Ken asked for it on 2026-10-10, by D184. Follow [DRIVER.md](DRIVER.md). Step 3
+A maintainer asked for it on 2026-10-10, by D184. Follow [DRIVER.md](DRIVER.md). Step 3
 goes in [ATHENA.md](ATHENA.md), and the package is `athena`. Athena has no
 emulator and no entry in `dbrun`. `usql` has a driver on `uber/athenadriver`. The
 `usql` session reported on 2026-10-10 that its hook strips a trailing semicolon,
 and that its `Version` statement is `SELECT node_version FROM system.runtime.nodes
 LIMIT 1`, because Athena is Trino underneath (D181 gives a product with such a
-query no `SELECT version()`). The measurement needs an account of Amazon, which `dbsetup` provisions when Ken
+query no `SELECT version()`). The measurement needs an account of Amazon, which `dbsetup` provisions when a maintainer
 asks (dbmeta D117). The `dynamodb` driver signs requests already.
 
 Released in `v0.17.0` (D184 and D192). The package `athena/`, its tests and
@@ -1880,9 +1895,9 @@ public, on 2026-10-11, and named its tag.
 
 ## W38. Write the Google Cloud Spanner driver. Done.
 
-Ken asked for it on 2026-10-10, by D185. Step 2 found that the only server of
-`dbrun`, Spanner Omni, serves gRPC and no REST API, so Ken decided on the same
-day that dbimp writes no driver for it (D186). Ken then decided that the
+A maintainer asked for it on 2026-10-10, by D185. Step 2 found that the only server of
+`dbrun`, Spanner Omni, serves gRPC and no REST API, so a maintainer decided on the same
+day that dbimp writes no driver for it (D186). A maintainer then decided that the
 drivers are built on the hosted services, so D187 reopens it. The measurement
 runs on the hosted instance, and again on the Cloud Spanner emulator when
 `dbmeta` has its entry. [SPANNER.md](SPANNER.md) holds the facts.
@@ -1892,7 +1907,7 @@ The package `spanner/`, its tests and [SPANNER.md](SPANNER.md) are done. The
 integration tests passed on the hosted instance and on the emulator
 `spanneremulator-1.5.58`, which CI runs, on 2026-10-11. Steps 18 to 20 are done.
 
-Ken asked on 2026-10-11 that the Spanner integration tests run on the emulator of
+A maintainer asked on 2026-10-11 that the Spanner integration tests run on the emulator of
 `dbmeta` (D187 item 2). D196 holds the work: the driver reads the stream and the errors
 of the emulator, the recordings of the release `spanneremulator-1.5.58` are in
 `testdata/spanner/`, and the workflow runs the integration tests on that release and no
@@ -1931,7 +1946,7 @@ Do not send these requests before the tag of step 19 (step 20).
 
 ## W39. Write the Databricks driver. Done.
 
-Ken asked for it on 2026-10-10, by D188. Follow [DRIVER.md](DRIVER.md). Step 3
+A maintainer asked for it on 2026-10-10, by D188. Follow [DRIVER.md](DRIVER.md). Step 3
 goes in [DATABRICKS.md](DATABRICKS.md), and the package is `databricks`.
 Databricks has no emulator and no entry in `dbrun`. `usql` has a driver on
 `databricks/databricks-sql-go`. The measurement needs a workspace and a SQL
@@ -1971,19 +1986,19 @@ no answer of its own (D181). Step 20 sent the requests below after the release, 
 
 ## W40. Write a small parser for INSERT, UPDATE and DELETE
 
-Ken asked for it on 2026-10-10, with D190. The Cosmos DB driver reads only,
+A maintainer asked for it on 2026-10-10, with D190. The Cosmos DB driver reads only,
 because the SQL of Cosmos DB has no statement that writes, and a write is a REST
-request on a document. A driver of this repository might at some point need a
+request on a document. A driver of this repository can need a
 minimal parser and implementation that turns `INSERT`, `UPDATE` and `DELETE`
 into those requests, so that `usql` and `dbtpl` can write. Decide the language
 first. The `gocosmos` statements and a JSON command are the two known forms
-(W36 and [COSMOS.md](COSMOS.md)). Other drivers that might need it have not
+(W36 and [COSMOS.md](COSMOS.md)). Other drivers that can need it have not
 been named. The root package holds code that drivers share (D4), so a parser
 that two drivers use goes there.
 
 ## W41. Add the catalog statements of the Cosmos DB driver. Done.
 
-`dbmeta` asked on 2026-10-11, and Ken decided the same day (D190 item 17), that
+`dbmeta` asked on 2026-10-11, and a maintainer decided the same day (D190 item 17), that
 the `cosmos` driver answers read-only catalog statements, so that a `dbmeta` model
 reads databases, containers, the partition key, the policies, the stored
 procedures, the triggers, the functions, the throughput, the users and the
@@ -2006,7 +2021,7 @@ ClickHouse (codes 194 and 516), Databricks (HTTP 403 and the message
 `UnrecognizedClientException`) and Neo4j. `usql` wants one function in the root
 package, such as `dbimp.IsAuth(err)`, or an `ErrAuthentication` that the error of
 each driver wraps for those cases, so that `errors.Is` works and `usql` can drop all
-seven checks and its rule for a 401. Ken has not decided it. The question for Ken is
+seven checks and its rule for a 401. A maintainer has not decided it. The question for a maintainer is
 the form (a function or a wrapped sentinel), and whether the 401 of every driver
 and the refusals of the seven drivers all count. It touches the error types of
 about twenty drivers, so it is a release of its own. `usql` also takes each insert
@@ -2018,7 +2033,7 @@ W42 is released in `v0.18.0` (D197).
 
 ## W43. Add the database role and DDL batches to the Spanner driver. Done.
 
-`dbmeta` asked on 2026-10-11, and Ken decided the same day (D198). Add the DSN key
+`dbmeta` asked on 2026-10-11, and a maintainer decided the same day (D198). Add the DSN key
 `database_role`, sent as the role of the session, and a DDL batch: one `Exec` with
 several DDL statements separated by semicolons goes in one `updateDatabaseDdl`
 request. A fixture of about 60 statements took 461 s on the hosted instance with one
@@ -2033,7 +2048,7 @@ one request. Tell `dbmeta` the tag, so that it can move its hosted tests of Span
 
 ## W44. Write the Exasol driver. Done.
 
-Ken asked for it on 2026-10-11, by D200. Follow [DRIVER.md](DRIVER.md). Step 3 goes in
+A maintainer asked for it on 2026-10-11, by D200. Follow [DRIVER.md](DRIVER.md). Step 3 goes in
 [EXASOL.md](EXASOL.md), and the package is `exasol`. `dbrun` starts `exasol-2026.2.0`.
 `dburl` has the scheme `exasol` and names `github.com/exasol/exasol-driver-go`, which
 `usql` uses. The protocol is JSON over a WebSocket. Before step 6, the root package gets a
@@ -2041,7 +2056,7 @@ WebSocket client (D200 item 2), and `dbimptest` gets a way to record and replay 
 messages of a WebSocket (D200 item 3). Whether a driver is possible is the result of
 step 2.
 
-Status: released in `v0.20.0`. Ken answered step 9 on 2026-10-11 (D203 to D214),
+Status: released in `v0.20.0`. A maintainer answered step 9 on 2026-10-11 (D203 to D214),
 and accepted the change of rule 4 (D215). The package, its unit tests, its integration tests, the
 tables, the sections Integration tests and Compared with Couchbase of [EXASOL.md](EXASOL.md) and the
 second set of cases of `dbimptest.RunContract` for a WebSocket are written. The integration tests
@@ -2050,7 +2065,7 @@ the review of the WebSocket client (D217).
 
 ## W45. Add five more catalog statements to the Cosmos DB driver. Done.
 
-`dbmeta` asked on 2026-10-11, and Ken decided the same day (D201): `$index_paths`,
+`dbmeta` asked on 2026-10-11, and a maintainer decided the same day (D201): `$index_paths`,
 `$unique_keys`, `$unique_key_paths`, `$routines`, `$partition_key_ranges` and `$session`. Write
 the columns in [COSMOS.md](COSMOS.md) (generated, so they cannot go stale), the tests on
 recorded exchanges, on the emulator and on the hosted account, and tell `dbmeta` the tag and
@@ -2061,7 +2076,7 @@ Status: released in `v0.20.0`. `dbmeta` v0.15.0 uses the statements (15 kinds).
 ## W46. A NULL argument is the literal NULL in the BigQuery driver. Done.
 
 The `usql` session reported on 2026-10-11 that an `INSERT` with a NULL argument fails for a
-`NUMERIC` or a `TIMESTAMP` column, because the driver sent the NULL as a `STRING`. Ken decided
+`NUMERIC` or a `TIMESTAMP` column, because the driver sent the NULL as a `STRING`. A maintainer decided
 the same day to fix it (D216). The driver writes a NULL argument as the literal `NULL` in the
 text of the statement, with the parser for placeholders of the root package, and sends no
 parameter for it.
@@ -2072,13 +2087,13 @@ on 2026-10-11 and are not in `testdata`.
 
 ## W47. Write the MaxCompute driver. Done.
 
-Ken asked for it on 2026-10-29. Follow [DRIVER.md](DRIVER.md). Step 3 goes in
+A maintainer asked for it on 2026-10-29. Follow [DRIVER.md](DRIVER.md). Step 3 goes in
 [MAXCOMPUTE.md](MAXCOMPUTE.md), and the package is `maxcompute`. `dburl` has the scheme
 `maxcompute` (alias `mc`), and it names `github.com/aliyun/aliyun-odps-go-sdk/sqldriver`, which
 `usql` uses. MaxCompute is a hosted service, so it fails R in the way that Snowflake does, and
 its integration tests run only where a person supplies an account. The `dbsetup` session is
 making that account. `dbmeta` D218 says that MaxCompute has no account, so the account is new.
-Ken decided on 2026-10-29: CSV results only, no Tunnel and no Arrow, V4 signatures only, and no
+A maintainer decided on 2026-10-29: CSV results only, no Tunnel and no Arrow, V4 signatures only, and no
 code copied from the SDK.
 
 Status: released in `v0.21.0`. The driver, its tests, MAXCOMPUTE.md and D218 to D221 are in. The
@@ -2086,11 +2101,11 @@ integration tests passed live on the project `dbimp` on 2026-10-29. D220 and D22
 
 ## W48. Write the Tablestore driver. Done.
 
-Ken asked for it on 2026-10-29, together with MaxCompute (W47). Follow [DRIVER.md](DRIVER.md).
+A maintainer asked for it on 2026-10-29, together with MaxCompute (W47). Follow [DRIVER.md](DRIVER.md).
 Step 3 goes in [TABLESTORE.md](TABLESTORE.md). `dburl` has the scheme `ots` (alias `tablestore`),
 and it names `github.com/aliyun/aliyun-tablestore-go-sql-driver`, which `usql` uses. Tablestore is
 a hosted service, so it fails R in the way that Snowflake does. The API is not JSON: a request is
-protobuf, and the rows of a SQL query are FlatBuffers. Ken approved on 2026-10-29 a binary
+protobuf, and the rows of a SQL query are FlatBuffers. A maintainer approved on 2026-10-29 a binary
 encoding that is written in this repository with no package (D13). Step 9 must still decide the
 name of the package and of the registered driver, because the scheme is `ots`.
 
@@ -2099,7 +2114,7 @@ integration tests passed live on the instance `dbmeta` on 2026-10-29. D224 is `D
 
 ## W49. Add the table helpers to the Tablestore connector. Done.
 
-Ken decided on 2026-10-30 that the package `tablestore` makes and deletes a table, as methods of
+A maintainer decided on 2026-10-30 that the package `tablestore` makes and deletes a table, as methods of
 `*Connector`, because `dbmeta` needs it for its fixtures and SQL cannot make a table. He decided on
 the same day that each method takes options in the pattern of D109, that there is no `DropIndex` and
 no local index, that the methods do not retry, and that the release is `v0.22.0`. The decision is
@@ -2112,7 +2127,7 @@ Status: written and staged, with unit tests of each option on the wire and a liv
 ## W50. Add search indexes and the list of tables to the Tablestore connector. Done.
 
 `dbmeta` asked on 2026-10-30 for the calls that its fixture still needs from the SDK of Aliyun: a search index on
-a table, its delete, the list of the search indexes of a table, and the list of the tables of the instance. Ken
+a table, its delete, the list of the search indexes of a table, and the list of the tables of the instance. A maintainer
 approved the four methods in chat on 2026-10-30, as methods of `*Connector` in the pattern of D225, and decided
 that the release is `v0.23.0`. The decision is
 [D226](decisions/D226-the-tablestore-connector-makes-search-indexes-and-lists-tables.md), and the facts are in
@@ -2125,7 +2140,7 @@ a live integration test of 2026-10-30. D226 is `Decided`. Released in `v0.23.0`.
 
 The `usql` session set a contract on 2026-11-02 for a refused credential (W66 of `usql`): a method
 `AuthenticationRefused() bool` on the error type, which `usql` reads through an interface of its own, and
-no sentinel. Ken told this session to implement it. The decision is
+no sentinel. A maintainer told this session to implement it. The decision is
 [D227](decisions/D227-the-error-of-a-driver-has-a-method-authenticationrefused.md). It adds the method to
 `dbimp.Error`, to `*dbimp.StatusError` and to the error type of each of the 27 drivers, and it extends the
 gate of step 12.
@@ -2135,14 +2150,12 @@ Status: written and staged. The release is not tagged, and `usql` waits for the 
 ## W52. Give a decimal the scale of its column. Done.
 
 The `tblfmt` session reported on 2026-11-04 that ClickHouse printed `toDecimal64(1.5, 2)` as `1.5`
-(`usql` with ClickHouse 26.9 and `tblfmt` v0.21.2). Ken told this session to survey every driver and to fix
+(`usql` with ClickHouse 26.9 and `tblfmt` v0.21.2). A maintainer told this session to survey every driver and to fix
 them all the same way. The decision is
 [D228](decisions/D228-a-decimal-has-the-scale-of-its-column.md). It adds `dbimp.PadScale` to the root
 package, and it calls it in `clickhouse`, `exasol`, `avatica`, `databend`, `databricks`, `drill`,
 `maxcompute`, `snowflake`, `athena` and `trino`. The survey found that only ClickHouse and Exasol drop the
-zeros in the recordings. Ken decided that `bigquery` and `spanner` do not pad (D228, item 5).
-
-Status: written and staged.
+zeros in the recordings. A maintainer decided that `bigquery` and `spanner` do not pad (D228, item 5).
 
 ## W53. Store a decimal in a destination with Compose. Done.
 
@@ -2158,7 +2171,7 @@ Status: written and staged.
 ## W54. Add the method ErrVerbose to the errors of the drivers. Done.
 
 The `usql` session added `\errverbose` on 2026-11-08 and asked each driver for a method `ErrVerbose(query
-string) string` on its error type (W160 of `usql`). Ken told this session to implement it. The decision is
+string) string` on its error type (W160 of `usql`). A maintainer told this session to implement it. The decision is
 [D230](decisions/D230-the-error-of-a-driver-has-a-method-errverbose.md). It adds `dbimp.Verbose` to the
 root package, the method to the error type of each of the 27 drivers, and `ResponseError` of Couchbase,
 Neo4j and SurrealDB, and it extends the gate of step 12.
@@ -2167,7 +2180,7 @@ Status: written and staged.
 
 ## W55. Write ErrVerbose in the layout of psql. Done.
 
-The `usql` session reported on 2026-11-08 that Ken wants `\errverbose` to look like `psql` for every driver.
+The `usql` session reported on 2026-11-08 that a maintainer wants `\errverbose` to look like `psql` for every driver.
 The decision is [D231](decisions/D231-errverbose-writes-the-layout-of-psql.md). It changes `dbimp.Verbose`,
 adds `dbimp.Position`, and rewrites the method of the 27 drivers and of the response errors of Couchbase, Neo4j and
 SurrealDB. W54 gave the method, and this item gives its format. The Trino method leaves the position out of its message when it writes the `LINE` line.
@@ -2176,15 +2189,15 @@ Status: written and staged.
 
 ## W56. Write the Hive and Impala driver. Done.
 
-Ken asked for it on 2026-11-09, after the question whether the HTTP mode of the `hive` driver of
+A maintainer asked for it on 2026-11-09, after the question whether the HTTP mode of the `hive` driver of
 `usql` can be the base of a driver here. Follow [DRIVER.md](DRIVER.md). Step 3 goes in
 [HIVE.md](HIVE.md). `dburl` has the scheme `hive` (alias `hive2`), which names
 `github.com/beltran/gohive/v2`, and the scheme `impala`, which names `github.com/sclgo/impala-go`.
-Both use the Thrift protocol of HiveServer2. Ken approved the Thrift binary protocol for both on
-2026-11-09, written here with no package (D232). The driver speaks it over HTTP only. Ken decided on
+Both use the Thrift protocol of HiveServer2. A maintainer approved the Thrift binary protocol for both on
+2026-11-09, written here with no package (D232). The driver speaks it over HTTP only. A maintainer decided on
 2026-11-09 that the package is `hive` and that Impala is a flavor of it (D233). Step 9 must still
 decide the DSN. `dbrun`
 starts Hive 4.0.1 and 4.2.1 and Impala 4.4.1 and 4.5.3, but publishes only their binary Thrift
 ports, so `dbmeta` must add HTTP entries before step 5.
 
-Status: released. The Thrift codec is `thrift.go`, the recorder is `dbimptest/cmd/record/thrift.go`, and the recordings of four releases are in `testdata/hive/`. Ken accepted the type mapping and the DSN on 2026-11-09 (D234) and the other items of step 9 (D235). The driver in `hive/`, its tests and the recordings are staged. The integration tests passed on `hive-4.2.1` and `impala-4.5.3` on 2026-11-09. Released in `v0.26.0`. `v0.26.1` makes Hive name a column as the statement writes it (D237).
+Status: released. The Thrift codec is `thrift.go`, the recorder is `dbimptest/cmd/record/thrift.go`, and the recordings of four releases are in `testdata/hive/`. A maintainer accepted the type mapping and the DSN on 2026-11-09 (D234) and the other items of step 9 (D235). The driver in `hive/`, its tests and the recordings are staged. The integration tests passed on `hive-4.2.1` and `impala-4.5.3` on 2026-11-09. Released in `v0.26.0`. `v0.26.1` makes Hive name a column as the statement writes it (D237).

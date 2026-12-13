@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-27. A driver is the package
+A maintainer decided this on 2026-09-27. A driver is the package
 `github.com/xo/dbimp/<driver>`, in a folder at the root with the name of the
 driver. That import path is the `GoPackage` of its scheme in `dburl`. A
 consumer imports each driver it wants directly, so a driver that nobody

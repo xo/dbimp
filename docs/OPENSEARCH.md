@@ -67,7 +67,7 @@ measured says so. The sources, each read on 2026-10-01, are these:
   `plugins.sql.delete.enabled` is false (recorded: "a delete"). A write goes
   through the document API, such as `POST /<index>/_bulk` (recorded: "fill
   the index of every type").
-- The priority is P1 ([TARGETS.md](TARGETS.md)). Ken gave Elasticsearch and
+- The priority is P1 ([TARGETS.md](TARGETS.md)). A maintainer gave Elasticsearch and
   OpenSearch a driver each (D162).
 - `dburl` has no scheme for OpenSearch (measured with `grep` in
   `dburl/scheme.go` on 2026-10-01). `usql` has no driver for it (measured
@@ -136,7 +136,6 @@ These facts come from the sources, and are not measured:
 
 ## The DSN
 
-- `dburl` has no scheme, so step 9 decides the URL (D27 and D35).
 - The dbmeta entry gives each principal as `http://user:password@host:port`,
   with the port 9200 inside the container. `dbrun` publishes it on a port of
   its own, 55132 for 2.19.6 and 55133 for 3.9.0 (measured with `dbrun dsn
@@ -147,7 +146,9 @@ These facts come from the sources, and are not measured:
   measured).
 - D168 decides the URL: `opensearch://user:password@host:9200`, with no path,
   the keys `tls` (false by default) and `fetch_size` (1000 by default), and
-  every other key refused. The port is 9200 with and without `tls=true`. The
+  every other key refused. D238 adds `tls_ca`, `tls_server_name` and
+  `tls_skip_verify`, which need `tls=true`. The port is 9200 with and without
+  `tls=true`. The
   `url` that `dbrun` prints for each principal already has the scheme
   `opensearch` (measured with `dbrun dsn --json` on 2026-10-07), so the tests
   read it as it is.
@@ -276,7 +277,7 @@ These facts come from the sources, and are not measured:
 
 The column Kind names the kind of each type in [TYPES.md](TYPES.md), which
 maps every kind onto its Go type (D135 and D137). Step 8a wrote this table
-on 2026-10-02 from the measurements below, and Ken reviewed it in D168. The
+on 2026-10-02 from the measurements below, and a maintainer reviewed it in D168. The
 code writes it now (step 10), and `TestTables` fails when this table is not
 the one of the code.
 
@@ -440,7 +441,7 @@ not `SELECT`:
   (recorded: "describe tables"). The driver read the 2.19.6 answer as an error
   for the column `NUM_PREC_RADIX` until 2026-10-08, and `SHOW TABLES` read
   (measured with `TestIntegrationSchema` on 2.19.6 and 3.9.0 on 2026-10-07).
-  Ken decided in D178, item 17, that the driver gives a number in a `keyword`
+  A maintainer decided in D178, item 17, that the driver gives a number in a `keyword`
   column of a `DESCRIBE` statement as the value that arrived, and the test
   `TestLegacyDescribeNumberInAKeywordColumn` holds it. Measured on 2.19.6 on
   2026-10-08, as the administrator and as the ordinary user: `NUM_PREC_RADIX`
@@ -895,7 +896,7 @@ against [TYPES.md](TYPES.md) and D135:
 - Both said that the kind range gives the text of the server, so
   `integer_range` is a `string`. The table keeps `map[string]any`, because
   the server sends an object, and hard rule 3 refuses the text of JSON in
-  place of a value. This waits for Ken.
+  place of a value. This waits for a maintainer.
 - On a field with several values, Gemini said `[]any`, because the first
   value loses data and an error breaks a query of a common document.
   DeepSeek said an error, because a JSON array is not the type that the
@@ -906,7 +907,7 @@ against [TYPES.md](TYPES.md) and D135:
 
 ## Open questions
 
-Ken decided the questions of step 8a and step 9 on 2026-10-02, and D168 holds
+A maintainer decided the questions of step 8a and step 9 on 2026-10-02, and D168 holds
 the answers. The questions that D168 answers are these:
 
 1. The mapping of the types is the table in Types. A `timestamp` and a
@@ -930,16 +931,17 @@ the answers. The questions that D168 answers are these:
 9. The driver writes each argument as a literal (D168, item 5).
 10. A statement that runs long. The measurement is in Cancellation and
     timeouts: the server runs it to its end after the client leaves. The
-    driver closes the request and the cursor only (D168, item 8). Ken decided
+    driver closes the request and the cursor only (D168, item 8). A maintainer decided
     on 2026-10-07 that the driver does not call `POST /_tasks/<id>/_cancel`
     (D178, item 6).
 
-These questions came from steps 10 to 17a. Ken closed questions 11, 13, 14 and
-17 on 2026-10-07 (D178). Questions 12, 15, 16 and 18 still wait for Ken:
+These questions came from steps 10 to 17a. A maintainer closed questions 11, 13, 14 and
+17 on 2026-10-07 (D178), and D178 closed questions 12, 15 and 16 as well. Question 18
+stays open:
 
 11. The rows of this driver keep the context of the statement, because the
     request for each next page needs it (`opensearch/rows.go`). The driver
-    stores a context nowhere else. Ken decided on 2026-10-07 that hard rule 4
+    stores a context nowhere else. A maintainer decided on 2026-10-07 that hard rule 4
     of AGENTS.md names the rows of an OpenSearch query (D178, item 2). This is
     the same question as 6 of ELASTICSEARCH.md.
 12. Closed by D178. D168 says that each plain `SELECT` sends `fetch_size`, and does not say
@@ -957,7 +959,7 @@ These questions came from steps 10 to 17a. Ken closed questions 11, 13, 14 and
     legacy engine, or to never send it.
 13. The ordinary user of 2.19.6 got HTTP 403 for each plain `SELECT`, because
     the page size opens a cursor and the cursor needs `indices:data/read/search`
-    on every index (Principals). Ken decided on 2026-10-07 that the driver
+    on every index (Principals). A maintainer decided on 2026-10-07 that the driver
     returns this error, does not send the statement again, and always sends a
     page size to a plain `SELECT` (D178, item 5). The caller turns paging off
     with `WithParameter("fetch_size", 0)`, and then reads at most 10000 rows with
@@ -970,7 +972,7 @@ These questions came from steps 10 to 17a. Ken closed questions 11, 13, 14 and
     cursor only at the end of the page. The server drops it when its
     `keep_alive` of one minute ends (Responses). The driver closes each cursor
     that it knows, including one that it read before the context ended
-    (`TestCancelAfterTheCursor`). Ken decided on 2026-10-07 that this is the
+    (`TestCancelAfterTheCursor`). A maintainer decided on 2026-10-07 that this is the
     behavior (D178, item 6).
 15. Closed by D178. A value that does not fit its type. The legacy engine names an object and a
     nested field `text` with an empty alias and sends an object or an array,
@@ -994,7 +996,7 @@ These questions came from steps 10 to 17a. Ken closed questions 11, 13, 14 and
     the cursor only.
 17. `dbrun` starts 2.19.6 and 3.9.0 now, and `dbmeta` v0.3.0 and later no longer
     lists 3.8.0. Step 6 was recorded again on 3.9.0 on 2026-10-07, and the
-    recordings of 3.8.0 were deleted. Ken decided this (D178, item 7). The
+    recordings of 3.8.0 were deleted. A maintainer decided this (D178, item 7). The
     integration tests ran on 2.19.6 and 3.9.0, and the replay tests read the
     recordings of 2.19.6 and 3.9.0. 3.9.0 differs from 3.8.0 in the facts under
     Types, the setting `plugins.sql.complex_worker_pool.enabled`, and the index

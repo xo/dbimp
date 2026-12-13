@@ -2,7 +2,7 @@
 
 Status: Amended by D124.
 
-Ken decided this on 2026-09-29, at step 9 of the Databend driver.
+A maintainer decided this on 2026-09-29, at step 9 of the Databend driver.
 This is item 6 of step 9 of [DRIVER.md](../DRIVER.md) for Databend. The
 server binds `params` from the body on both releases
 ([DATABEND.md](../DATABEND.md)), so the driver writes no argument into the

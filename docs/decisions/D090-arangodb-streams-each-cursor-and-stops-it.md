@@ -5,7 +5,7 @@ Status: Amends D36 and D45, and amended by D99.
 D99 puts the comment at the start of a query that, with the comment at its
 end, is longer than 4096 bytes.
 
-Ken decided on 2026-09-29 how the ArangoDB driver reads a result and stops a
+A maintainer decided on 2026-09-29 how the ArangoDB driver reads a result and stops a
 query. This is items 8 and 9 of step 9 of [DRIVER.md](../DRIVER.md). These
 facts are measured on 3.12.12:
 
@@ -28,7 +28,7 @@ So:
   `POST /_api/cursor/<id>`.
 - The rows keep the context of `QueryContext` for their life, and each fetch
   uses it. `database/sql` closes the rows when that context ends, so the rows
-  live no longer than it. Ken approved this exception to hard rule 4, as D69
+  live no longer than it. A maintainer approved this exception to hard rule 4, as D69
   keeps the context of `BeginTx`. It amends D45, which named the first
   exception. D69 and D91 name the others.
 - When the context ends, or `Rows.Close` comes before the end, the driver
@@ -54,7 +54,7 @@ So:
   driver finds the query by the comment in `/_api/query/current`, and kills
   it, as D67 does for Neo4j. With `cancel=none`, it sends nothing, and the query
   runs on to its end.
-- Ken chose a comment at the start, as D67 put it for Neo4j. The `usql` session
+- A maintainer chose a comment at the start, as D67 put it for Neo4j. The `usql` session
   then found on 2026-09-29 that the comment at the start of a Neo4j statement
   moves the position in each error by its length, and shows in the message.
   So the comment of ArangoDB comes at the end, on a line of its own. The

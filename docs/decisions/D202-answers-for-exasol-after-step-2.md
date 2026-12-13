@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Step 2 for Exasol found that it can be a driver ([EXASOL.md](../EXASOL.md), W44). Ken decided
+Step 2 for Exasol found that it can be a driver ([EXASOL.md](../EXASOL.md), W44). A maintainer decided
 on 2026-10-11:
 
 1. The work goes on to steps 3 to 9 of [DRIVER.md](../DRIVER.md). H passes as a WebSocket,

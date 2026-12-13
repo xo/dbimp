@@ -2,11 +2,11 @@
 
 Status: Decided. Adds to D187, D191 and D195.
 
-Ken asked on 2026-10-11 that the Spanner integration tests run on the emulator of
+A maintainer asked on 2026-10-11 that the Spanner integration tests run on the emulator of
 `dbmeta` (D187 item 2). `dbmeta` v0.13.0 starts it as the release
 `spanneremulator-1.5.58`. The `dbimp` session measured it, and the facts are in
 [SPANNER.md](../SPANNER.md) under "Measured on the emulator". This file holds what the
-session did. Ken has not reviewed it.
+session did. A maintainer has not reviewed it.
 
 1. The driver reads both forms of `executeStreamingSql`. The hosted service answers one JSON
    array of `PartialResultSet` messages. The emulator answers one JSON object for each message,

@@ -2,7 +2,7 @@
 
 Status: Amends D16.
 
-Ken decided on 2026-09-28 that AQL, the query language of ArangoDB, and
+A maintainer decided on 2026-09-28 that AQL, the query language of ArangoDB, and
 Flux, the query language of InfluxDB 2, meet S. It amends S of D16, as D58
 did for a graph query language.
 

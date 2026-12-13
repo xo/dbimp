@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-10-01, at step 9 of the Avatica driver. This is
+A maintainer decided this on 2026-10-01, at step 9 of the Avatica driver. This is
 items 5 and 8 of step 9 of [DRIVER.md](../DRIVER.md) for Avatica.
 
 - One `driver.Conn` is one connection of Avatica, which `openConnection`

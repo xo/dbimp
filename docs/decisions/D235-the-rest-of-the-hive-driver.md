@@ -3,7 +3,7 @@
 Status: Decided on 2026-11-09.
 
 These are the items 5 to 11 of step 9 of [DRIVER.md](../DRIVER.md) for the package `hive` (W56, D232, D233 and
-D234). Ken accepted them on 2026-11-09. Each fact is in [HIVE.md](../HIVE.md).
+D234). A maintainer accepted them on 2026-11-09. Each fact is in [HIVE.md](../HIVE.md).
 
 1. NULL and a missing value are one value, `nil` (D18). A set bit in the bitmap of a column is a NULL. A column
    of the type NULL is `nil` for every row.
@@ -32,4 +32,4 @@ D234). Ken accepted them on 2026-11-09. Each fact is in [HIVE.md](../HIVE.md).
    (9 on Hive, 5 on Impala). It reads a Thrift exception as an error and `TStatus` 3 as an error with the
    `sqlState`, the `errorCode` and the message, in the `Error` type of the package (D230 and D231).
 
-A decision that Ken changes is written as a new decision, and this one is then amended.
+A decision that a maintainer changes is written as a new decision, and this one is then amended.

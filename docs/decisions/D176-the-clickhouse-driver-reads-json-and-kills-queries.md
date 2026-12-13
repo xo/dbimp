@@ -3,8 +3,8 @@
 Status: Decided.
 
 These are five items of step 9 of [DRIVER.md](../DRIVER.md) for ClickHouse
-(W32 and D174). Each fact is in [CLICKHOUSE.md](../CLICKHOUSE.md). Ken decided
-them on 2026-10-07. The other items of step 9 wait for Ken: the Go types of
+(W32 and D174). Each fact is in [CLICKHOUSE.md](../CLICKHOUSE.md). A maintainer decided
+them on 2026-10-07. The other items of step 9 wait for a maintainer: the Go types of
 step 8a, the DSN, transactions, redirects and credentials, and the flavors.
 
 1. The driver reads `JSONCompactEachRowWithNamesAndTypes` with

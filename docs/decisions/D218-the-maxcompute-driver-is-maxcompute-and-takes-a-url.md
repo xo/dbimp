@@ -4,7 +4,7 @@ Status: Decided.
 
 The package is `github.com/xo/dbimp/maxcompute`, and it registers the one name `maxcompute` with
 `database/sql` (D26, D28 and D30). It registers no alias, and `dburl` keeps `mc` (D5). The DSN is
-the form that `dburl` v0.54.0 builds (dburl D68), which Ken accepted on 2026-10-29:
+the form that `dburl` v0.54.0 builds (dburl D68), which a maintainer accepted on 2026-10-29:
 
 ```
 maxcompute://<access key id>:<access key secret>@service.<region>.maxcompute.aliyun.com/<project>
@@ -23,5 +23,5 @@ maxcompute://<access key id>:<access key secret>@service.<region>.maxcompute.ali
 6. The driver signs each request with signature version 4, never with version 2 (D221). The
    signature needs the region of item 2.
 
-Ken decided items 1 to 3 and the form on 2026-10-29. See `docs/MAXCOMPUTE.md`, sections "The DSN"
+A maintainer decided items 1 to 3 and the form on 2026-10-29. See `docs/MAXCOMPUTE.md`, sections "The DSN"
 and "Requests".

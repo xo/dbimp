@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-27, and it answers Q10. The Couchbase driver
+A maintainer decided this on 2026-09-27, and it answers Q10. The Couchbase driver
 registers the one name `couchbase` with `database/sql`, the same as its
 package (D26 and D28). It never registers `n1ql`.
 

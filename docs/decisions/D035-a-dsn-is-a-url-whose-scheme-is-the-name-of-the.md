@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-27, and it answers Q11. `dburl` hands each driver
+A maintainer decided this on 2026-09-27, and it answers Q11. `dburl` hands each driver
 a complete URL, and the scheme of that URL is the one name that the driver
 registers (D28), such as `couchbase://`. A driver knows no alias and accepts
 no other scheme. `dburl` turns every alias into that URL.

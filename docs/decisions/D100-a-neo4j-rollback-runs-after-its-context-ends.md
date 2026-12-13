@@ -2,7 +2,7 @@
 
 Status: Amends D69.
 
-Ken decided this on 2026-09-29. D69 said that after the context of `BeginTx`
+A maintainer decided this on 2026-09-29. D69 said that after the context of `BeginTx`
 ends, `Rollback` sends nothing, and the server rolls the transaction back at
 its idle timeout of 60 seconds. Until then, the server holds the locks of
 the writes of the transaction, so another writer of the same node waits.

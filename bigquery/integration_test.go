@@ -555,7 +555,7 @@ func TestIntegrationParameters(t *testing.T) {
 // docs/BIGQUERY.md: the driver asks for timestamps as ISO8601_STRING, and this
 // test checks the two ends of the range. If the ISO form loses a digit at the year
 // 9999, this test fails, and the driver must switch to useInt64Timestamp, which is
-// exact, after Ken is told.
+// exact, after a maintainer is told.
 func TestIntegrationTimestampForm(t *testing.T) {
 	hostedOnly(t, "the emulator writes a timestamp as seconds and ignores the form that the driver asks for")
 	db := connect(t)

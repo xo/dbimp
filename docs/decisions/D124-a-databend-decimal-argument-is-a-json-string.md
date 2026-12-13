@@ -2,7 +2,7 @@
 
 Status: Amends D120.
 
-Ken decided this on 2026-09-29, while the Databend driver was written. D120
+A maintainer decided this on 2026-09-29, while the Databend driver was written. D120
 sent a `*apd.Decimal` argument as a JSON number with every digit. The server
 reads a JSON number with a fraction as a `Float64`, so
 `1234567890123456789012345678.0123456789` inserted into a `DECIMAL(38, 10)`

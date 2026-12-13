@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-30, at step 9 of the rqlite driver. This is item
+A maintainer decided this on 2026-09-30, at step 9 of the rqlite driver. This is item
 7 of step 9 of [DRIVER.md](../DRIVER.md) for rqlite. `BeginTx` returns an
 error that wraps `dbimp.ErrNotSupported` (D20).
 

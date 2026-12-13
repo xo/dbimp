@@ -17,7 +17,7 @@ drops the database at its end.
   `dbrun` starts from the image `mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator`
   with the tag `vnext-EN20260907` (read of `dbmeta/container/cosmos.go`,
   2026-10-10).
-- The second run was on a hosted account of Azure Cosmos DB that Ken set up. It
+- The second run was on a hosted account of Azure Cosmos DB that a maintainer set up. It
   is the API for NoSQL on the free tier, in the region East US, with 400 request
   units a second. The release name is `cosmos`. The run created the database
   with the header `X-Ms-Offer-Throughput: 400`, so its containers share that
@@ -55,7 +55,7 @@ which is which.
   cosmos-EN20260907`, 2026-10-10). The emulator starts in 8 seconds. The hosted
   account is not a release of `dbrun`.
 - R: yes. The hosted account needs the endpoint and the key of the account, and
-  both are Ken's. `dbrun` starts the emulator, and it publishes one port. The
+  both are a maintainer's. `dbrun` starts the emulator, and it publishes one port. The
   emulator speaks HTTPS only, with a certificate that no authority signed
   (measured, `curl`, 2026-10-10: a request that verifies the certificate fails
   with "self-signed certificate in certificate chain", and a plain HTTP request
@@ -83,7 +83,7 @@ which is which.
   supplies them (see Responses). A result is a list that arrives in pages by the
   header `X-Ms-Continuation`, so it can be read one page at a time (recorded:
   "the first page with the default size"). Nothing cuts a result short. No
-  package that Ken refused is needed. The condition that the emulator hid is now
+  package that a maintainer refused is needed. The condition that the emulator hid is now
   measured. The hosted gateway refuses an aggregate, `TOP`, `ORDER BY`,
   `OFFSET LIMIT` and `DISTINCT` over a container that the query does not
   limit to one partition key or to one range, and it answers HTTP 400 with
@@ -159,7 +159,7 @@ which is which.
   empty `drivers.Driver{}`, so `usql` has no `Version` statement for Cosmos DB
   and no hook that strips a semicolon in that file. `gocosmos` has its own SQL
   for writes (see Statements).
-- What `dbmeta` has: a staged container entry and no model. Ken decided that
+- What `dbmeta` has: a staged container entry and no model. A maintainer decided that
   `dbmeta` builds no model for a hosted service other than Redshift and
   Snowflake (dbmeta D194). The comment of the entry says that Microsoft marks
   the feed of databases and the feed of collections as not yet done in the
@@ -631,7 +631,7 @@ can change its type from one row to the next.
 | undefined | null | `nil` | `interface {}` | `` | yes |
 <!-- /dbimp:types -->
 
-`cosmos/tables_test.go` writes this table from the code (step 10). Ken decided
+`cosmos/tables_test.go` writes this table from the code (step 10). A maintainer decided
 these rows in D190, and the code follows them:
 
 - Number. Decided, D190: an integer that fits is an `int64`, a number with a
@@ -1497,7 +1497,7 @@ fact.
   - DeepSeek Flash said that `undefined` must not become `nil`, because only an
     explicit JSON `null` is `nil`, and that a date stays a string. The server
     shows that `undefined` is a missing key and never a value, so the row for
-    `undefined` was a question for Ken. Decided, D190 item 10: it is `nil`. Qwen timed out twice on the
+    `undefined` was a question for a maintainer. Decided, D190 item 10: it is `nil`. Qwen timed out twice on the
     mapping.
 
 The plan handshake, asked on 2026-10-10 about the section The cross partition
@@ -1537,7 +1537,7 @@ query. Each answer is a lead, not a fact. Nothing below was run.
 
 ## Open questions
 
-Ken decided the questions of step 9 in D190 (see the marks "decided, D190"
+A maintainer decided the questions of step 9 in D190 (see the marks "decided, D190"
 above): no merge across partitions, a read only driver (W40), the columns, the
 DSN, the semicolon, the emulator in CI and the mappings of the types. Questions 1
 to 4 below are decided too. Questions 5 to 7 stay open, and each one says why.
@@ -1665,7 +1665,7 @@ what each one holds:
 - `TestIntegrationCatalog`: each catalog statement against the resources that the
   test makes: the account, the databases, the containers with their policies, the
   scripts (which the emulator does not run), the offers, the users and the
-  permissions (which the emulator may not make, and the test skips with the
+  permissions (which the emulator can refuse to make, and the test skips with the
   reason), and the five statements of D201 against a container with every kind of
   index path, two unique keys, a stored procedure and a function.
 - `TestIntegrationHostedCrossPartition`: the refusal with HTTP 400 and the

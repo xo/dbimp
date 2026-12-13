@@ -1,13 +1,14 @@
 # TDengine
 
-This file holds what is known about the REST interface of TDengine, for a
-driver that D73 places fifth after Neo4j. Its work item comes when its turn
-comes. The headings are the template of [DRIVER.md](DRIVER.md).
+This file holds what is known about the REST interface of TDengine. A maintainer
+decided on 2026-09-29 that dbimp writes no driver for it (D127). D73 had
+placed it fifth after Neo4j. The file stays as the record of why. The
+headings are the template of [DRIVER.md](DRIVER.md).
 
-This is the draft of step 3. No server has run for this driver yet, so every
-fact here is "not measured" and names its source. R is the exception, because
-`dbrun` measured it (Summary). The sources, each read on 2026-09-27, are
-these:
+This is the draft of step 3, with the findings of step 6 where the sections
+below name them. Most facts here are "not measured" and name their source.
+R is the exception, because `dbrun` measured it (Summary). The sources, each
+read on 2026-09-27, are these:
 
 - "The REST reference" is
   `docs/en/10-developer-guide/08-connectors-reference/10-rest-api.mdx` in
@@ -34,8 +35,8 @@ these:
   official Go connector. Its REST form is the package `taosRestful`, with
   the decoder in `common/restful.go` and the placeholders in
   `common/sql.go`.
-- "The dbmeta entry" is `container/tdengine.go` in `dbmeta`. It is staged,
-  and not committed.
+- "The dbmeta entry" is `container/tdengine.go` in `dbmeta`. It was staged on
+  2026-09-28. dbmeta D134 removed it on 2026-09-30, after D127.
 - "GitHub" and "Docker Hub" are the releases and the tags that each one
   listed.
 - "DeepSeek" is `deepseek-flash`. "Gemini" is `gemini-3.8-flash`, and
@@ -71,7 +72,7 @@ these:
 - The Go connector registers `taosRestful` for REST, `taosWS` for the
   WebSocket interface and `taosSql` for the native client, which needs cgo
   through its package `wrapper` (the Go connector).
-- `dbrun` has an entry, staged in `dbmeta` for Ken's review and not committed,
+- `dbrun` has an entry, staged in `dbmeta` for a maintainer's review on 2026-09-28,
   from dbmeta D112. The `dbmeta` session reported on 2026-09-28 that each
   Tested release passed `dbrun test`: `tdengine-3.3.8.8` and
   `tdengine-3.4.2.8`, on the image `tdengine/tsdb`. On both releases,
@@ -396,7 +397,7 @@ Measured on 2026-09-29, with `curl`, as root:
     `rows`, 4096 rows for each block. `fetch_block` answers with the rows of
     the block as a binary message in the raw block of taosd, 188,402 bytes
     for 4096 rows of three columns. So the rows arrive in a binary encoding,
-    which needs Ken's approval for this database (D13).
+    which needs a maintainer's approval for this database (D13).
   - The `query_id` of a query of `/ws` is not its `req_id`. While its blocks
     were fetched, `perf_queries` listed no query, so the query had ended on
     the server, and `KILL QUERY` has nothing to stop. It runs SQL, binds
@@ -504,11 +505,11 @@ asked on 2026-09-27, with where each one disagrees with a source:
 
 ## Open questions
 
-None. Ken decided on 2026-09-29 that dbimp writes no driver for TDengine
+None. A maintainer decided on 2026-09-29 that dbimp writes no driver for TDengine
 (D127). The questions below were open until then, and the first one decided
 it.
 
-After D127, Ken decided in dburl that its provisional scheme `tdengine`, its
+After D127, a maintainer decided in dburl that its provisional scheme `tdengine`, its
 alias `td` and `GenTDengine` go away (dburl D41). dburl `v0.38.0`, of
 2026-09-29, removes them, as the `dburl` session reported.
 
@@ -516,17 +517,17 @@ alias `td` and `GenTDengine` go away (dburl D41). dburl `v0.38.0`, of
   with no sign (the adapter code). If step 6 shows either on the server, the
   condition of "When it cannot be a driver" about a result cut short
   applies, unless the driver reads a sign that this draft did not find. Ask
-  Ken at step 6.
+  a maintainer at step 6.
 - A NaN and a NULL are one value on the wire (the adapter code). Whether
   the driver returns nil for both is a decision of step 9 (D8).
 - The WebSocket interface binds parameters and reports an error of a fetch
   (the adapter code), but it is not a request over HTTP for each statement
-  (D14). Whether it is in scope is a question for Ken, and not for this
+  (D14). Whether it is in scope is a question for a maintainer, and not for this
   draft.
 - Whether the Enterprise Edition is a flavor, and whether its image needs
   a licence, are questions of steps 2 and 4.
 - None about the dbmeta entry: each Tested release passed `dbrun test`, and
-  dbmeta D112 now exists, staged and not committed.
+  dbmeta D112 added the entry, and dbmeta D134 removed it.
 - The name of the package, the URL of the DSN, and what its path names are
   decisions of step 9. `dburl` holds a provisional scheme until then (dburl
   D36).

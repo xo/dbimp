@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken accepted this on 2026-09-27. It decides item 12 of step 9 for Neo4j, and
+A maintainer accepted this on 2026-09-27. It decides item 12 of step 9 for Neo4j, and
 how a statement is sent. The driver needs no binary encoding.
 
 Each statement is `POST /db/<database>/query/v2`, with

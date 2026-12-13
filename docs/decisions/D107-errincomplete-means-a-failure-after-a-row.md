@@ -2,7 +2,7 @@
 
 Status: Amends D42.
 
-Ken decided this on 2026-09-29, after Gemini and DeepSeek were asked. Both
+A maintainer decided this on 2026-09-29, after Gemini and DeepSeek were asked. Both
 gave the same rule. `dbimp.ErrIncomplete` tells a caller that it holds part
 of a result: at least one row of a result set reached it, and then the
 result set failed or was cut short. It is not a sign of any failure, so that

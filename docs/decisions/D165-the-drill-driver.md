@@ -22,7 +22,7 @@ is read only: `CREATE TABLE AS` runs, and the server refuses `INSERT`,
    type between two files, the server gives NULL for each value of the
    second type and no sign of it. The driver cannot see this. Its
    documentation names it, with `typeof` in the statement as the way to
-   find it. Ken decided on 2026-10-02 that this is enough, and that Drill
+   find it. A maintainer decided on 2026-10-02 that this is enough, and that Drill
    does not meet "When it cannot be a driver".
 5. Drill binds no argument, so the driver writes each one as a literal with
    the escaper of the root package (D34).

@@ -20,10 +20,10 @@ step. Do not start a step before the gate of the step before it is met. A
 gate that names a command is met when that command passes, and not when you
 expect that it will pass.
 
-## Where you stop and ask Ken
+## Where you stop and ask a maintainer
 
-Stop, and ask Ken, at each of these. Do not decide one yourself, and never
-write that Ken accepted something that he did not say in the conversation:
+Stop, and ask a maintainer, at each of these. Do not decide one yourself, and never
+write that a maintainer accepted something that he did not say in the conversation:
 
 - Which target comes next (step 1).
 - A target that fails R, H or S (step 2).
@@ -43,20 +43,20 @@ write that Ken accepted something that he did not say in the conversation:
 - The comparison with the first driver (step 17a), and each difference in it
   that no decision explains.
 - A commit and a push (step 18), a tag and a release (step 19), and the
-  requests to the consumers (step 20). Ken approves each one before you do
+  requests to the consumers (step 20). A maintainer approves each one before you do
   it. His approval of one is not his approval of the next, and his approval
   of the staged changes covers those changes and nothing that you write
   after them.
 
 ## Before you write anything
 
-### 1. Ask Ken whether this target is next
+### 1. Ask a maintainer whether this target is next
 
 [TARGETS.md](TARGETS.md) holds the targets, their priorities and the order
-of the work, which Ken set in D73 and D74. The order can change, so ask Ken
+of the work, which a maintainer set in D73 and D74. The order can change, so ask a maintainer
 whether the next target in it is still next.
 
-Gate: Ken named the target, and his answer is in a decision in
+Gate: a maintainer named the target, and his answer is in a decision in
 [decisions/](decisions/README.md) or in [BACKLOG.md](BACKLOG.md), with the
 date. D73 and D74 name each target in the order.
 
@@ -72,7 +72,7 @@ until `dbrun` can start a pod. A target that is only a cloud service fails R
 unless an emulator exists.
 
 Gate: the row of the target in [TARGETS.md](TARGETS.md) names the result of
-each test and the priority. If a test fails, stop and ask Ken.
+each test and the priority. If a test fails, stop and ask a maintainer.
 
 ### 3. Read what exists
 
@@ -260,7 +260,7 @@ Gate: `TestEveryDriverHasItsManifest` passes. The manifest names a file or a
 reason for each item, for each principal, from a named release, and every file
 under `testdata/<driver>/` is in the manifest. No entry of `features.json` has
 the verdict `not measured`. If a condition of "When it cannot be a driver"
-holds, stop and ask Ken now.
+holds, stop and ask a maintainer now.
 
 ### 7. Ask two models, then test every answer on the server
 
@@ -319,15 +319,15 @@ type (D135).
    markers of step 10, in the form that `dbimptest.TypeTable` writes, with
    the column Kind. Write the Go type, the scan type and the database type
    that the code will give.
-5. Stop, and show the mapping to Ken, with each type whose Go type differs
+5. Stop, and show the mapping to a maintainer, with each type whose Go type differs
    from its kind and each new kind. His review of the mapping is the item 4
    of step 9.
 
 Step 10 then generates the same table from the code. A difference between
-the two is a question for Ken, and never a change made to quiet the test.
+the two is a question for a maintainer, and never a change made to quiet the test.
 
 Gate: `TestEveryTypeHasAKind` passes on the written table, two models are
-recorded under `## Second opinions`, and Ken reviewed the mapping in the
+recorded under `## Second opinions`, and a maintainer reviewed the mapping in the
 conversation.
 
 ## Deciding
@@ -347,7 +347,7 @@ fact stays in `docs/<PRODUCT>.md`. Each driver decides these:
    a key that is unknown or repeated. Keep no form of DSN from an earlier
    driver. The secret is the password of the URL, and never a key of the
    query (D94).
-4. The Go type for each wire type, from the mapping of step 8a, which Ken
+4. The Go type for each wire type, from the mapping of step 8a, which a maintainer
    reviewed (D135 and D137).
 5. Whether NULL and a missing value are one value or two (D18).
 6. How parameters are bound. If the server binds none, the escaper for the
@@ -359,10 +359,10 @@ fact stays in `docs/<PRODUCT>.md`. Each driver decides these:
 10. Whether the driver follows a redirect, and to which hosts it sends the
     credentials.
 11. The flavors that the driver serves, and how it tells them apart.
-12. Any binary encoding, which needs Ken's approval for this database (D13).
+12. Any binary encoding, which needs a maintainer's approval for this database (D13).
 
 Gate: each item has a decision in [decisions/](decisions/README.md) that
-names this driver, and Ken accepted each one in the conversation. Change a status to `Decided`
+names this driver, and a maintainer accepted each one in the conversation. Change a status to `Decided`
 only after he said so.
 
 ### 10. Write the type table and the interface table
@@ -395,7 +395,7 @@ the types whether each one is implemented, and writes the table between
 Run the tests with `DBIMP_UPDATE=1` to write both tables. Without it, each
 test fails when the document holds another table.
 
-The table that the code makes must be the table that step 8a wrote and Ken
+The table that the code makes must be the table that step 8a wrote and a maintainer
 reviewed, with the kind of each type from `dbimptest.Kinds`. Run the
 test without `DBIMP_UPDATE` first, so that a difference shows.
 
@@ -460,7 +460,7 @@ these, and a unit test holds each one:
   the connection goes back to the pool (D36). D90 is the one exception, for
   the first batch of an ArangoDB cursor.
 - If step 6 showed that the server keeps running a query after the client
-  disconnects, the driver follows the decision that Ken made for it in step 9
+  disconnects, the driver follows the decision that a maintainer made for it in step 9
   (D36).
 - A cancelled context stops the request and the read of the body, and the
   error is `context.Canceled` or `context.DeadlineExceeded`, never
@@ -498,7 +498,7 @@ these, and a unit test holds each one:
   key of its DSN that can change for one statement. `CheckNamedValue` keeps
   an `Option`, and each statement calls `dbimp.Resolve`. An option that the
   server cannot honor fails with `dbimp.Unsupported`, and a value that the
-  DSN would refuse fails with `dbimp.ErrInvalidValue`. `WithParameter`
+  DSN refuses fails with `dbimp.ErrInvalidValue`. `WithParameter`
   replaces a key of the driver, through `dbimp.MarshalParams` for a body of
   JSON. Step 6 measures the setting of the server that each option sends,
   and a test with a fake server holds each one.
@@ -537,7 +537,7 @@ tests that do these:
 
 Then run them against each release in the tier of the product in `dbmeta`,
 one at a time. A release that no `dbmeta` model reads is in the Staged tier,
-and its cadence names the tier that it would have (dbmeta D119 and
+and its cadence names the tier that it will have (dbmeta D119 and
 dbmeta D120). So list the releases of both, and run each release of the
 product whose tier or cadence is `tested`:
 
@@ -697,15 +697,15 @@ Add the section `## Compared with Couchbase` at the end of
 
 Under each table, list each difference that a caller of `database/sql` sees,
 and name the decision that gives its reason. A difference that no decision
-explains is a question for Ken. He decides whether the new driver changes,
+explains is a question for a maintainer. He decides whether the new driver changes,
 or a decision records why it differs. Cite a fact of the server by its
 measurement, as the rest of the document does, and a fact of the code by its
 file.
 
-Then show the comparison to Ken, with the list of the differences that no
+Then show the comparison to a maintainer, with the list of the differences that no
 decision explains.
 
-Gate: `TestEveryDriverIsComparedWithTheFirst` passes, and Ken reviewed the
+Gate: `TestEveryDriverIsComparedWithTheFirst` passes, and a maintainer reviewed the
 comparison in the conversation. His review is not his approval of step 18.
 
 ## Before you call it done
@@ -715,28 +715,28 @@ gofmt -l . && go vet ./... && go build ./... && go test -race -count=2 ./...
 golangci-lint run ./...
 ```
 
-`gofmt -l .` must print nothing. Then stage the work and stop. Ken reviews
+`gofmt -l .` must print nothing. Then stage the work and stop. A maintainer reviews
 the staged changes, with the comparison of step 17a. Steps 18 to 20 follow only when he approves each one.
 
 ## Releasing it
 
 ### 18. Commit and push
 
-Commit the staged changes and push them only when Ken says so. If you change
+Commit the staged changes and push them only when a maintainer says so. If you change
 anything after he reviewed it, stage it and ask him again. Write the commit
 message by the `simple-english` skill, and do not mix the decisions and the
 work items in one message.
 
 Gate: the workflow passes on the push, and the URL of the run is in the work
-item. If it fails, fix it, stage the fix, and ask Ken again before the next
+item. If it fails, fix it, stage the fix, and ask a maintainer again before the next
 commit.
 
 ### 19. Tag and publish the release
 
-When the workflow has passed on the commit, ask Ken for the version and for
+When the workflow has passed on the commit, ask a maintainer for the version and for
 his approval to tag it. The first release of the module was `v0.1.0`, and
 `git tag --list 'v*'` names every release. Tag that commit with the version
-that Ken named, and push the tag:
+that a maintainer named, and push the tag:
 
 ```bash
 git tag -a <version> -m "<version>"
@@ -745,7 +745,7 @@ git push origin <version>
 
 Write the release notes from the commits since the last tag, by the
 `simple-english` skill. Name each driver that the release adds or changes,
-what a consumer must change, and each fault that it fixes. Show them to Ken.
+what a consumer must change, and each fault that it fixes. Show them to a maintainer.
 When he approves them, publish the release:
 
 ```bash
@@ -774,7 +774,7 @@ A target cannot be a driver when one of these is true:
 - The result cannot be read one row at a time, and it can be too large to
   hold in memory.
 - The server cuts a result short and gives no way to read the rest (D21).
-- The only interface needs a package that Ken refused (D13).
+- The only interface needs a package that a maintainer refused (D13).
 
 Record the evidence in `docs/<PRODUCT>.md`. Write a decision in
 [decisions/](decisions/README.md) that says why, and move the target to P3 in
@@ -840,7 +840,7 @@ source.
 14. Faults: the faults of the driver that `usql` uses now, which this driver
     must not repeat.
 15. Second opinions: each lead from step 7, and what the server said.
-16. Open questions: each one that waits for Ken, or a pointer to its entry
+16. Open questions: each one that waits for a maintainer, or a pointer to its entry
     in [PLAN.md](PLAN.md).
 
 ## The tests that tell you what you forgot

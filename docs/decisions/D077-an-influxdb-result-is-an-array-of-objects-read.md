@@ -2,7 +2,7 @@
 
 Status: Amended by D80.
 
-Ken decided on 2026-09-28 that the InfluxDB driver reads a result in JSON
+A maintainer decided on 2026-09-28 that the InfluxDB driver reads a result in JSON
 as it reads any other JSON result that is an array of objects. The columns
 are the keys of the first object, in the order in which they arrive. Each
 row is decoded with `encoding/json/v2`, one token at a time (D25). This is
@@ -21,7 +21,7 @@ before the driver is written. None is measured yet:
 - Whether the writer keeps the order of the columns of the statement.
 
 If step 6 shows the first fact, the driver fails a query whose first row
-holds a NULL. Ken decides then whether that holds.
+holds a NULL. A maintainer decides then whether that holds.
 
 Step 6 showed the first fact, and D80 settles it. The driver sends
 `DESCRIBE` first by default, and this decision holds with `describe=disable`.

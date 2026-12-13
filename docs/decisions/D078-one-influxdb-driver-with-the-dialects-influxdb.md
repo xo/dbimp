@@ -2,7 +2,7 @@
 
 Status: Amended by D85.
 
-Ken decided on 2026-09-28 the scope of the InfluxDB driver, which is part
+A maintainer decided on 2026-09-28 the scope of the InfluxDB driver, which is part
 of step 9 of [DRIVER.md](../DRIVER.md). Gemini and DeepSeek reviewed the
 plan on the same day. [INFLUXDB.md](../INFLUXDB.md) holds the facts, and
 none of them is measured yet.
@@ -70,7 +70,7 @@ form of authentication it sends. Its default is `3`. The driver reads
   release and the dialect of a connection without opening a second one.
 - `usql` chooses the dialect that it prefers.
 - The generator of the scheme `influxql` of `dburl` sets `sqlmode=disable`
-  in the DSN, unless the URL names `sqlmode` itself (dburl D29). Ken decided
+  in the DSN, unless the URL names `sqlmode` itself (dburl D29). A maintainer decided
   there that `dburl` adds nothing else: no generator adds `sqlmode=prefer`
   or `version`. So the defaults of the driver, `prefer` and `3`, apply
   whenever the URL does not name the keys.

@@ -2,7 +2,7 @@
 
 Status: Amended by D136.
 
-Ken decided these on 2026-09-29, at step 9 of the Databend driver:
+A maintainer decided these on 2026-09-29, at step 9 of the Databend driver:
 
 - An `Array`, a `Map` and a `Tuple` arrive as text of SQL, such as
   `[1,NULL,3]`, `{"a":1,"b":NULL}` and `(1,"x")`, and not as JSON
@@ -16,7 +16,7 @@ Ken decided these on 2026-09-29, at step 9 of the Databend driver:
   `binary_output_format` and the result mode say, on both releases
   (measured). JSON carries none of its bytes, so reading a `Bitmap` value
   fails with an error that wraps `dbimp.ErrNotSupported` and says so. A NULL
-  still reads as nil. Ken first asked for base64 kept as a string, as D44
+  still reads as nil. A maintainer first asked for base64 kept as a string, as D44
   does for bytes in Couchbase, and chose this when the measurement showed
   that no bytes arrive. The Arrow item in [BACKLOG.md](../BACKLOG.md)
   checks whether Arrow carries them.

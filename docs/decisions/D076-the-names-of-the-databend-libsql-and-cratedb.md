@@ -2,7 +2,7 @@
 
 Status: Amended by D88.
 
-Ken decided these on 2026-09-28. They decide items 1 and 2 of step 9 of
+A maintainer decided these on 2026-09-28. They decide items 1 and 2 of step 9 of
 [DRIVER.md](../DRIVER.md) for three drivers, ahead of their turn in D73.
 Each package registers its one name, and the scheme of its URL is that name
 (D26, D28, D30 and D35).

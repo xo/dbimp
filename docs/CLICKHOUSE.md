@@ -83,7 +83,7 @@ ran before that release.
   (recorded: "crud: update, the lightweight form"). It worked on a table made
   with `enable_block_number_column = 1` on 25.8 and 26.9 (recorded: "crud:
   lightweight update on a table with the block number column"). DRIVER.md says
-  to ask Ken when a server refuses one of the four statements. See Open
+  to ask a maintainer when a server refuses one of the four statements. See Open
   questions.
 - A mutation (`ALTER TABLE ... UPDATE` and `ALTER TABLE ... DELETE`) runs in
   the background, and the setting `mutations_sync=2` makes the request wait
@@ -117,7 +117,7 @@ ran before that release.
   with `CLICKHOUSE_PASSWORD` and `CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1` (the
   dbmeta entry).
 - The wire report says that the MySQL and PostgreSQL ports lose the type, the
-  zone, transactions and bound parameters. Ken decided on 2026-10-07 that the
+  zone, transactions and bound parameters. A maintainer decided on 2026-10-07 that the
   HTTP driver goes ahead (D174).
 
 ## Requests
@@ -432,14 +432,14 @@ is in the table of Types for each type, and here is the sum:
   form that keeps each number as text is about 500 lines (an estimate from the
   Python decoder and from the other drivers of this module). Both need a
   parser of the type names, such as `Decimal(76, 40)` and `DateTime64(3,
-  'America/New_York')`. Ken decides the format at step 9, and a binary format
+  'America/New_York')`. A maintainer decides the format at step 9, and a binary format
   needs his approval (D13).
 
 ## Types
 
 The column Kind names the kind of each type in [TYPES.md](TYPES.md), which
 maps every kind onto its Go type (D135 and D137). Step 8a wrote this table for
-Ken to review. The wire type is the family of the type name that the server
+a maintainer to review. The wire type is the family of the type name that the server
 writes in the second line of the format `JSONCompactEachRowWithNamesAndTypes`,
 without its arguments, such as `Decimal` for `Decimal(18, 4)`. A name that
 starts with a release is a type that only that release has. The types
@@ -1144,7 +1144,7 @@ The releases differ, and these are the differences that the recording shows:
 | `getServerSetting` as the ordinary user | no such function, the code 46 | HTTP 200 | HTTP 200 | HTTP 403, the code 497 |
 | A query that writes rows, after the client left | gone | gone | still running after 3 seconds | still running after 3 seconds |
 
-Ken decided on 2026-10-08 to record `clickhouse-26.8`, which `dbmeta` v0.3.0
+A maintainer decided on 2026-10-08 to record `clickhouse-26.8`, which `dbmeta` v0.3.0
 added in the tier Nightly. It is `26.8.11.7` (recorded: "the version"). It
 gave the same answers as 26.9, except for the facts that this paragraph names.
 Each fact was recorded as both principals, and the name of its request is in
@@ -1446,10 +1446,10 @@ rules of D135, in separate conversations.
 ## Open questions
 
 Each is a fact that the recording shows and a choice that the recording cannot
-make. D176 and D177 closed questions 1 to 11, and Ken decided question 15 on
-2026-10-07. Questions 12 to 14 and 16 to 23 still wait for Ken.
+make. D176 and D177 closed questions 1 to 11, and a maintainer decided question 15 on
+2026-10-07. D178 closed questions 19 and 22. Questions 12 to 14, 16 to 18, 20, 21 and 23 to 25 still wait for a maintainer.
 
-1. Closed in `dbmeta` v0.3.0, which Ken committed, and the workflow of CI pins
+1. Closed in `dbmeta` v0.3.0, which a maintainer committed, and the workflow of CI pins
    it. The entry of ClickHouse in `dbmeta` publishes the HTTP port 8123 as the
    second port, prints the `api` address of each release, and makes the
    ordinary user `dbmeta_user`, who has `SELECT, INSERT, ALTER, CREATE DATABASE,
@@ -1459,7 +1459,7 @@ make. D176 and D177 closed questions 1 to 11, and Ken decided question 15 on
    tests of step 14 ran on a checkout that held the change before the release,
    with no change to it. The tests read `CLICKHOUSE_SECOND_ADDRESS`, which the
    workflow sets from `secondAddress`, to reach the HTTP port.
-2. Closed by D176. DRIVER.md says to ask Ken when a server refuses one of insert, select,
+2. Closed by D176. DRIVER.md says to ask a maintainer when a server refuses one of insert, select,
    update and delete. ClickHouse refuses `UPDATE ... SET` on a table that has
    no `_block_number` column, and on every table on 25.3, and it has `ALTER
    TABLE ... UPDATE`, which works on each release but runs in the background
@@ -1478,7 +1478,7 @@ make. D176 and D177 closed questions 1 to 11, and Ken decided question 15 on
    paths of a `JSON`, the zone of an instant, and an `AggregateFunction`. The
    other choice is `RowBinaryWithNamesAndTypes`, which is exact for every type
    except `AggregateFunction` (with no length in the format, and
-   `clickhouse-connect` does not read it either), and which needs Ken's
+   `clickhouse-connect` does not read it either), and which needs a maintainer's
    approval (D13) and a decoder of about 1,200 lines. See Responses and Types.
 4. Closed by D177. The Go types of step 8a (item 4 of step 9) are these.
    `Int128`, `Int256`, `UInt128` and `UInt256` are the kind decimal.
@@ -1535,7 +1535,7 @@ make. D176 and D177 closed questions 1 to 11, and Ken decided question 15 on
     about 60 seconds, when the query ended, on 26.9, and gave a row every 0.2
     seconds on 25.3 and 25.8, and on 26.9 with `enable_http_compression=0`
     (measured by the integration tests on 2026-10-07). The transport of
-    `dbimp.NewTransport` accepts gzip, as DRIVER.md says. Ken decided on
+    `dbimp.NewTransport` accepts gzip, as DRIVER.md says. A maintainer decided on
     2026-10-07 that the driver sends `enable_http_compression=0` on every
     request, as a sixth setting after the five of D176. A caller can still turn
     it on with `WithParameter`. This costs the bandwidth of a large result.
@@ -1592,16 +1592,16 @@ make. D176 and D177 closed questions 1 to 11, and Ken decided question 15 on
     needs no change for it.
 24. On 26.8, the recording says that a query was still running 3 seconds
     after the client left, and a `curl` that left says that it was gone. Which
-    one holds for the driver depends on how the driver leaves a query. Ken must
+    one holds for the driver depends on how the driver leaves a query. A maintainer must
     say if D176 needs a new measurement with the driver itself.
 25. `tagged` in `conn.go` says that only 26.9 and later write the tagged form.
     26.8 sends the header `X-ClickHouse-Exception-Tag` and answers HTTP 500 for
     an error after rows, so the driver works on 26.8 through the header. The
     fallback of `tagged` for a server that sends no header names 26.9, and
-    Ken must say if it names 26.8. The names of the steps and of the rows
+    a maintainer must say if it names 26.8. The names of the steps and of the rows
     `26.9 live view`, `26.9 exception tag`, `26.9 MultiPoint`, `26.9 Geometry`
     and `26.9 QBit` also name 26.9, and they now hold for 26.8 too. A new name
-    changes `features.json` and `TYPES.md`, so Ken must say if it changes.
+    changes `features.json` and `TYPES.md`, so a maintainer must say if it changes.
 
 ## Integration tests
 

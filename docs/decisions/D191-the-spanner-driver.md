@@ -3,7 +3,7 @@
 Status: Decided. Amended by D195.
 
 These are the answers to the step 9 questions of [SPANNER.md](../SPANNER.md)
-(W38). Ken decided them on 2026-10-10. They build on D185 and D187.
+(W38). A maintainer decided them on 2026-10-10. They build on D185 and D187.
 
 1. The package is `spanner`, and it registers the name `spanner` with no alias
    (D26, D28 and D30). It uses no binary encoding (D13). It reads and writes JSON
@@ -48,7 +48,7 @@ These are the answers to the step 9 questions of [SPANNER.md](../SPANNER.md)
       501.
     - The Bearer token goes only to the configured host.
     - The driver serves no flavor and sends no request for a version.
-12. The Spanner driver makes these choices, which Ken accepted on 2026-10-11:
+12. The Spanner driver makes these choices, which a maintainer accepted on 2026-10-11:
     - The keys of the DSN query are `credential_file` and `tls`. User information
       is refused. `tls` is false for `localhost` and a loopback address, and true
       for any other host. The default port is 443 with TLS and 9020 without.

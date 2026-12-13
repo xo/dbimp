@@ -25,7 +25,7 @@ fact says otherwise. The survey of step 5a is `testdata/hive/features.json`.
   (`hs2_http_port`) and serves every path.
 - H: measured. A call is an HTTP POST of a Thrift message (Requests).
 - S: the statements are HiveQL and the SQL of Impala. A person types them.
-- Binary encoding: Thrift, approved by Ken on 2026-11-09 (D232). The codec is in the root package
+- Binary encoding: Thrift, approved by a maintainer on 2026-11-09 (D232). The codec is in the root package
   (`thrift.go`), and the recorder uses it.
 - Package and registered name: `hive`, with Impala as a flavor (D233).
 - Scheme in `dburl`: `hive`, alias `hive2`, generator `GenHive`, and `impala`, generator
@@ -172,7 +172,7 @@ The tests generate this table from the code (step 10).
 
 ### The mapping of step 8a
 
-Ken accepted this mapping on 2026-11-09 (D234). The kinds are those of [TYPES.md](TYPES.md).
+A maintainer accepted this mapping on 2026-11-09 (D234). The kinds are those of [TYPES.md](TYPES.md).
 
 | Type | Kind | Go type |
 | --- | --- | --- |
@@ -193,7 +193,7 @@ Ken accepted this mapping on 2026-11-09 (D234). The kinds are those of [TYPES.md
 | NULL | null | `nil` |
 
 The three points were: ARRAY, MAP and STRUCT are decoded from the JSON text, STRUCT is a map and loses the order of its
-fields, and a FLOAT is a `float64` as the server sends it. Ken accepted them (D234).
+fields, and a FLOAT is a `float64` as the server sends it. A maintainer accepted them (D234).
 
 ## Parameters
 
@@ -255,7 +255,7 @@ password that `dbrun` printed. The manifest names no ordinary user.
 
 ## Flavors
 
-Ken decided on 2026-11-09 that the package is `hive` and that Impala is a flavor of it (D233). It registers one
+A maintainer decided on 2026-11-09 that the package is `hive` and that Impala is a flavor of it (D233). It registers one
 name, `hive`, and the scheme `impala` of `dburl` reaches it with its own `Dialect`. Each flavor has its own
 container entry, its own measurements and its own verdicts in `features.json`, where a difference has a name
 that starts with `hive` or `impala`.
@@ -350,7 +350,7 @@ server said:
 
 ## Open questions
 
-1. None. Ken accepted D235 on 2026-11-09.
+1. None. A maintainer accepted D235 on 2026-11-09.
 2. The hand built call of the `dbmeta` session got no answer from Impala, and the call here did. The cause is not
    found.
 

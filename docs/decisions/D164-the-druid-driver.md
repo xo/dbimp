@@ -14,7 +14,7 @@ is read only.
    refused. The alternative is to pass each unknown key into the query
    context.
 3. The Go types are the type table of DRUID.md, with two changes from
-   D135, which Ken decided on 2026-10-02:
+   D135, which a maintainer decided on 2026-10-02:
    - `DECIMAL` is a `float64`, because the server computes it as a double.
      Gemini and DeepSeek both said so (D136).
    - A multi-value `VARCHAR` with more than one value is a `[]any` of
@@ -44,7 +44,7 @@ is read only.
 Two facts wait for `dbmeta`, and not for this decision: `dbmeta_user`
 cannot read the version, and the nano quickstart has two task slots.
 
-Ken added these on 2026-10-07, after step 17a:
+A maintainer added these on 2026-10-07, after step 17a:
 
 12. A plain string whose text is a JSON array of two or more strings is a
     `[]any`, because the server names it as it names a multi-value string.

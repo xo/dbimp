@@ -2,7 +2,7 @@
 
 Status: Amends D40.
 
-Ken decided on 2026-09-29 that every driver takes options for one
+A maintainer decided on 2026-09-29 that every driver takes options for one
 statement, and that the drivers look alike, as one implementation. Only the
 Couchbase driver had them (D40). The rule:
 
@@ -15,8 +15,8 @@ Couchbase driver had them (D40). The rule:
   then from an argument of the type `Option`, and a later one wins, as D40
   says. `CheckNamedValue` takes an `Option` out of the arguments.
 - Four options have the same name and meaning in every driver:
-  - `WithTimeout`, the time that the server gives one statement;
-  - `WithReadonly`, which makes the server refuse a write;
+  - `WithTimeout`, the time that the server gives one statement,
+  - `WithReadonly`, which makes the server refuse a write,
   - `WithParameter`, which sets any key of the body of the request by its
     name, for a setting that the driver has no option for;
   - `WithDatabase`, the database of one statement, where the request names

@@ -1255,7 +1255,7 @@ The driver of `usql` is `go-sql-spanner` v1.26.0. Read of `rows.go`, 2026-10-10:
 
 ## Open questions
 
-Ken decided the proposals of step 9 on 2026-10-10 (decided, D191). The list below holds
+A maintainer decided the proposals of step 9 on 2026-10-10 (decided, D191). The list below holds
 each one with its answer.
 
 1. R and the tests: decided, D191. Development uses the hosted instance. The integration
@@ -1318,7 +1318,7 @@ each one with its answer.
     `executeSql` only, and a live test on the hosted instance showed the count in `stats`
     (D195 item 5). `TestIntegrationDMLCount` checks the count.
 
-17. The emulator: Ken asked on 2026-10-11 that the Spanner integration tests run on the emulator
+17. The emulator: a maintainer asked on 2026-10-11 that the Spanner integration tests run on the emulator
     of `dbmeta` (D187 item 2). D196 holds what the `dbimp` session did: the driver reads both forms
     of the stream, the CI job runs the release `spanneremulator-1.5.58`, and some tests skip with
     a reason. The integration suite then passed on the hosted instance too, on 2026-10-11

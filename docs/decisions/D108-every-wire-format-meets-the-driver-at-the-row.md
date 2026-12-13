@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-29, for every driver now and later, after
+A maintainer decided this on 2026-09-29, for every driver now and later, after
 Gemini and DeepSeek reviewed his first idea and each other's designs. His
 first idea was one `Encoder` and one `Decoder` interface that JSON, CBOR and
 each later format implement, perhaps with `ReadFrom(*bufio.Reader)` and

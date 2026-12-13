@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken chose this and accepted it on 2026-09-27. It decides item 6 of step 9 for
+A maintainer chose this and accepted it on 2026-09-27. It decides item 6 of step 9 for
 Neo4j. The server binds named parameters, and takes a name made of digits,
 such as `$0` (measured). So a positional argument with the ordinal n is the
 parameter `"n"`, and a caller writes `$1`, `$2` and so on in the statement.

@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-30, at step 9 of the rqlite driver. This is
+A maintainer decided this on 2026-09-30, at step 9 of the rqlite driver. This is
 items 5 and 8 of step 9 of [DRIVER.md](../DRIVER.md) for rqlite, and the
 endpoints.
 

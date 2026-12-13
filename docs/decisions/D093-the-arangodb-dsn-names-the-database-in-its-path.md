@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided on 2026-09-29 the name and the DSN of the ArangoDB driver. This
+A maintainer decided on 2026-09-29 the name and the DSN of the ArangoDB driver. This
 is items 1 to 3 of step 9 of [DRIVER.md](../DRIVER.md). The package is
 `github.com/xo/dbimp/arangodb`, and it registers the one name `arangodb`
 (D26, D28 and D30). The DSN is a standard URL (D27 and D35):
@@ -24,7 +24,7 @@ arangodb://user:password@host:port/database?key=value
 | `batch` | the `batchSize` of each cursor, 1 or more | `1000` |
 | `auth` | `basic`, `bearer` (D94) | `basic` |
 
-Any other key is an error. Ken first chose a key `auth=jwt`, in which the
+Any other key is an error. A maintainer first chose a key `auth=jwt`, in which the
 driver logs in at `/_open/auth` and renews the token. He replaced it on the
 same day with the convention of D94, which has no login mode. A caller who
 holds a JWT sends it with `auth=bearer`. The scheme and its aliases belong to

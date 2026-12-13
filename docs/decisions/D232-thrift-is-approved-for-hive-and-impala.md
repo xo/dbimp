@@ -2,7 +2,7 @@
 
 Status: Decided on 2026-11-09.
 
-Ken approved on 2026-11-09 a binary encoding for Apache Hive and Apache Impala under D13. The
+A maintainer approved on 2026-11-09 a binary encoding for Apache Hive and Apache Impala under D13. The
 encoding is the Thrift binary protocol, which HiveServer2 speaks. Hive takes it over HTTP when
 `hive.server2.transport.mode` is `http`. Impala takes it over HTTP on its own port.
 
@@ -15,4 +15,4 @@ second driver needs it, as D49 did for CBOR. One codec serves both products, bec
 
 This decision does not settle the name of the package, the name that it registers, the DSN, or the
 flavors. Those are items of step 9 of [DRIVER.md](../DRIVER.md) and are open questions at the end of
-[HIVE.md](../HIVE.md). Ken must decide them.
+[HIVE.md](../HIVE.md). A maintainer must decide them.

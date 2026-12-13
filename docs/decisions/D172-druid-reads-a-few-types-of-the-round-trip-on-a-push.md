@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-10-07, after the integration jobs of Druid timed
+A maintainer decided this on 2026-10-07, after the integration jobs of Druid timed
 out in CI. Each write to Druid is a task of the server that takes 5 to 12
 seconds, so the round trip of every type takes more than an hour for each
 release, and Go stops a test after 10 minutes unless the command gives

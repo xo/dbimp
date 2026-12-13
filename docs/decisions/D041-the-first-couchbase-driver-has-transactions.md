@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-27. The query service has transactions through
+A maintainer decided this on 2026-09-27. The query service has transactions through
 a `txid`, and the first release of the driver supports them (D20):
 
 - `BeginTx` sends `BEGIN WORK`, and the connection keeps the `txid` that it

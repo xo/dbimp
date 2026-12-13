@@ -3,7 +3,7 @@
 This document holds what is known about Amazon DynamoDB, for its driver
 `dynamodb` (W30, D162 and D169). ScyllaDB Alternator speaks the API of
 DynamoDB. D162 named it a flavor, and D163 dropped it, because it runs no
-PartiQL. Alternator is not part of this driver. On 2026-10-07 Ken removed its
+PartiQL. Alternator is not part of this driver. On 2026-10-07 a maintainer removed its
 recordings from `testdata/dynamodb/`, so a line below that names Alternator
 is a fact that was measured on 2026-10-01 and 2026-10-02, and no file holds
 it now. The headings are the template of [DRIVER.md](DRIVER.md).
@@ -119,7 +119,7 @@ These facts come from the sources, and are not measured:
 
 ## The DSN
 
-- Ken decided the URL of the driver on 2026-10-02 (D169), in place of the
+- A maintainer decided the URL of the driver on 2026-10-02 (D169), in place of the
   form of `dburl` below. The next list is that form.
 - `dburl` writes, for the scheme `godynamo`, the string
   `Region=<host>;AkId=<user>;Secret_Key=<password>`, with each key of the
@@ -149,7 +149,7 @@ The driver reads this form (D27, D35 and D169):
   temporary credentials, which the driver sends in the header
   `X-Amz-Security-Token`, and the signature signs that header. The token is a
   secret, like the password (D94), so no error message and no log holds it.
-  Ken decided this key on 2026-10-07. The URL has no path, because DynamoDB has no database to choose.
+  A maintainer decided this key on 2026-10-07. The URL has no path, because DynamoDB has no database to choose.
   Every other key is refused, and so is a key that appears twice. A URL with
   no user or no password is refused, because the signature needs both.
 - `dbrun` prints this form for both releases of DynamoDB Local, with no `tls`
@@ -243,7 +243,7 @@ These facts were measured on Alternator, and no file holds them now:
 
 The column Kind names the kind of each type in [TYPES.md](TYPES.md), which
 maps every kind onto its Go type (D135 and D137). Step 8a wrote this table,
-Ken reviewed it, and step 10 made it from the code. `TestTables` in
+a maintainer reviewed it, and step 10 made it from the code. `TestTables` in
 `dynamodb/` writes it, and fails when the document holds another table.
 
 <!-- dbimp:types -->
@@ -597,7 +597,7 @@ come from two recordings. Replace the written bodies with recordings when step
   Alternator (Errors).
 - Neither flavor gives the version of its release (recorded under item 9).
 - The service of AWS was not measured, because it fails R.
-- D163 dropped Alternator from the driver. Ken decided on 2026-10-07 to
+- D163 dropped Alternator from the driver. A maintainer decided on 2026-10-07 to
   remove its recordings, its entries in the manifest and its entries in
   `features.json`. The workflow of CI has no filter for it, because the
   manifest names no release of Alternator, so `dbrun` never starts it for
@@ -763,24 +763,24 @@ against [TYPES.md](TYPES.md) and D135, in separate conversations:
 
 The questions that step 1 to step 9 left are answered: D163 dropped
 Alternator, D169 decided the DSN, the type of `N`, NULL and a missing
-attribute, and the columns, and D162 and D169 fixed the rest. Ken closed
+attribute, and the columns, and D162 and D169 fixed the rest. A maintainer closed
 questions 1, 4, 6, 7 and 10 on 2026-10-07 (D178 for question 1). Their text
 stays, with the answer, so that the numbers of the others do not change.
-Questions 2, 3, 5, 8 and 9 still wait for Ken.
+D178 closed questions 2, 3 and 8 too. Questions 5 and 9 still wait for a maintainer.
 
 1. Closed by D178, item 9. A list and a set are both a `[]any` when the driver
    reads them, and an argument cannot tell them apart. D169 names the Go type
    of each wire type, and it names no Go type for a set as an argument. The
    driver defines `dynamodb.Set`, a `[]any` whose first element names the kind
    of the set: `SS`, `NS` or `BS`. A caller that reads a set and writes it back
-   gets a `[]any`, which is a list. Ken decided on 2026-10-07 to keep this
+   gets a `[]any`, which is a list. A maintainer decided on 2026-10-07 to keep this
    type for now. It can be removed later, as the `Row` type of Trino was.
 2. Closed by D178 item 14. D169 does not say whether `RowsAffected` is known. `UPDATE` and `DELETE`
    give no count (Statements), so the driver returns an error that wraps
    `dbimp.ErrNotSupported` from `RowsAffected` and from `LastInsertId`.
-3. Closed by D178. The column of `SELECT *` and of `RETURNING` is named `""`, as the column
-   of one document in ArangoDB and in SurrealDB (D18, D89 and D101). D163 says
-   that it has no name from the server. Does Ken want another name?
+3. Closed by D178 item 15. The column of `SELECT *` and of `RETURNING` is named `""`, as the
+   column of one document in ArangoDB and in SurrealDB (D18, D89 and D101). D163 says
+   that it has no name from the server. A maintainer confirmed the name on 2026-10-07.
 4. Closed on 2026-10-07. The service of AWS needs `X-Amz-Security-Token`
    for temporary credentials, and D169 had no key for it. The DSN now has
    the key `token` (The DSN). The driver checks it only against DynamoDB
@@ -791,16 +791,16 @@ Questions 2, 3, 5, 8 and 9 still wait for Ken.
    releases.
 6. Closed on 2026-10-07. The manifest of `testdata/dynamodb/` recorded the
    releases of Alternator, and the workflow dropped them for this driver.
-   Ken decided on 2026-10-07 to remove them from the manifest, with their
+   A maintainer decided on 2026-10-07 to remove them from the manifest, with their
    recorded files. The workflow has no filter for them now, and `dbimptest`
    needs no field.
 7. Closed on 2026-10-07. `features.json` kept the entries for Alternator.
-   Ken decided on 2026-10-07 to remove them, with their test names in the Go
+   A maintainer decided on 2026-10-07 to remove them, with their test names in the Go
    tests. `TestEveryDriverHasItsFeatures` passes without them.
-8. Closed by D178. An error of `ConditionalCheckFailedException` carries the item in `Item`
+8. Closed by D178 item 15. An error of `ConditionalCheckFailedException` carries the item in `Item`
    when the statement sets `ReturnValuesOnConditionCheckFailure` (recorded:
    "crud: return the values when a condition fails"). The type `Error` keeps
-   no `Item`. Does it get one?
+   no `Item`. A maintainer confirmed this on 2026-10-07.
 9. DynamoDB Local fails `ORDER BY sk DESC` with `InternalFailure` when an
    item matches (Responses). The driver sends the statement as it is. The
    service of AWS was not measured.

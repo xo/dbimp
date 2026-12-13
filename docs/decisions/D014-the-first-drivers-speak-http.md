@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-27. The first drivers here are adapters and
+A maintainer decided this on 2026-09-27. The first drivers here are adapters and
 clients for databases that have an HTTP or HTTPS interface: SQL, NoSQL and
 others. Each one takes a query that a person can type by hand, such as SQL, a
 dialect like SQL, JSON, or another query language, because that is what

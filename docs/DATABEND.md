@@ -49,8 +49,8 @@ are these:
   `DeploymentServer` and the `Dialect` `databend` (`dburl/scheme.go`).
   `GenDatabend` refuses a URL with no host, and otherwise returns the URL as
   it was typed (`dburl/dsn.go`).
-- On 2026-09-29, the `dburl` session reported that Ken asked it to move the
-  scheme to this driver, staged as dburl D39 and not committed. The
+- On 2026-09-29, the `dburl` session reported that a maintainer asked it to move the
+  scheme to this driver, staged as dburl D39 on that day. The
   `GoPackage` becomes `github.com/xo/dbimp/databend`, and the `Driver`, the
   `Dialect` and the aliases `dd` and `bend` stay. `GenDatabend` then writes
   the scheme `databend` for every alias, supplies `localhost` for a URL with
@@ -81,11 +81,11 @@ are these:
   `databend-1.2.948`, both in the Staged tier with the cadence `tested`. The
   version of the second is `v1.2.948-nightly-1df0991d1f`. The URL of
   `dbmeta_user` names the database `dbmeta`.
-- `dbrun` has an entry, staged in `dbmeta` for Ken's review and not committed,
+- `dbrun` has an entry, staged in `dbmeta` for a maintainer's review on 2026-09-28,
   from dbmeta D112. The `dbmeta` session reported on 2026-09-28 that each
   Tested release passed `dbrun test`: `databend-1.2.881` and
   `databend-1.2.948-nightly`, the newest stable and the newest weekly release,
-  which Ken chose. `root` has a password through `QUERY_DEFAULT_USER` and
+  which a maintainer chose. `root` has a password through `QUERY_DEFAULT_USER` and
   `QUERY_DEFAULT_PASSWORD`. The DSN has the form of databend-go,
   `databend://...@host:port/default?sslmode=disable`, because that dialect is
   settled. One first start in five after the pull of the image failed, because
@@ -161,10 +161,15 @@ Measured on 2026-09-29:
 
 ## The DSN
 
-- Step 9 decides the URL (D27 and D35). `dburl` passes the URL through as
-  it was typed, so a URL typed with the alias `bend` reaches the driver
-  with the scheme `bend` (`dburl/dsn.go` and its tests). D35 needs the scheme
-  `databend`.
+- D117 settles the URL of the driver:
+  `databend://user:password@host:port/database?key=value`. The path is the
+  database, `default` without one. The port is 8000 without one. The keys
+  are `tls` (`true` for HTTPS), `auth` (`basic` or `bearer`), `cancel`
+  (`kill` or `none`, D123) and `timezone`. Any other key is refused, and so
+  are the keys of the Go driver below.
+- `dburl` passes the URL through as it was typed, so a URL typed with the
+  alias `bend` reaches the driver with the scheme `bend` (`dburl/dsn.go` and
+  its tests). D35 needs the scheme `databend`.
 - The tests of `dburl` use `databend://user:pass@localhost/instance_name?tenant=tn&warehouse=wh`
   and `bend://user:pass@localhost/instance_name?sslmode=disabled&warehouse=wh`
   (`dburl/dburl_test.go`).
@@ -724,7 +729,7 @@ Go driver):
   only `disable` means HTTP (`dsn.go`).
 - It needs Arrow, OpenTelemetry, `avast/retry-go`, `pkg/errors`, a TOML
   parser, a UUID package and `golang.org/x/mod` (`go.mod`), where D13 allows
-  the standard library, apd and a binary encoding that Ken approves.
+  the standard library, apd and a binary encoding that a maintainer approves.
 - Its `VERSION` file in v0.9.4 says `0.9.3`, and it sends that in its
   `User-Agent` (`VERSION` and `client.go`).
 
@@ -788,11 +793,11 @@ each tested on both releases:
 ## Open questions
 
 Step 9 answers the questions below in D117 to D123 of
-[decisions/](decisions/README.md), which Ken decided on 2026-09-29.
+[decisions/](decisions/README.md), which a maintainer decided on 2026-09-29.
 
 - None about the name. The scheme `databend` of `dburl` and the name
   `databend` belong to the Go driver, which `usql` ships, and the second
-  `sql.Register` of `databend` panics if both are linked. Ken decided on
+  `sql.Register` of `databend` panics if both are linked. A maintainer decided on
   2026-09-28 that this driver replaces the Go driver in `usql` and `dburl`,
   so the two are never linked together (D76).
 - None about the aliases of `dburl`. dburl D39, staged on 2026-09-29, makes
@@ -803,17 +808,19 @@ Step 9 answers the questions below in D117 to D123 of
 - None about the parameters of an older release. `params` needs v1.2.881 or
   later, and the range of dbmeta D112 has no older release.
 - A DDL inside a transaction commits it, and the next statement of the
-  transaction fails with 4003 (Transactions). How `BeginTx` answers that is
-  a decision of step 9 (D20).
-- JSON or Arrow. Arrow is a binary encoding, and it needs Ken's approval for
+  transaction fails with 4003 (Transactions). Answered: D121 says how
+  `BeginTx` answers that.
+- JSON or Arrow. Arrow is a binary encoding, and it needs a maintainer's approval for
   this driver (D13). JSON gives every type except the value of a `Bitmap`.
 - How the driver reads an `Array`, a `Map` and a `Tuple`, which arrive as
   text of SQL and not JSON, and a `Bitmap`, which arrives as
-  `<bitmap binary>` (Types). A decision of step 9.
+  `<bitmap binary>` (Types). Answered: D119 and D118.
 - Whether a connection keeps a session with a cookie, which a temporary
-  table needs (Principals). A decision of step 9.
-- The URL: the default port, the keys, and how TLS is chosen. The `dburl`
-  session asked to hear it when step 9 settles it (Summary).
+  table needs (Principals). Answered: D122. The driver keeps the session
+  of the last response, sends no cookie, and so a temporary table stays
+  unsupported.
+- The URL: the default port, the keys, and how TLS is chosen. Answered:
+  D117.
 - None about the entry in `dbrun`. The `dbmeta` session wrote it from
   dbmeta D112, and each Tested release passed `dbrun test`.
 

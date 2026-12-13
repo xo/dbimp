@@ -2,7 +2,7 @@
 
 Status: Decided on 2026-11-09.
 
-Ken decided on 2026-11-09 that the package for W56 is `github.com/xo/dbimp/hive`, and that Impala is a
+A maintainer decided on 2026-11-09 that the package for W56 is `github.com/xo/dbimp/hive`, and that Impala is a
 flavor of it. This decides items 1 and 2 of the open questions of [HIVE.md](../HIVE.md), and part of
 items 1 and 11 of step 9 of [DRIVER.md](../DRIVER.md).
 

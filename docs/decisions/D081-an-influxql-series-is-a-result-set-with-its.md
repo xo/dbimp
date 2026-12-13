@@ -4,7 +4,7 @@ Status: Amended by D96.
 
 D96 amends the first column: it is `measurement`, and not `name`.
 
-Ken decided on 2026-09-28 how the dialect `influxql` maps the answer of
+A maintainer decided on 2026-09-28 how the dialect `influxql` maps the answer of
 `/query` to result sets. Step 6 measured the answer on InfluxDB 1.13.1,
 2.9.1 and 3.11.5.
 

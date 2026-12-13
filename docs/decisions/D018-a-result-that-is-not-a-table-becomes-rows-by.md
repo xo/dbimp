@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-This answers Q3. Ken accepted it on 2026-09-27.
+This answers Q3. A maintainer accepted it on 2026-09-27.
 
 `database/sql` reads the columns before the first row, so the column set is
 fixed at that point. A `dbmeta` model reads each row by position, so every

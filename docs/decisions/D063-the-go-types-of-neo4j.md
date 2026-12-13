@@ -2,7 +2,7 @@
 
 Status: Amended by D138 and D139.
 
-Ken chose the temporal types and accepted this on 2026-09-27. It decides items
+A maintainer chose the temporal types and accepted this on 2026-09-27. It decides items
 4 and 5 of step 9 for Neo4j. The driver decodes each value by its `$type`:
 
 - `Integer` is an `int64`, read from its string, and `Float` is a

@@ -2,7 +2,7 @@
 
 Status: Amended by D74, D84, D88 and D127.
 
-Ken decided on 2026-09-27 the order in which the drivers after Neo4j are
+A maintainer decided on 2026-09-27 the order in which the drivers after Neo4j are
 written. It answers Q1 in [PLAN.md](../PLAN.md). Couchbase (D23), SurrealDB
 and Neo4j came first. The order is this:
 
@@ -16,7 +16,7 @@ and Neo4j came first. The order is this:
 8. libSQL, and Turso, which speaks the same protocol in the cloud.
 
 Each driver follows [DRIVER.md](../DRIVER.md), one at a time, in this
-order. Step 1 of DRIVER.md needs Ken to name the target, and this decision
+order. Step 1 of DRIVER.md needs a maintainer to name the target, and this decision
 names them.
 
 InfluxDB 3 speaks SQL and InfluxQL. InfluxDB 1 speaks InfluxQL, and

@@ -36,7 +36,7 @@ not a fact.
 - The Community Edition has no roles, so it has no ordinary user. The image
   of 4.4 takes only a commercial licence (dbmeta D106).
 - dburl D28 adds the scheme `neo4j`, with the aliases `nj`, `neo` and `n4j`,
-  which Ken chose on 2026-09-27. dburl `v0.35.0` releases it. `usql` has no driver for Neo4j.
+  which a maintainer chose on 2026-09-27. dburl `v0.35.0` releases it. `usql` has no driver for Neo4j.
 - The survey of step 5a is `testdata/neo4j/features.json`. Each entry is
   settled against 2026.09.0 and recorded on both releases, as both
   principals, and each one names the integration test that holds it (step
@@ -501,7 +501,7 @@ Each lead was then sent to both releases.
 
 ## Open questions
 
-None. Ken accepted the decisions of step 9, D60 to D69 in
+None. A maintainer accepted the decisions of step 9, D60 to D69 in
 [decisions/](decisions/README.md), on 2026-09-27, and D95 and D100 on
 2026-09-29. He decided the questions of the review of D97 on 2026-09-29, in
 D105, D109, D110, D112 and D114.
@@ -576,7 +576,7 @@ The differences that a caller sees:
   `SHOW TRANSACTIONS` (D95).
 - An early `Close` in a transaction reads the rest of the answer, where
   Couchbase reads nothing more (D105).
-- Ken decided these on 2026-09-29:
+- A maintainer decided these on 2026-09-29:
   - The driver takes the four options that D109 gives every driver, and
     `WithCancel` for the key `cancel`. W15 of [BACKLOG.md](BACKLOG.md)
     added them.

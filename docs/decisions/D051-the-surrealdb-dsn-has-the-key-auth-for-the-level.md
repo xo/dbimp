@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-27, and it adds a key to D48. The key `auth` is
+A maintainer decided this on 2026-09-27, and it adds a key to D48. The key `auth` is
 `root`, `namespace` or `database`, and the default is `root`. It says where
 the user of the URL is defined. For `database`, the driver sends the headers
 `Surreal-Auth-NS` and `Surreal-Auth-DB` with the names of the path, and for

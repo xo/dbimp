@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-27, and it answers Q6. A decimal is held as an
+A maintainer decided this on 2026-09-27, and it answers Q6. A decimal is held as an
 `apd.Decimal` from `github.com/cockroachdb/apd/v3`. It is the only dependency
 that is not the standard library or a binary encoding (D13).
 

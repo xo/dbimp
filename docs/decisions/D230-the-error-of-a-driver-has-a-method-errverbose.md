@@ -5,7 +5,7 @@ Status: Decided on 2026-11-08. D231 replaces the format of items 1, 2 and 4.
 The `usql` session added the command `\errverbose`, as `psql` has it, and asked each driver of this module for
 a method on its error type. `usql` cannot name a type of this module, so it reads the method through an
 interface of its own, as it does for `AuthenticationRefused` (D227). It walks the chain of the error with
-`errors.As`, and it takes the first error that has the method `ErrVerbose(query string) string`. Ken told
+`errors.As`, and it takes the first error that has the method `ErrVerbose(query string) string`. A maintainer told
 this session on 2026-11-08 to implement it.
 
 1. The exported error type of each driver has the method `ErrVerbose(query string) string`. It returns the

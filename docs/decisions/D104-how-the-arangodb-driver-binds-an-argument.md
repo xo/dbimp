@@ -4,7 +4,7 @@ Status: Decided.
 
 The review of D97 found on 2026-09-29 that no decision covers item 6 of
 step 9 of [DRIVER.md](../DRIVER.md) for ArangoDB, although the driver makes
-the choice. Ken accepted this on 2026-09-29, and decided that the parser of D34 finds
+the choice. A maintainer accepted this on 2026-09-29, and decided that the parser of D34 finds
 the placeholders.
 
 The server binds each argument from `bindVars` (measured), so the driver

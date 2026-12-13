@@ -8,7 +8,7 @@ instance. SQL shows only the tables that a mapping names, so it cannot find a ta
 never mapped. D225 holds the table methods, and this decision follows its pattern.
 
 1. The connector gets four methods in the package `tablestore`: `CreateSearchIndex`,
-   `DeleteSearchIndex`, `ListSearchIndexes` and `ListTables`. Ken approved them on 2026-10-30 in
+   `DeleteSearchIndex`, `ListSearchIndexes` and `ListTables`. A maintainer approved them on 2026-10-30 in
    chat. They are methods of `*Connector`, as D225 decided, with no new package and no setting in
    the DSN. Each call goes through `Connector.call`, so it follows the signature, redirect and
    retry rules of a statement (D8 and D222), and it is sent once.
@@ -42,7 +42,7 @@ never mapped. D225 holds the table methods, and this decision follows its patter
    not exist" for a search index that is not there on a table that is, so `ErrNotFound` matches
    it. For a table that is not there, `CreateSearchIndex`, `DeleteSearchIndex` and
    `ListSearchIndexes` all get HTTP 400 and `OTSParameterInvalid` with the text "table [x] does not
-   exist". Ken decided that `ErrNotFound` also matches that code with that text. `WithIfExists` of
+   exist". A maintainer decided that `ErrNotFound` also matches that code with that text. `WithIfExists` of
    `DeleteSearchIndex` ignores only a missing index (code `OTSObjectNotExist`), so a table that is
    not there still fails.
 7. `DeleteTable` refuses a table that has a search index: HTTP 400 and `OTSParameterInvalid` with
@@ -52,8 +52,8 @@ never mapped. D225 holds the table methods, and this decision follows its patter
    `DeleteTable` deletes the secondary indexes with the table, because the same table and index
    name could be made again at once (recorded: "create the table again with the same index"). The
    doc comments of `DeleteTable` and `DeleteSearchIndex` say this. The error has no sentinel of its
-   own, which Ken decided.
-8. The next release is `v0.23.0`, which Ken decided.
+   own, which a maintainer decided.
+8. The next release is `v0.23.0`, which a maintainer decided.
 9. The measured facts of 2026-10-30, on a new instance of `dbmeta` in ap-southeast-5: a search
    index is there when `CreateSearchIndex` answers, which took 0.25 to 0.4 seconds. `DescribeSearchIndex`
    shows it at once, in the phase of the incremental sync, with the state "index is running". It showed

@@ -6,12 +6,12 @@ or "not measured", with its source.
 
 ## Summary
 
-Ken named VoltDB as a target for an HTTP driver on 2026-10-08. Step 2 of
+A maintainer named VoltDB as a target for an HTTP driver on 2026-10-08. Step 2 of
 [DRIVER.md](DRIVER.md) stopped at H, and no request was sent. Nothing is
 recorded under `testdata/voltdb/`.
 
 - R: `dbrun` lists `voltdb-14.1.0` and `voltdb-15.2.0`, and mounts the licence
-  file of Ken at `~/.config/dbmeta/licenses/voltdb` (measured, `dbrun list`,
+  file of a maintainer at `~/.config/dbmeta/licenses/voltdb` (measured, `dbrun list`,
   2026-10-08).
 - The entry of `dbmeta` did not start `voltdb-14.1.0` at first. The server
   printed "Command logging is not supported in the Developer Edition", then
@@ -36,7 +36,7 @@ recorded under `testdata/voltdb/`.
 
 ## Second opinions
 
-On 2026-10-08 Ken asked two models whether an HTTP client for VoltDB is
+On 2026-10-08 a maintainer asked two models whether an HTTP client for VoltDB is
 possible. Both said that it is, and neither measured it. The measurement above
 shows that they were wrong for these two releases (source: the answers of
 `gemini-3.1-pro-preview` and `deepseek-v4-pro`).
@@ -53,5 +53,5 @@ shows that they were wrong for these two releases (source: the answers of
 1. A release of VoltDB that serves the HTTP interface, or a way to turn it on
    in the deployment file of these releases, reopens the question. The
    `dbmeta` session saw the `jsonapi` setting dropped on 15.2.0, and did not
-   try other forms of the YAML. Ken decided to drop VoltDB without that check
+   try other forms of the YAML. A maintainer decided to drop VoltDB without that check
    (D180).

@@ -2,7 +2,7 @@
 
 Status: Amends D39.
 
-Ken decided this on 2026-09-27, and it amends D39. A JSON document has no
+A maintainer decided this on 2026-09-27, and it amends D39. A JSON document has no
 type for bytes, so bytes are stored as a base64 string, which is how json/v2
 encodes a `[]byte` argument (D40). Nothing in a response marks such a string
 ([COUCHBASE.md](../COUCHBASE.md)).

@@ -3,7 +3,7 @@
 Status: Decided.
 
 These are the items of step 9 of [DRIVER.md](../DRIVER.md) for Trino and
-Presto (W31 and D173). Each fact is in [TRINO.md](../TRINO.md). Ken decided
+Presto (W31 and D173). Each fact is in [TRINO.md](../TRINO.md). A maintainer decided
 them on 2026-10-07.
 
 1. The package and the name that it registers are `trino` (D26, D28 and
@@ -54,13 +54,13 @@ them on 2026-10-07.
     three digits before the driver sees them. It also sends `NUMBER` and
     `VARIANT` to a release that has them, so that Trino 483 sends those
     types as they are. Presto has no capability, and the driver sends none to
-    it. Ken decided this on 2026-10-07.
+    it. A maintainer decided this on 2026-10-07.
 12. The driver uses JSON only. It is not read only: it sends what the SQL
     takes, and UPDATE and DELETE work on a catalog that supports them. The
     tests cover INSERT, SELECT and CREATE TABLE AS on the `memory` catalog,
     which refuses the rest on all three releases.
 
-Ken added these on 2026-10-07, after step 17a:
+A maintainer added these on 2026-10-07, after step 17a:
 
 13. A statement that is not in a transaction follows item 7: an early `Close`
     sends `DELETE` to the `nextUri`. In a transaction, the `DELETE` aborts the

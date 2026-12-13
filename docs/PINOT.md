@@ -60,7 +60,7 @@ fact that the source of 1.5.1 lacks says so.
   broker that runs alone listens on 8099. The scheme passes the path and the
   query through (dburl D36, released in dburl `v0.36.0` as dburl D38, read on
   2026-09-29).
-  Nothing of it is settled until step 9 decides the name and the URL.
+  D129 settles the name and the URL of the driver.
 - `usql` has no driver for Pinot, and its `go.mod` names no Pinot package.
 - `dbmeta` has no model for Pinot. Its container entry is below.
 - R holds, because each Tested release passed `dbrun test` (below). The
@@ -76,7 +76,7 @@ fact that the source of 1.5.1 lacks says so.
   with `resultTable` and two rows, as `admin` and as `dbmeta_user`, on 1.4.0
   and 1.5.1 (measured with `curl` on 2026-09-30).
 - TARGETS.md lists Pinot as P1.
-- `dbrun` has an entry, staged in `dbmeta` for Ken's review and not committed,
+- `dbrun` has an entry, staged in `dbmeta` for a maintainer's review on 2026-09-28,
   from dbmeta D112. The `dbmeta` session reported on 2026-09-28 that each
   Tested release passed `dbrun test`: `pinot-1.4.0` and `pinot-1.5.1`. The
   entry sets `JAVA_OPTS` to `-Xms1G -Xmx2G`, and the container used 1.6 GB. It
@@ -85,7 +85,7 @@ fact that the source of 1.5.1 lacks says so.
   loads. The Broker is on port 8000. A wrong password, or none, gets HTTP
   401.
 - The `dbmeta` session staged two changes on 2026-09-30, which wait for
-  Ken's approval there. The entry publishes the Controller, on port 9000 in
+  a maintainer's approval there. The entry publishes the Controller, on port 9000 in
   the container, as its second port, and `dbrun dsn --json` names it as
   `secondAddress`. The `url` of each principal is
   `pinot://user:password@127.0.0.1:<port of the Broker>` (D129). The
@@ -131,17 +131,19 @@ fact that the source of 1.5.1 lacks says so.
 
 ## The DSN
 
-- Step 9 decides the URL (D27 and D35), and with it the default port, which
-  is 8000 in the dbmeta container and 8099 for a broker alone. `dburl` has
-  the provisional scheme `pinot` (dburl D36).
+- D129 settles the URL of the driver: `pinot://user:password@host:port`,
+  with no path. The keys are `tls`, `auth` (`basic` or `bearer`), `cancel`
+  (`kill` or `none`) and `engine` (`multi` or `single`), and the driver
+  refuses every other key. The port is 8099 without one, which is the port
+  of a broker alone. The broker is on 8000 in the dbmeta container.
 - The Go client takes a list of Broker addresses, a Controller address, or
   a ZooKeeper path, through its own functions, and not through a DSN (the
   Go client).
 - The port of the Broker is 8099 by default (the source, `CommonConstants.java`,
   and the Docker page). The QuickStart puts the Broker on 8000, the
   Controller on 9000 and ZooKeeper on 2123 (the source, `QuickstartRunner.java`).
-  The QuickStart page publishes only port 9000. Step 9 decides whether the
-  driver talks to the Broker or to the Controller.
+  The QuickStart page publishes only port 9000. D129 decides that the
+  driver talks to the Broker.
 
 ## Responses
 
@@ -358,7 +360,7 @@ NULL depends on the table and on the query (the null page):
   string literal (the Java client and the Go client). A string is quoted
   with `'` and a `'` inside it is doubled.
 - So the driver uses the parser for placeholders in the root package (D34),
-  and an escaper for the literals of Pinot, which step 9 decides.
+  and an escaper for the literals of Pinot (D132).
 
 Recorded on 1.4.0 and 1.5.1:
 
@@ -659,7 +661,7 @@ a driver here does not repeat (the Go client):
   `connection.go`). `gormpinot` returns only the first exception.
 - It depends on gRPC, protobuf, Apache Arrow, ZooKeeper, `logrus`, GORM and
   several compression libraries (`go.mod`), where D13 allows the standard
-  library, apd and a binary encoding that Ken approves.
+  library, apd and a binary encoding that a maintainer approves.
 - It takes no DSN, so no scheme names it (D35).
 - It picks a Broker for each query from the name of the table, which
   `gormpinot` finds by parsing the SQL (`gormpinot/rows.go`).
@@ -701,10 +703,10 @@ leads:
 Settled, from D181 on 2026-10-08: the release of Pinot is readable only on the
 Controller, which the DSN of the driver does not name (Principals). The
 driver adds no support for `SELECT version()`, and the DSN gets no key for the
-Controller. Ken decided this on 2026-10-08 (D181 item 10). The Controller of
+Controller. A maintainer decided this on 2026-10-08 (D181 item 10). The Controller of
 the `dbmeta` entry needs no user, so the rule for a refused user is untested.
 
-Settled: Ken settled the `JSON` column that the multi-stage engine names
+Settled: a maintainer settled the `JSON` column that the multi-stage engine names
 `STRING` on 2026-09-30: the driver follows the type that the server names,
 so a caller gets the text of that column by default, and the decoded value
 with `engine=single` (D130 and D135).

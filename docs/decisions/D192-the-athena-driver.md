@@ -3,7 +3,7 @@
 Status: Decided.
 
 These are the answers to the step 9 questions of [ATHENA.md](../ATHENA.md)
-(W37). Ken decided them on 2026-10-10.
+(W37). A maintainer decided them on 2026-10-10.
 
 1. The package is `athena`, and it registers the name `athena` with no alias (D26,
    D28 and D30). It uses no binary encoding (D13). Requests are signed with
@@ -51,8 +51,8 @@ These are the answers to the step 9 questions of [ATHENA.md](../ATHENA.md)
     `TIME WITH TIME ZONE` is a `dbimp.OffsetTime`, `TIME` is a `dbimp.LocalTime`,
     `TIMESTAMP` is a `dbimp.LocalDateTime`, `DATE` is a `dbimp.Date`, `DECIMAL` is
     a `*apd.Decimal`, `VARBINARY` is a `[]byte`, `JSON` is a decoded value and
-    `UNKNOWN` is nil. Ken decided this on 2026-10-10.
-12. The Athena driver makes three more choices, which Ken accepted on 2026-10-11:
+    `UNKNOWN` is nil. A maintainer decided this on 2026-10-10.
+12. The Athena driver makes three more choices, which a maintainer accepted on 2026-10-11:
     - The region is the label after `athena` or `athena-fips` in the host, and a
       host with no such label is refused.
     - A DSN with no key and no secret makes `Connect` fail with
@@ -61,7 +61,7 @@ These are the answers to the step 9 questions of [ATHENA.md](../ATHENA.md)
       `UpdateCount` comes with it. When a poll of `GetQueryExecution` fails and the
       query has not ended, the driver sends `StopQueryExecution`, as it does when
       the context ends.
-13. Ken accepted three more choices on 2026-10-11:
+13. A maintainer accepted three more choices on 2026-10-11:
     - When an argument literal is longer than 1024 bytes, the driver writes all the
       arguments into the text of the statement and sends no `ExecutionParameters`,
       because the service refuses a parameter over 1024 characters.

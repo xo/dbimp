@@ -2,7 +2,7 @@
 
 Status: Amended by D43 and D109.
 
-Ken accepted this on 2026-09-27.
+A maintainer accepted this on 2026-09-27.
 
 The driver sends each argument to the server, which binds it (D34). A
 positional argument goes in `args`, and a `sql.Named` argument goes in

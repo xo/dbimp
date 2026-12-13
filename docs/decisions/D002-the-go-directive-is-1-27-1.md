@@ -2,5 +2,5 @@
 
 Status: Decided.
 
-`go.mod` says `go 1.27.1` and has no `toolchain` line. That is Ken's target,
+`go.mod` says `go 1.27.1` and has no `toolchain` line. That is a maintainer's target,
 and `dbmeta`, `cql` and `n1ql` use the same line.

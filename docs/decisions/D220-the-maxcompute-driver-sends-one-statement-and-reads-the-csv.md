@@ -1,9 +1,9 @@
 # D220. The MaxCompute driver sends one statement and reads the CSV
 
-Status: Decided on 2026-11-02. Ken decided items 3, 5 and 6 on 2026-10-29, and the others follow from step 6.
+Status: Decided on 2026-11-02. A maintainer decided items 3, 5 and 6 on 2026-10-29, and the others follow from step 6.
 
 1. The driver reads a result as CSV only. It uses neither the Tunnel nor Arrow, so it needs no
-   binary encoding and no package (D13, decided by Ken on 2026-10-29). It streams the CSV with the
+   binary encoding and no package (D13, decided by a maintainer on 2026-10-29). It streams the CSV with the
    parser of `encoding/csv`, so that `Rows.Close` stops the read (the result has at most 10,000
    rows, which is the cap of the server).
 2. The server binds no parameter (recorded: "a question mark parameter", "a named parameter").
@@ -18,7 +18,7 @@ Status: Decided on 2026-11-02. Ken decided items 3, 5 and 6 on 2026-10-29, and t
    `DELETE` and `MERGE` work only on a transactional table, which the caller makes.
 5. The cap of 10,000 rows is silent, and the driver cannot see it. The driver returns the rows
    that it has, and `docs/MAXCOMPUTE.md` says so. The caller pages with `ORDER BY` and
-   `LIMIT <offset>, <count>` in its own SQL. Ken confirmed this on 2026-10-29.
+   `LIMIT <offset>, <count>` in its own SQL. A maintainer confirmed this on 2026-10-29.
 6. A statement runs in three calls (create the instance, poll `?taskstatus`, read `?result`). A
    statement of DDL or `SHOW` can answer at once in the body of the create call. The driver
    polls with a growing wait and stops at the end of the context.

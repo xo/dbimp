@@ -130,8 +130,10 @@ All of this is recorded unless the line says "measured" or "not measured".
 
 ## The DSN
 
-What `dburl` writes, the old driver reads and a new driver needs. The choice of the form is a
-decision of step 9 (D27 and D35).
+What `dburl` writes and the old driver reads follows. D205 settles the form of the driver:
+`exasol://user:password@host:port/schema?key=value`, with the port 8563 by default and the keys
+`tls`, `validateservercertificate`, `certificatefingerprint`, `compression`, `autocommit`,
+`fetchsize`, `querytimeout`, `clientname` and `protocol`.
 
 - `dburl` has the scheme `exasol`, with the aliases `ex` and `exa`, the generator `GenExasol`,
   the dialect `exasol`, and the `GoPackage` `github.com/exasol/exasol-driver-go`. The generator
@@ -304,7 +306,7 @@ The types are recorded in "select every row of types", "select the table of type
 | HASHTYPE | binary | `[]byte` | `[]uint8` | `HASHTYPE` | yes |
 <!-- /dbimp:types -->
 
-This table is the mapping of step 8a. Ken reviewed it in step 9 item 4 (D206), and `TestTables` makes the same
+This table is the mapping of step 8a. A maintainer reviewed it in step 9 item 4 (D206), and `TestTables` makes the same
 table from the code. The notes:
 
 - `DECIMAL INTEGER` is a column of DECIMAL with scale 0 and precision 18 or less, and `DECIMAL` is every
@@ -323,7 +325,7 @@ table from the code. The notes:
 
 ### Doubtful types
 
-Ken decided each one in D206: a value of `INTERVAL YEAR TO MONTH` that overflows is an error, `HASHTYPE` is a
+A maintainer decided each one in D206: a value of `INTERVAL YEAR TO MONTH` that overflows is an error, `HASHTYPE` is a
 `[]byte` for every size, `GEOMETRY` is its text, `CHAR` keeps its padding, and an empty string is NULL (D207).
 
 - `INTERVAL YEAR TO MONTH`: the overflow of `Months int32` for a year precision above 178 million
@@ -675,7 +677,7 @@ Step 7. The same two models were asked what step 6 missed. Each lead was sent to
 - Still not measured: a ping from the client, the keepalive that stops the idle timeout, the heartbeat, the use of a sub-connection
   after `requestParallelConnections`, the import and export through a proxy connection, and a good access token.
 
-Step 8a. The two models reviewed the type table on 2026-10-11 (Gemini 3.1 Pro and DeepSeek V4 Flash). Each point is a lead, and Ken decides.
+Step 8a. The two models reviewed the type table on 2026-10-11 (Gemini 3.1 Pro and DeepSeek V4 Flash). Each point is a lead, and a maintainer decides.
 
 - Both named the overflow of `Months int32` for `INTERVAL YEAR(9) TO MONTH` (999999999 years is 11999999988 months). Gemini proposed
   `string` for that type, and DeepSeek proposed a wider `Months`. The measurement agrees with the overflow.
@@ -697,11 +699,11 @@ Step 8a. The two models reviewed the type table on 2026-10-11 (Gemini 3.1 Pro an
 
 ## Open questions
 
-Ken answered the questions of step 9 on 2026-10-11 (D203 to D214), and on 2026-10-11 and 2026-10-14 he answered these
+A maintainer answered the questions of step 9 on 2026-10-11 (D203 to D214), and on 2026-10-11 and 2026-10-14 he answered these
 later ones:
 
-- The default of the key `protocol` is 3, the version of every recording. The server answers the version that it was
-  asked for when it is 3, 4 or 5 (D205). Protocol 5 gives the precision of a TIMESTAMP, and the document of the API says
+- The default of the key `protocol` is 3, the version of every recording (D240). The server answers the version that it
+  was asked for when it is 3, 4 or 5 (D205). Protocol 5 gives the precision of a TIMESTAMP, and the document of the API says
   that it needs Exasol 8.32.0 or later.
 - The wait for the answer of an aborted statement is 10 seconds. After that, the driver closes the session (D211).
 - A session that the server ended after its idle time of 86400 seconds gives an error on its first statement, and the
@@ -837,4 +839,4 @@ The differences that a caller sees:
 - A transaction does not start a statement on the server. It turns autocommit off, and the server starts the transaction at the next
   statement (D209).
 - Rows hold the context of the query, and so do a statement and a transaction (D215), where Couchbase holds one in its transaction only.
-- The default of `protocol` and the wait after an abort are choices of the driver that no decision of Ken names (see "Open questions").
+- The wait after an abort is a choice of the driver that D211 records. The default of `protocol` is 3 (D240).

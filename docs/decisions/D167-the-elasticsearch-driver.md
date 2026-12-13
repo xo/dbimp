@@ -17,7 +17,7 @@ takes no write.
    key is refused.
 3. The Go types are the type table of ELASTICSEARCH.md. The ten day-time
    intervals are a `time.Duration`, because the server writes them in hours,
-   such as `PT48H`, and the year-month intervals are a `dbimp.Interval`. Ken
+   such as `PT48H`, and the year-month intervals are a `dbimp.Interval`. A maintainer
    decided this on 2026-10-02, though Avatica gives every interval a
    `dbimp.Interval`.
 4. NULL and a missing value are one value, nil.
@@ -36,7 +36,7 @@ takes no write.
    `field_multi_value_leniency` is on, and then only its first value
    arrives. The driver leaves it off, so that no value is lost with no
    sign, and the DSN key `field_multi_value_leniency` lets the caller turn
-   it on. Ken decided this on 2026-10-02.
+   it on. A maintainer decided this on 2026-10-02.
 10. The driver follows no redirect, and sends the credentials to the host of
     the DSN only.
 11. The driver serves no flavor. OpenSearch has a driver of its own (D162).

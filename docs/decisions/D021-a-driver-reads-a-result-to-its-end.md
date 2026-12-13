@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken accepted this on 2026-09-27. A driver follows every page, cursor and next
+A maintainer accepted this on 2026-09-27. A driver follows every page, cursor and next
 link until the server says that the result is complete. It never returns a
 result that the server cut short as if it were complete. Pinot adds `LIMIT 10`
 to a selection that has no limit, and a driver that says nothing returns ten

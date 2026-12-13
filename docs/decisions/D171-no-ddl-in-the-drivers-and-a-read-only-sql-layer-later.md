@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-10-07, after the `dbmeta` session gave its view of
+A maintainer decided this on 2026-10-07, after the `dbmeta` session gave its view of
 the idea of a small grammar for the databases that do DDL only through an
 API.
 
@@ -12,7 +12,7 @@ API.
   module of `dbmeta`, which can use `net/http`, and not with SQL.
 - A small SQL layer in a driver can answer `SHOW TABLES`, `DESCRIBE <name>`
   and `SELECT version()` from the native API, for a database with no SQL
-  catalog. It reads and writes nothing. Ken decides it for each driver, when
+  catalog. It reads and writes nothing. A maintainer decides it for each driver, when
   `dbmeta` needs it for the Dialect of that database.
 - That layer is a hand written parser in a package of `dbimp` that the
   drivers share. It is not a grammar of `transit`, because a few statements

@@ -13,11 +13,11 @@ that a script of this repository writes by hand, and the recorder keeps each bod
 ## Summary
 
 - Product: Tablestore, a hosted wide column store with a SQL query API. The name in `dbrun` is
-  `tablestore`. The Go package and the registered name are `tablestore`, decided by Ken on
+  `tablestore`. The Go package and the registered name are `tablestore`, decided by a maintainer on
   2026-10-29. `dburl` has the scheme `tablestore` and the alias `ots`.
 - R: a hosted service, so `dbrun` cannot start it. The condition is the one of Snowflake.
 - H: the API is HTTPS, but a request and a response are protobuf. The rows of a SQL answer are
-  FlatBuffers. Ken approved on 2026-10-29 that the driver encodes and decodes both in this
+  FlatBuffers. A maintainer approved on 2026-10-29 that the driver encodes and decodes both in this
   repository, with no package (D13).
 - S: SQL works only over a mapping table, which is a name for a Tablestore table. A person types it.
 - The older driver that `usql` uses is `aliyun-tablestore-go-sql-driver` of 2022-04-18.
@@ -35,7 +35,7 @@ version 4 form (`x-ots-signaturev4`) is not measured.
 
 ## The DSN
 
-`tablestore://<id>:<secret>@<instance>.<region>.ots.aliyuncs.com/<instance>`, decided by Ken on
+`tablestore://<id>:<secret>@<instance>.<region>.ots.aliyuncs.com/<instance>`, decided by a maintainer on
 2026-10-29 and staged in `dburl` v0.54.0. The user is the access key id, the password is the
 secret and the path is the instance. `dburl` adds the suffix `.ots.aliyuncs.com` to a host that
 is `<instance>.<region>`. The driver reads `tls` as in D50.
@@ -71,7 +71,7 @@ a row with a NaN", "put a row with an infinity"). The step 8a table decides the 
 The literal NULL in a query has no type, and the server refuses it ("type extra: the types of
 literals").
 
-The mapping of step 8a is below. Ken reviewed it on 2026-10-29 except the row of `TIMESTAMP`, which step 14a settles. `TestTables` will make the same table from
+The mapping of step 8a is below. A maintainer reviewed it on 2026-10-29 except the row of `TIMESTAMP`, which step 14a settles. `TestTables` will make the same table from
 the code at step 10. The wire types are the types of a FlatBuffers column (read in the SDK, not yet decoded by this
 repository).
 
@@ -98,7 +98,7 @@ The notes:
   holds the zone). The offset was +8:05:43 before 1901, which the refusal of the date 1000-01-01 shows. The driver
   reads a `DATETIME` as the wall clock of that zone, so that the text that a caller writes is the text that it
   reads, and it gives a `TIMESTAMP` as the instant in UTC. It writes a `time.Time` argument as the wall clock of
-  that zone. Ken decided the Go type of `DATETIME`. Whether another instance or region has another zone is an open
+  that zone. A maintainer decided the Go type of `DATETIME`. Whether another instance or region has another zone is an open
   question.
 - A `DATE` column holds a count of seconds since the epoch, at 00:00 UTC of the day (the integration test
   `TestIntegrationRoundTrip/DATE` holds it). The first date that the server keeps is 1000-01-02, and the last is
@@ -355,7 +355,7 @@ the reserved throughput is zero, and `CreateIndex` copies the rows that the tabl
 | `CreateIndex` | `WithBaseData(b)` | `include_base_data` | true |
 | `DeleteTable` | `WithIfExists()` | none, the client ignores `ErrNotFound` | fails |
 
-The methods offer no bloom filter, block size, encryption, partitions, `DropIndex` or local index. Ken decided that
+The methods offer no bloom filter, block size, encryption, partitions, `DropIndex` or local index. A maintainer decided that
 none of them is needed.
 
 Measured on 2026-10-30 on a new instance of `dbmeta` in ap-southeast-5, with the recordings
@@ -374,7 +374,7 @@ Measured on 2026-10-30 on a new instance of `dbmeta` in ap-southeast-5, with the
   `DescribeTable`. The recordings do not hold this call, and `TestIntegrationCreateTableOptions` makes it.
 - The throughput, the deviation, the stream, the local transaction and the update mode of an index are checked on the
   wire against `table_store.proto`, by tests that read the bytes with their own parser. No live request used them.
-- The content of an index is not measured, which Ken decided.
+- The content of an index is not measured, which a maintainer decided.
 - `SHOW INDEX` over a mapped table lists a secondary index only when two things hold. The call to `CreateIndex` used
   `WithBaseData(false)`, and the table was mapped with `CREATE TABLE` after the index existed. Measured on 2026-11-02 on
   nine tables, each with an index on a string column. With the default copy of the rows, the statement listed only the
@@ -443,7 +443,7 @@ Measured on 2026-10-30 on a new instance of `dbmeta` in ap-southeast-5, with the
 
 ## Open questions
 
-These wait for Ken. Do not decide them here.
+These wait for a maintainer. Do not decide them here.
 
 1. Does the driver read a result larger than 2600 rows with `next_search_token`? Step 6 and the integration tests did
    not build a table large enough to show a paging limit, and the server never sent a token.
@@ -452,14 +452,14 @@ These wait for Ken. Do not decide them here.
    for it? D222 allows the key `tls` only.
 3. The driver holds the rows that it has read, because FlatBuffers refers to any place of the message. A result of
    many megabytes then costs that much memory, which D25 forbids for JSON and D224 item 5 accepts for this driver. Does
-   Ken want a limit on the size of an answer?
+   a maintainer want a limit on the size of an answer?
 
-## Decided by Ken on 2026-10-29
+## Decided by a maintainer on 2026-10-29
 
 1. The package and the registered name are `tablestore`.
 2. The Go type of `DATETIME` is `dbimp.LocalDateTime`.
 
-## Decided by Ken on 2026-10-30
+## Decided by a maintainer on 2026-10-30
 
 1. The package makes and deletes a table with the methods `CreateTable`, `DeleteTable` and `CreateIndex` of
    `*Connector`, and not with a package `tablestore/admin` (D225).
@@ -468,7 +468,7 @@ These wait for Ken. Do not decide them here.
 3. There is no `DropIndex` and no local index. The content of an index is not measured. The methods do not retry.
 4. The release is `v0.22.0`.
 
-## Decided by Ken on 2026-10-30, for search indexes
+## Decided by a maintainer on 2026-10-30, for search indexes
 
 1. The package adds the four methods `CreateSearchIndex`, `DeleteSearchIndex`, `ListSearchIndexes` and `ListTables` to
    `*Connector`, in the pattern of D225 (D226).

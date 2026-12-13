@@ -16,11 +16,11 @@ the driver is read only, and that it documents the caps of the server.
    `integer_range` are a `map[string]any`, because the server sends an
    object, and hard rule 3 forbids its JSON text. A field with several
    values arrives as a JSON array under a scalar type, and the driver gives
-   it as a `[]any`, as Ken decided on 2026-10-02.
+   it as a `[]any`, as a maintainer decided on 2026-10-02.
 4. NULL and a missing value are one value, nil.
 5. The driver writes each argument as a literal with the escaper of the
    root package (D34), because the server writes each value into the text
-   itself, and 2.19.6 changes a string with a quote or a backslash. Ken decided this on
+   itself, and 2.19.6 changes a string with a quote or a backslash. A maintainer decided this on
    2026-10-02.
 6. `BeginTx` returns `dbimp.ErrNotSupported`, because OpenSearch has no
    transactions.

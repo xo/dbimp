@@ -2,7 +2,7 @@
 
 Status: Amends D145.
 
-Ken decided this on 2026-09-30, at step 14 of the rqlite driver.
+A maintainer decided this on 2026-09-30, at step 14 of the rqlite driver.
 `WithTimeout` sets `db_timeout` (D145), and the driver also ends the request
 at that time, with a context of its own that the rows end when they close.
 

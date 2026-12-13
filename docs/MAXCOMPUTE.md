@@ -20,7 +20,7 @@ Account numbers in the files are written as `<account>` and `<owner>`.
   supplies an account.
 - H: a REST API over HTTPS. A statement is an XML document, and the answer is XML with the
   result as CSV text (recorded: "select 1"). The binary protocol of the Tunnel is not used
-  (decided by Ken).
+  (decided by a maintainer).
 - S: a SQL dialect that is close to Hive SQL. A person can type it (recorded: "select 1").
 - Scheme in `dburl`: `Name` `maxcompute`, alias `mc`, generator `GenMaxCompute`, `GoPackage`
   `github.com/aliyun/aliyun-odps-go-sdk/sqldriver` (read, `dburl/scheme.go`).
@@ -73,7 +73,7 @@ TIMESTAMP, STRING and BINARY are quoted, and DATETIME is not. A CHAR is padded. 
 with `=00=FF` escapes. An array, a map and a struct are text that cannot be parsed back, as in
 `"[a,b, c""d, NULL]"` ("type array: low, high and NULL"). The result holds at most 10,000 rows
 with no sign: 9,999 and 10,000 rows come whole, and 10,001 and 25,000 rows come as 10,000 ("9999
-rows", "10000 rows", "10001 rows"). The Tunnel and Arrow are not used (decided by Ken).
+rows", "10000 rows", "10001 rows"). The Tunnel and Arrow are not used (decided by a maintainer).
 
 ## Types
 
@@ -85,10 +85,10 @@ type of each column as text ("lead: explain output of every type"): `TINYINT`, `
 is (`b`, `b`) and an unnamed column as `_c3`, where the CSV header has `b2` and `_c0`, so the driver takes the
 names from the CSV and the types by position ("lead: explain output with a repeated name and no name"). A
 statement that is not a query, or that has an error, answers the error as text ("lead: explain output of a
-missing table"). Ken decided on 2026-10-29 that the driver sends it before each query and maps each cell by
-its type (see "Decided by Ken after step 7").
+missing table"). A maintainer decided on 2026-10-29 that the driver sends it before each query and maps each cell by
+its type (see "Decided by a maintainer after step 7").
 
-The cell forms are the ones of the section Responses. The mapping of step 8a is below. Ken reviewed it on
+The cell forms are the ones of the section Responses. The mapping of step 8a is below. A maintainer reviewed it on
 2026-10-29, and `TestTables` will make the same table from the code at step 10.
 
 <!-- dbimp:types -->
@@ -124,9 +124,9 @@ The notes:
 - A `BINARY` cell is text with `=XX` escapes (`"=00=FF=10"`, and `"abc"` for plain letters). The escape rules need
   a round trip at step 14a, because the bytes `=` and the quote are not recorded.
 - `DATETIME` and `TIMESTAMP` cells have no zone in their text, and the project has a time zone (the setting
-  `odps.sql.timezone`, recorded in "timezone"). Ken decided that the driver gives a `time.Time` in the zone of the project (decision 3 above).
+  `odps.sql.timezone`, recorded in "timezone"). A maintainer decided that the driver gives a `time.Time` in the zone of the project (decision 3 above).
 - An `ARRAY`, a `MAP` and a `STRUCT` cell is text that cannot be parsed back (`"[a,b, c""d, NULL]"`), so the
-  driver gives the text of the server, which the kind `other` names (decided by Ken).
+  driver gives the text of the server, which the kind `other` names (decided by a maintainer).
 - A string of a backslash and an N arrives as the cell `""\N""`, and a NULL arrives as `"\N"`, so the two differ
   ("lead: a string of a backslash and N, which the models say is quoted as a string"). Gemini said that a quoted
   `"\N"` is a string, which is wrong: a NULL is quoted too.
@@ -163,7 +163,7 @@ after the terminate"). The driver sends it when the context ends.
 
 A request holds one statement. Two statements need the setting `odps.sql.submit.mode` with the
 value `script`, and the caller sets it. The driver never counts the statements of a query (decided
-by Ken). Without it the server answers `400` ("set flags in the text"). With it a `SET` and a
+by a maintainer). Without it the server answers `400` ("set flags in the text"). With it a `SET` and a
 `SELECT` work, and two `SELECT` statements fail with `ODPS-0130071`, which allows one statement that
 prints ("two statements in script mode", "a set statement in script mode"). A comment is accepted
 ("a line comment", "a block comment"). The project has no schema ("a schema"). The version is
@@ -282,9 +282,9 @@ Review of the type table (step 8a), by the same two models on 2026-10-29, for a 
   `STRUCT` cannot be parsed back from the text of the server, so the table keeps the text.
 - Gemini said to read a quoted `"\N"` as a string. This is wrong, as above.
 
-## Decided by Ken on 2026-10-29
+## Decided by a maintainer on 2026-10-29
 
-These answers are in the conversation. Step 9 will turn them into decisions.
+These answers are in D218 to D221.
 
 1. The driver reads a result as CSV only. It does not write the Tunnel and does not use Arrow,
    so it needs no binary encoding and no package. A result has at most 10,000 rows, and the
@@ -295,42 +295,40 @@ These answers are in the conversation. Step 9 will turn them into decisions.
 3. The driver signs with V4 only, and never with V2. V4 needs the region, so the driver reads it
    from the DSN or from the host of the endpoint.
 
-## Decided by Ken on 2026-10-29, after step 6
+## Decided by a maintainer on 2026-10-29, after step 6
 
 1. The driver types a column from its CSV cell. An unquoted cell is an `int64`, a `float64` or a
    `bool`, and a quoted cell is a string. A DECIMAL, DATE, TIMESTAMP and BINARY value arrives as a
    string. The driver makes no extra call to learn types.
 2. The server cuts a result at 10,000 rows with no sign. The driver returns those rows with no
    error, and this document records the cap. This replaces the first answer of 2026-10-29 that
-   the driver must return an error. Step 9 must say so in the decision.
+   the driver must return an error. D220 says so.
 3. The driver reads the region from the host name `service.<region>.maxcompute.aliyun.com`. A
    `region` key in the DSN overrides it, for a custom host.
 
 4. A text result (`DESC`, `SHOW`, `EXPLAIN`) is one column named `text` with one row, which holds
-   the whole text. Decided by Ken on 2026-10-29.
+   the whole text. Decided by a maintainer on 2026-10-29.
 5. The caller sets script mode. The driver never parses a query to count its statements. The
    caller passes `odps.sql.submit.mode=script` through a DSN key or a hint, and the driver sends
-   the settings that it receives. Decided by Ken on 2026-10-29.
+   the settings that it receives. Decided by a maintainer on 2026-10-29.
 6. The DSN is `maxcompute://<id>:<secret>@service.<region>.maxcompute.aliyun.com/<project>`.
    The key id and the secret are the user and the password, and `region` is an optional key.
-   Accepted by Ken on 2026-10-29.
+   Accepted by a maintainer on 2026-10-29.
 
 3. A `DATETIME` and a `TIMESTAMP` cell is a `time.Time` in the time zone of the project. The zone comes from the
    setting `odps.sql.timezone` if the caller gives it, and from the property of the same name that `GET
    /api/projects/<project>` answers otherwise ("the project": the value is `Asia/Shanghai`). A probe on
    2026-10-29 (not recorded) showed that the text of a `DATETIME` follows the setting: with no setting
    `UNIX_TIMESTAMP(DATETIME'2026-01-01 00:00:00')` was 1767196800, which is UTC+8, and with the setting `UTC` it was
-   1767225600. Decided by Ken on 2026-10-29.
-4. An `ARRAY`, a `MAP` and a `STRUCT` cell is the text of the server, in the kind `other`. Decided by Ken on
+   1767225600. Decided by a maintainer on 2026-10-29.
+4. An `ARRAY`, a `MAP` and a `STRUCT` cell is the text of the server, in the kind `other`. Decided by a maintainer on
    2026-10-29.
 5. A DSN key that starts with `odps.` is a setting of every statement, such as `?odps.sql.submit.mode=script`.
-   Decided by Ken on 2026-10-29.
+   Decided by a maintainer on 2026-10-29.
 
 ## Open questions
 
-These wait for Ken. Do not decide them here.
-
-None.
+None. A maintainer decided each question that came up (D218 to D221).
 
 ## Integration tests
 

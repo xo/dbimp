@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided on 2026-09-29 that the ArangoDB driver takes statements that
+A maintainer decided on 2026-09-29 that the ArangoDB driver takes statements that
 make and drop collections and indexes, because AQL has no DDL, and the server
 does all of it through HTTP endpoints (measured on 3.12.12). As the InfluxDB
 driver takes INSERT of line protocol (D85), the driver reads the first words

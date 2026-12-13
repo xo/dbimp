@@ -25,7 +25,7 @@ release that a person picks, and the version was `10.36.101` in the region
 - R: a hosted service has no container, so `dbrun` cannot start it. The
   account is a trial that ends after 30 days or when its credit of 400 dollars
   is used (D182). CI would need a secret that holds a private key and would
-  spend credit on every run. Ken decided that the workflow has no job for
+  spend credit on every run. A maintainer decided that the workflow has no job for
   Snowflake and no secret, and that the integration tests run only where a
   person supplies an account (D183 item 13). This is the one condition of R
   that the product does not meet.
@@ -556,7 +556,7 @@ whether rule 4 of `AGENTS.md` names them.
 5. Gemini did not name the cap on the size of the body of a request, and none
    was met here.
 
-The questions below came up while the driver was written. Ken decided questions
+The questions below came up while the driver was written. A maintainer decided questions
 6 to 16 on 2026-10-10, and D183 item 15 holds the decisions, except for
 question 14, which D183 item 14 holds. Questions 1 to 5 are older, and the work
 did not settle them.

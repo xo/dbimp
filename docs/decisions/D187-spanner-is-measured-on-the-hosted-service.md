@@ -2,7 +2,7 @@
 
 Status: Amends D186.
 
-Ken decided on 2026-10-10 that dbimp builds the drivers for BigQuery, Spanner,
+A maintainer decided on 2026-10-10 that dbimp builds the drivers for BigQuery, Spanner,
 Cosmos DB and Athena against the hosted services as needed, with credentials
 that the peer `dbsetup` provides. This reopens Spanner, which D186 closed.
 
@@ -24,5 +24,5 @@ that the peer `dbsetup` provides. This reopens Spanner, which D186 closed.
 ## What does not change
 
 - The driver is REST and JSON only. gRPC and a binary encoding stay forbidden
-  without the approval of Ken (D13 and hard rule 6).
-- The questions of step 9 go to Ken as for every other driver.
+  without the approval of a maintainer (D13 and hard rule 6).
+- The questions of step 9 go to a maintainer as for every other driver.

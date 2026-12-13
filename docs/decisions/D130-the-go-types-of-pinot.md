@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-30, at step 9 of the Apache Pinot driver. This
+A maintainer decided this on 2026-09-30, at step 9 of the Apache Pinot driver. This
 is items 4, 5 and 12 of step 9 of [DRIVER.md](../DRIVER.md), and step 10
 writes the type table from it. `dataSchema` names the type of each column
 ([PINOT.md](../PINOT.md)).

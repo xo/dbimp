@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-27, and it answers Q7. Some servers bind no
+A maintainer decided this on 2026-09-27, and it answers Q7. Some servers bind no
 arguments. For them, the root package holds a small parser that finds each
 `?` and each `@name` in a statement. It skips string literals, quoted
 identifiers and comments, so that a `?` inside a literal stays as it is. That

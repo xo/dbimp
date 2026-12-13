@@ -2,7 +2,7 @@
 
 Status: Amends D53.
 
-Ken decided on 2026-09-29 that D53 follows the code, which loses no digits
+A maintainer decided on 2026-09-29 that D53 follows the code, which loses no digits
 and treats three types alike:
 
 - A CBOR integer outside the range of `int64` reads as an `*apd.Decimal`,

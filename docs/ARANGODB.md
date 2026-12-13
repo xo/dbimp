@@ -90,6 +90,12 @@ one. The keys are these, and any other key is refused:
 | `cancel` | `tag`, `none` (D90) | `tag` |
 | `batch` | the `batchSize` of each cursor, 1 or more | `1000` |
 | `auth` | `basic`, `bearer` (D94) | `basic` |
+| `tls_ca` | the PEM text of the CA that signs the certificate, or the path of a file that holds it (D238) | the system roots |
+| `tls_server_name` | the name that the certificate must hold (D238) | the host of the URL |
+| `tls_skip_verify` | `true` to accept any certificate (D238) | `false` |
+
+The three keys that start with `tls_` need `tls=true`, and `tls_ca` and
+`tls_skip_verify` cannot appear together.
 
 Each key that can change for one statement is also an option: `batch` is
 `WithBatch`, `cancel` is `WithCancel`, and the path is `WithDatabase`
@@ -392,7 +398,7 @@ These leads of step 3 were then measured:
 
 ## Open questions
 
-None. Ken decided step 9 on 2026-09-29, in D89 to D94, D99, D103, D104 and
+None. A maintainer decided step 9 on 2026-09-29, in D89 to D94, D99, D103, D104 and
 D106, and the questions of the review of D97 in D109 and D110.
 
 ## The test runs
@@ -459,7 +465,7 @@ The differences that a caller sees:
 
 - The columns have no database type, and the scan type of each is `any`,
   because the cursor sends no list of columns and no types (measured, 015,
-  and D103, proposed).
+  and D103).
 - The DSN names the database in its path, and takes the keys `tls`,
   `cancel`, `batch` and `auth`, where Couchbase takes others (D93 and D94).
 - `WithReadonly` holds only in a read-only transaction, because the cursor
@@ -469,11 +475,9 @@ The differences that a caller sees:
   ends a transaction before it reuses the connection (D102).
 - An integer too large for `int64` reads as a `float64`, where Couchbase
   gives an `*apd.Decimal`. AQL itself holds such a number as a double, so
-  the digits are gone before the driver reads them (measured, 019, and D103,
-  proposed).
+  the digits are gone before the driver reads them (measured, 019, and D103).
 - A `[]byte` argument is refused, where Couchbase sends it as base64 (D44).
-  AQL has no binary type, and D104, proposed, says why the driver invents
+  AQL has no binary type, and D104 says why the driver invents
   no convention.
 - An error is one value with `errorNum`, where Couchbase holds a list. The
-  server sends one error for each response (measured, 040, and D103,
-  proposed).
+  server sends one error for each response (measured, 040, and D103).

@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken accepted this on 2026-09-27. It decides item 7 of step 9 for SurrealDB. `BeginTx` returns
+A maintainer accepted this on 2026-09-27. It decides item 7 of step 9 for SurrealDB. `BeginTx` returns
 `ErrNotSupported`. The RPC methods `begin` and `commit` do not exist over
 HTTP, on either release, and every request is a transaction of its own
 (measured). The Go SDK refuses an interactive transaction over HTTP too.

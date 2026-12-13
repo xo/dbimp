@@ -421,18 +421,18 @@ answered each lead:
 
 ## Open questions
 
-Ken decided the questions of step 9 on 2026-09-27, in D47 to D56 of
+A maintainer decided the questions of step 9 on 2026-09-27, in D47 to D56 of
 [decisions/](decisions/README.md), and how `usql` reads the version in D57.
 
 D70 amends D53: a `RecordID` writes its SurrealQL form as text, through
 `MarshalText`, so a record id inside an array prints as `book:earthsea`. The
-code holds it, and Ken accepted D70 on 2026-09-29.
+code holds it, and a maintainer accepted D70 on 2026-09-29.
 
 Q12 in [PLAN.md](PLAN.md) asked what a result set with no columns gives,
 such as the empty array of `DELETE author`. tblfmt D31, in `tblfmt`
 `v0.19.1`, answers it, so D52 stands and the driver does not change.
 
-Ken decided the questions of the review of D97 on 2026-09-29, in D101,
+A maintainer decided the questions of the review of D97 on 2026-09-29, in D101,
 D109, D110 and D113.
 
 ## Compared with Couchbase
@@ -503,7 +503,7 @@ The differences that a caller sees:
   gives strings (D53).
 - Only Couchbase takes a `*jsontext.Value` destination, and gives the JSON
   text of an object or an array scanned into a `*[]byte` (D39).
-- Ken decided these on 2026-09-29:
+- A maintainer decided these on 2026-09-29:
   - The driver takes the four options that D109 gives every driver, and
     `WithNamespace` for the first segment of the path. W15 of
     [BACKLOG.md](BACKLOG.md) added them. `WithTimeout` and `WithReadonly`

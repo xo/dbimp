@@ -36,8 +36,8 @@ sources, each read on 2026-09-28, are these:
   `api-docs/influxdb/v2/influxdb-oss-v2-openapi.yaml`, and "the Flux note"
   is `content/flux/v0/future-of-flux.md`, both in `docs-v2`.
 - "The source" is `github.com/influxdata/influxdb` at the tag `v3.11.5`.
-- "The dbmeta entry" is `container/influxdb.go` in `dbmeta`, staged for
-  dbmeta D112 and dbmeta D114 and not committed.
+- "The dbmeta entry" is `container/influxdb.go` in `dbmeta`, from
+  dbmeta D112 and dbmeta D114.
 - "The Go client" is `github.com/InfluxCommunity/influxdb3-go/v2` v2.17.0.
 - "Gemini" is `gemini-3.1-pro-preview`, and "DeepSeek" is `deepseek-flash`,
   both asked on 2026-09-28.
@@ -537,7 +537,7 @@ this driver must not repeat. These facts about the other clients are for step
 - The Go client queries through Flight SQL, and needs
   `github.com/apache/arrow-go/v18`, `google.golang.org/grpc` and
   `google.golang.org/protobuf` (its `go.mod`). D13 allows none of them
-  without the approval of Ken.
+  without the approval of a maintainer.
 - `github.com/influxdata/influxdb1-client` was last pushed on 2024-03-12
   (GitHub). Its code was not read.
 
@@ -590,8 +590,8 @@ on 1.13.1, 2.9.1 and 3.11.5:
 
 ## Open questions
 
-Ken settled each question of steps 6 and 9 on 2026-09-28 and 2026-09-29:
-D80 to D83, D85, D86 and D96. Ken decided the questions of the review of D97 on 2026-09-29, in D109,
+A maintainer settled each question of steps 6 and 9 on 2026-09-28 and 2026-09-29:
+D80 to D83, D85, D86 and D96. A maintainer decided the questions of the review of D97 on 2026-09-29, in D109,
 D111 and D115. These facts remain:
 
 - `features.json` holds one verdict for each entry, and several entries hold
@@ -681,7 +681,7 @@ The differences that a caller sees:
   the JSON of the server writes all three as `null` (D80).
 - A whole float of InfluxQL reads as an `int64`, because the answer holds no
   types (D83).
-- Ken decided these on 2026-09-29:
+- A maintainer decided these on 2026-09-29:
   - The driver closes the body, as Couchbase does, because every release
     stops a query when the client leaves (D115).
   - The driver takes the four options that D109 gives every driver, and an

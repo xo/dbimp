@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-10-01, at step 2 of the Avatica driver. This is
+A maintainer decided this on 2026-10-01, at step 2 of the Avatica driver. This is
 item 12 of step 9 of [DRIVER.md](../DRIVER.md) for Avatica.
 
 - The driver speaks the JSON form of the Avatica protocol, and no protobuf.

@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken accepted this on 2026-09-27. It decides how the SurrealDB driver reports an error, with item 8 of step
+A maintainer accepted this on 2026-09-27. It decides how the SurrealDB driver reports an error, with item 8 of step
 9.
 
 - A response with a status other than 200 is an error from `QueryContext`
@@ -17,7 +17,7 @@ Ken accepted this on 2026-09-27. It decides how the SurrealDB driver reports an 
 - `RowsAffected` and `LastInsertId` return `ErrNotSupported`. The server
   sends no count, and a `DELETE` returns an empty array.
 
-Ken decided on 2026-09-27 that the errors take the form of the errors of the
+A maintainer decided on 2026-09-27 that the errors take the form of the errors of the
 Couchbase driver, so that a caller such as `usql` reads both drivers in the
 same way. A failed statement, a failed RPC call, and a request that the
 server refuses with a body of JSON, such as HTTP 400, are each a

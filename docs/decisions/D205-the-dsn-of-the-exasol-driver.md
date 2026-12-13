@@ -1,8 +1,8 @@
 # D205. The DSN of the Exasol driver
 
-Status: Decided.
+Status: Decided. Amended by D240.
 
-Ken answered the step 9 questions of [DRIVER.md](../DRIVER.md) for Exasol (W44) on 2026-10-11. This is his answer to item 3.
+A maintainer answered the step 9 questions of [DRIVER.md](../DRIVER.md) for Exasol (W44) on 2026-10-11. This is his answer to item 3.
 
 The DSN is a standard URL that `net/url` parses (D27). Its form is `exasol://user:password@host:port/schema?key=value`.
 
@@ -25,4 +25,4 @@ The keys, each with its default:
 | `clientname` | `dbimp` | The name that the login sends. |
 | `protocol` | 3 | The version of the WebSocket API that the login asks for: 3, 4 or 5. |
 
-Ken named the key `protocol` and gave no default. The default 3 is the proposal of the driver. It is the version of every recording in `testdata/exasol/`, and the server answers the version that it was asked for when it is 3, 4 or 5. The question stays open in [EXASOL.md](../EXASOL.md).
+A maintainer named the key `protocol` and gave no default. The default 3 is the proposal of the driver. It is the version of every recording in `testdata/exasol/`, and the server answers the version that it was asked for when it is 3, 4 or 5. The question stays open in [EXASOL.md](../EXASOL.md).

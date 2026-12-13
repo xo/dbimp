@@ -4,9 +4,9 @@ Every decision of this repository is a file in this folder, one for each
 decision, named by its number and its title. This table is the index. Find
 the number here, then open the file.
 
-Each file opens with its status. `Decided` means that Ken settled it, or
+Each file opens with its status. `Decided` means that a maintainer settled it, or
 that it follows from a rule every `xo` repository keeps. `Proposed` means a
-recommendation that waits for Ken. A decision that changes an earlier one
+recommendation that waits for a maintainer. A decision that changes an earlier one
 says so in its status, as "Amends D65", and the earlier one says it back, as
 "Amended by D69". Read the status before the decision.
 
@@ -225,7 +225,7 @@ D72 moved the decisions here from `docs/PLAN.md`. Work items are in
 | [D202](D202-answers-for-exasol-after-step-2.md) | Answers for Exasol after step 2 | Decided |
 | [D203](D203-the-exasol-driver-is-the-package-exasol.md) | The Exasol driver is the package exasol | Decided |
 | [D204](D204-the-exasol-driver-registers-the-name-exasol.md) | The Exasol driver registers the name exasol and no alias | Decided |
-| [D205](D205-the-dsn-of-the-exasol-driver.md) | The DSN of the Exasol driver | Decided |
+| [D205](D205-the-dsn-of-the-exasol-driver.md) | The DSN of the Exasol driver | Decided. Amended by D240 |
 | [D206](D206-the-types-of-the-exasol-driver.md) | The types of the Exasol driver | Decided |
 | [D207](D207-an-empty-string-and-null-are-one-value-in-exasol.md) | An empty string and NULL are one value in Exasol | Decided |
 | [D208](D208-the-exasol-driver-binds-arguments-on-the-server.md) | The Exasol driver binds arguments on the server | Decided |
@@ -235,17 +235,17 @@ D72 moved the decisions here from `docs/PLAN.md`. Work items are in
 | [D212](D212-the-exasol-driver-follows-no-redirect.md) | The Exasol driver follows no redirect | Decided |
 | [D213](D213-the-exasol-driver-has-no-flavors.md) | The Exasol driver has no flavors | Decided |
 | [D214](D214-the-exasol-driver-compresses-by-default.md) | The Exasol driver compresses by default | Decided |
-| [D215](D215-rule-4-names-the-exasol-driver.md) | Rule 4 names the Exasol driver | Accepted |
+| [D215](D215-rule-4-names-the-exasol-driver.md) | Rule 4 names the Exasol driver | Decided |
 | [D216](D216-a-null-argument-is-the-literal-null-in-bigquery.md) | A NULL argument is the literal NULL in BigQuery | Decided. Amends D195 |
 | [D217](D217-the-websocket-client-decides-from-the-result-of-a-call.md) | The WebSocket client decides from the result of a call | Decided. Amends D200 |
 | [D218](D218-the-maxcompute-driver-is-maxcompute-and-takes-a-url.md) | The MaxCompute driver is `maxcompute` and takes a URL | Decided |
 | [D219](D219-the-maxcompute-driver-types-a-column-with-explain-output.md) | The MaxCompute driver types a column with EXPLAIN OUTPUT | Decided |
-| [D220](D220-the-maxcompute-driver-sends-one-statement-and-reads-the-csv.md) | The MaxCompute driver sends one statement and reads the CSV | Decided on 2026-11-02. Ken decided items 3, 5 and 6 on 2026-10-29, and the others follow from step 6 |
-| [D221](D221-the-maxcompute-driver-signs-with-version-4-and-has-no-flavors.md) | The MaxCompute driver signs with version 4 and has no flavors | Decided on 2026-11-02. Ken decided item 1 on 2026-10-29 |
+| [D220](D220-the-maxcompute-driver-sends-one-statement-and-reads-the-csv.md) | The MaxCompute driver sends one statement and reads the CSV | Decided on 2026-11-02. A maintainer decided items 3, 5 and 6 on 2026-10-29, and the others follow from step 6 |
+| [D221](D221-the-maxcompute-driver-signs-with-version-4-and-has-no-flavors.md) | The MaxCompute driver signs with version 4 and has no flavors | Decided on 2026-11-02. A maintainer decided item 1 on 2026-10-29 |
 | [D222](D222-the-tablestore-driver-is-tablestore-and-takes-a-url.md) | The Tablestore driver is `tablestore` and takes a URL | Decided |
-| [D223](D223-the-tablestore-driver-types-a-column-from-the-flatbuffers-answer.md) | The Tablestore driver types a column from the FlatBuffers answer | Decided. Ken reviewed the table on 2026-10-29, except the row of `TIMESTAMP` |
+| [D223](D223-the-tablestore-driver-types-a-column-from-the-flatbuffers-answer.md) | The Tablestore driver types a column from the FlatBuffers answer | Decided. A maintainer reviewed the table on 2026-10-29, except the row of `TIMESTAMP` |
 | [D224](D224-the-tablestore-driver-sends-one-statement-and-has-no-transaction.md) | The Tablestore driver sends one statement and has no transaction | Decided on 2026-11-02. These follow from step 6 |
-| [D225](D225-the-tablestore-connector-makes-and-deletes-a-table.md) | The Tablestore connector makes and deletes a table | Decided. Ken decided it on 2026-10-30 |
+| [D225](D225-the-tablestore-connector-makes-and-deletes-a-table.md) | The Tablestore connector makes and deletes a table | Decided. A maintainer decided it on 2026-10-30 |
 | [D226](D226-the-tablestore-connector-makes-search-indexes-and-lists-tables.md) | The Tablestore connector makes search indexes and lists tables | Decided on 2026-10-30 |
 | [D227](D227-the-error-of-a-driver-has-a-method-authenticationrefused.md) | The error of a driver has a method AuthenticationRefused | Decided on 2026-11-02 |
 | [D228](D228-a-decimal-has-the-scale-of-its-column.md) | A decimal has the scale of its column | Decided on 2026-11-04 |
@@ -258,3 +258,6 @@ D72 moved the decisions here from `docs/PLAN.md`. Work items are in
 | [D235](D235-the-rest-of-the-hive-driver.md) | The rest of the hive driver | Decided on 2026-11-09 |
 | [D236](D236-rule-4-names-the-hive-driver.md) | Rule 4 names the Hive driver | Decided on 2026-11-09 |
 | [D237](D237-hive-names-a-column-as-the-statement-writes-it.md) | Hive names a column as the statement writes it | Decided on 2026-11-09 |
+| [D238](D238-the-tls-options-of-the-hosted-http-drivers.md) | Four drivers take the options tls_ca, tls_server_name and tls_skip_verify | Decided on 2026-12-14 |
+| [D239](D239-arrow-is-approved-in-a-package-of-its-own.md) | Arrow is approved, written here, in a package of its own | Decided on 2026-12-14 |
+| [D240](D240-the-protocol-of-the-exasol-driver-defaults-to-3.md) | The key protocol of the Exasol driver defaults to 3 | Decided on 2026-12-14. Amends D205 |

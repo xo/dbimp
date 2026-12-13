@@ -7,7 +7,7 @@ decimal into a type that has the method `Compose`. `database/sql` does this for 
 `RowsColumnScanner`: `convertAssign` takes a source with `Decompose` and a destination with `Compose`, and
 it calls `dest.Compose(src.Decompose(nil))`. A `RowsColumnScanner` replaces `convertAssign`, and
 `dbimp.Assign` handed the decimal to it as text, so the scan failed with "unsupported Scan, storing
-driver.Value type string". Ken told this session on 2026-11-04 to find out what needed to change.
+driver.Value type string". A maintainer told this session on 2026-11-04 to find out what needed to change.
 
 1. `dbimp.Assign` stores an `*apd.Decimal` in a destination that has the method `Compose(form byte,
    negative bool, coefficient []byte, exponent int32) error`, and it does so before it turns the decimal

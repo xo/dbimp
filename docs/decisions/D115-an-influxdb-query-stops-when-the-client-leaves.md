@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided on 2026-09-29 that the InfluxDB driver closes the body when the
+A maintainer decided on 2026-09-29 that the InfluxDB driver closes the body when the
 context ends, as D36 says, and sends nothing more, on every release. D36
 asks for a decision of its own where a server does not stop a query when
 the client leaves. Every release of InfluxDB stops one (measured on

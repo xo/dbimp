@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken asked that every agent load the `simple-english` skill before it writes
+A maintainer asked that every agent load the `simple-english` skill before it writes
 any text that a user can read. That includes `README.md` and every other
 document, code comments, error messages, commit messages and the text of test
 failures.

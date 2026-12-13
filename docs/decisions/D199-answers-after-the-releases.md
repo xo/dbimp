@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-These are the answers of Ken on 2026-10-11, after the releases `v0.17.0` to `v0.19.0`.
+These are the answers of a maintainer on 2026-10-11, after the releases `v0.17.0` to `v0.19.0`.
 
 1. The rqlite driver keeps matching every HTTP 401 for `ErrAuthentication`
    (D197), because the server sends the same empty 401 for a wrong password and for
@@ -21,7 +21,7 @@ These are the answers of Ken on 2026-10-11, after the releases `v0.17.0` to `v0.
 4. `WithReadonly(true)` of the Cosmos DB driver runs the statement, because the driver
    reads only. `WithTimeout` with a positive value returns `dbimp.ErrNotSupported`,
    because the REST API has no such setting.
-5. Ken accepted items 7 and 8 of D195: the BigQuery driver sends no Authorization
+5. A maintainer accepted items 7 and 8 of D195: the BigQuery driver sends no Authorization
    header for a DSN with an endpoint and no key file or token, and the tests of
    Elasticsearch, OpenSearch and Solr accept both answers of the ordinary user for the
    version.

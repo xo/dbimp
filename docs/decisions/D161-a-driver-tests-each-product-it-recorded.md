@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-10-01, after step 14 of the Avatica driver. He
+A maintainer decided this on 2026-10-01, after step 14 of the Avatica driver. He
 answered open question 3 of [AVATICA.md](../AVATICA.md).
 
 - The workflow tests each release of the product that has the name of a

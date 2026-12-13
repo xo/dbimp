@@ -13,19 +13,19 @@ every step of a new driver is in [DRIVER.md](DRIVER.md).
 
 Every decision is a file in [decisions/](decisions/README.md), and the index
 is there (D72). Every work item is in [BACKLOG.md](BACKLOG.md). This file
-holds the purpose of the project and the open questions for Ken.
+holds the purpose of the project and the open questions for a maintainer.
 
 ## Open questions
 
-Do not decide these yourself. Ask Ken.
+Do not decide these yourself. Ask a maintainer.
 
 ### Q1. Which targets come after Couchbase? Answered by D73.
 
-Couchbase is first (D23). Ken arranged the other targets after the first
+Couchbase is first (D23). A maintainer arranged the other targets after the first
 driver was complete. The review in [TARGETS.md](TARGETS.md) named a start:
 CrateDB, QuestDB, rqlite, libSQL, InfluxDB 3 and TDengine, by D17.
 
-On 2026-09-27, Ken named SurrealDB as the second target. W8 is that work.
+On 2026-09-27, a maintainer named SurrealDB as the second target. W8 is that work.
 The same day, he named Neo4j as the third. W9 is that work. The same day,
 he set the order after Neo4j, in D73, and added Avatica after libSQL, in
 D74. "The order" in [TARGETS.md](TARGETS.md) holds the result.

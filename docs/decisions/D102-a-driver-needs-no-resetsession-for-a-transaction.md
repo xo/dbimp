@@ -2,7 +2,7 @@
 
 Status: Amends D20.
 
-Ken decided on 2026-09-29, in the review of D97, that a decision whose
+A maintainer decided on 2026-09-29, in the review of D97, that a decision whose
 conclusion is wrong gets an amending decision. D20 said that the state of a
 transaction belongs to the connection, "and `ResetSession` clears it". Only
 the Couchbase driver has `ResetSession`, and the Neo4j and ArangoDB drivers

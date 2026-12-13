@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken accepted this on 2026-09-27. It decides item 11 of step 9 for Neo4j. The
+A maintainer accepted this on 2026-09-27. It decides item 11 of step 9 for Neo4j. The
 Query API is on by default from 5.25, and explicit transactions arrived in
 5.26 (the manual). The floor of `dbrun` is 5.26.31. A release without the
 Query API answers HTTP 404, and the driver returns it. Memgraph, FalkorDB and

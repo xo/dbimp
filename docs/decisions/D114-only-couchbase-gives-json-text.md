@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided on 2026-09-29 that this stays a difference of the Couchbase
+A maintainer decided on 2026-09-29 that this stays a difference of the Couchbase
 driver. It gives the JSON text of an object or an array that is scanned
 into a `*[]byte` or a `*jsontext.Value` (D39), and sends a `[]byte`
 argument as base64 (D44), because the values of Couchbase are JSON, and it

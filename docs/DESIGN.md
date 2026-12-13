@@ -25,7 +25,9 @@ The root package imports the standard library and `apd`, and nothing else
 | `version.go` | `IsVersionQuery` and `NewVersionRows`, which a driver uses to answer `SELECT version()` when its product has no query for the release (D181) |
 | `placeholder.go` | `Syntax` and `Placeholder`, which find placeholders and bind arguments (D34) |
 | `options.go` | `Option`, `WithOptions`, `IsOption`, `Resolve`, `Unsupported` and `MarshalParams`, the machinery of the options of every driver (D109) |
+| `sqlite.go` | `Affinity` and `AffinityOf`, which the drivers of the SQLite family, rqlite and libSQL, use to read a value from the type that its column declares (D140 and D147) |
 | `thrift.go` | `ThriftDecoder`, `NewThriftDecoder`, `ThriftEncoder`, `ThriftType` and `ThriftMessageType` with their constants, which read and write the binary protocol of Thrift (D232) |
+| `tls.go` | `TLS`, `ParseTLS`, `TLS.Values`, `TLS.Config` and the keys `KeyTLS`, `KeyTLSCA`, `KeyTLSServerName` and `KeyTLSSkipVerify`, which set up the check of a server certificate for the drivers that take `tls_ca`, `tls_server_name` and `tls_skip_verify` (D238) |
 | `cbor.go` | `CBORDecoder`, `NewCBORDecoder`, `CBOREncoder`, `CBORHead`, and `CBORMajor` with its constants, which read and write CBOR (D49) |
 | `websocket.go` | `DialWebSocket`, `WebSocket`, `WebSocketOption` with its `WithWebSocket` functions, `MessageType`, `CloseCode` and `CloseError`, a client for WebSocket (D200) |
 
@@ -208,7 +210,7 @@ list.
 ### CBOR
 
 `cbor.go` reads and writes CBOR (RFC 8949), for a driver whose server speaks
-it. Ken approved CBOR for SurrealDB, written here with the standard library
+it. A maintainer approved CBOR for SurrealDB, written here with the standard library
 only (D49 and D13). The code knows the major types, and gives a tag no
 meaning, because each product gives its tags their own meaning.
 
@@ -231,7 +233,7 @@ The driver writes its tags with `Tag`.
 ### Thrift
 
 `thrift.go` reads and writes the binary protocol of Apache Thrift with the strict form of a message, for a
-driver whose server speaks it. Ken approved it for Hive and Impala, written here with the standard library
+driver whose server speaks it. A maintainer approved it for Hive and Impala, written here with the standard library
 (D232). `ThriftDecoder` reads one value at a time, from a reader, and `Skip` drops a field that the driver does
 not take. It refuses a length that lies, a count of a billion elements and a struct nested deeper than 64, so
 that a hostile reply costs no memory and no stack. `ThriftEncoder` writes into a buffer. The meaning of a field
@@ -459,7 +461,7 @@ members are:
   such as a handle, is a JSON number. `{{user}}` and `{{password}}` are the credentials of the URL
   of the principal. `"auth": "wrong"` makes `{{password}}` a wrong password. A capture that finds
   nothing, such as the handle in an error reply, only prints a line, and a later frame that uses
-  the name then carries the text of the name, as a caller with no handle would.
+  the name then carries the text of the name, as the text of a caller with no handle.
 - `encrypt`: `{"member": ..., "modulus": ..., "exponent": ...}` replaces a string member of the
   frame with its RSA encryption, with the padding of PKCS #1 version 1.5, in Base64. The key is
   the two captured values, in hex, that `modulus` and `exponent` name. It is for a login that

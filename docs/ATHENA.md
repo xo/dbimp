@@ -719,7 +719,7 @@ An error has one of six forms.
   and `ThrottlingException` "Rate exceeded" when the calls per second pass the
   quota (the quotas page, and the SDK, `errors.go`). Not measured. The work did
   not reach a limit, and it ran no burst of calls, because a burst costs money
-  and can throttle the account of Ken.
+  and can throttle the account of a maintainer.
 - The workgroup limit `BytesScannedCutoffPerQuery` stops a query that scans more.
   What the state and the message are is not measured. The most that any
   recorded query scanned was 41934 bytes, and a test of 100 MiB needs a table
@@ -1158,7 +1158,7 @@ Faults of the service:
 
 ## Open questions
 
-Ken decided the questions of step 9 on 2026-10-10, in D192. These earlier
+A maintainer decided the questions of step 9 on 2026-10-10, in D192. These earlier
 questions are answered, each as "decided, D192":
 
 1. The account and CI (R). Decided, D192 item 2: the integration tests run on a

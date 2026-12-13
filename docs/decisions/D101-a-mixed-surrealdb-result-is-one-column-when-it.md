@@ -2,7 +2,7 @@
 
 Status: Amends D52.
 
-Ken decided on 2026-09-29, in the review of D97, that a decision whose
+A maintainer decided on 2026-09-29, in the review of D97, that a decision whose
 conclusion is wrong gets an amending decision. D52 said that the result of
 a SurrealDB statement that is an array "of values of mixed kinds" is one
 column. The driver has never done that for every such array, and the code

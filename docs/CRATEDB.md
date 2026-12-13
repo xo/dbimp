@@ -1,6 +1,6 @@
 # CrateDB
 
-This file holds what is known about the HTTP interface of CrateDB. Ken
+This file holds what is known about the HTTP interface of CrateDB. A maintainer
 decided on 2026-09-29 that dbimp writes no driver for it (D88). `usql`
 reaches CrateDB with `pgx` on the PostgreSQL wire protocol, and `dbmeta`
 reads it through a dialect of its own. W12 in [BACKLOG.md](BACKLOG.md) is
@@ -45,8 +45,8 @@ are these:
   at `master`. Each fact names its file.
 - "The source" is the Java code of the same repository, at `master`. It
   names each file. `SqlHttpHandler.java` at `master` is the same as at 6.4.5.
-- "The dbmeta entry" is `container/cratedb.go` in `dbmeta`. It is staged in
-  `dbmeta`, and no commit holds it yet.
+- "The dbmeta entry" is `container/cratedb.go` in `dbmeta`. It was staged in
+  `dbmeta` on 2026-09-28.
 - "go-crate" is `github.com/herenow/go-crate`, a `database/sql` driver that
   speaks HTTP. Its last push was on 2023-06-06 (GitHub).
 - "The Python client" is `crate/crate-python` 2.3.0, the official client,
@@ -67,7 +67,7 @@ are these:
 - The dbmeta entry names the releases 6.3.7 and 6.4.5 in the Tested tier,
   with the product name `cratedb`. It chose them by
   `dbmeta/docs/EVALUATION.md`: 6.3 is the floor and 6.4 is the ceiling. It
-  cites dbmeta D112, which is staged and not committed.
+  cites dbmeta D112, which was staged on 2026-09-28.
 - R holds, because each Tested release passed `dbrun test` (below). H is
   likely, because every statement is one HTTP request (the HTTP manual). S
   holds, because the language is SQL (the HTTP manual).
@@ -80,7 +80,7 @@ are these:
   `pgx`. Whether that works is not measured. So a driver here adds a
   database to `usql`, and it replaces no driver (D24).
 - `dbmeta` has no model for CrateDB (the dbmeta entry).
-- `dbrun` has an entry, staged in `dbmeta` for Ken's review and not committed,
+- `dbrun` has an entry, staged in `dbmeta` for a maintainer's review on 2026-09-28,
   from dbmeta D112. The `dbmeta` session reported on 2026-09-28 that each
   Tested release passed `dbrun test`: `cratedb-6.3.7` and `cratedb-6.4.5`. The
   entry turns on host based authentication, so the password of `dbmeta_user`
@@ -131,7 +131,7 @@ are these:
 - go-crate registers `crate`, and takes an `http` URL, of which it keeps the
   scheme, the host and the user (go-crate, `crate.go`). The image and the
   repository say `crate`, and the product and the dbmeta entry say
-  `cratedb`. Ken decided on 2026-09-28 that the package and the name are
+  `cratedb`. A maintainer decided on 2026-09-28 that the package and the name are
   `cratedb` (D76).
 - The facts that a URL must carry are the host, the port, the user, the
   password or a token, TLS, and the schema of `Default-Schema`.
@@ -437,20 +437,24 @@ below are the ones that came back. Each one is a lead.
 
 ## Open questions
 
+None. A maintainer decided on 2026-09-29 that dbimp writes no driver for CrateDB
+(D88). The questions below were open until then. D88 answers each one.
+
 - None about R: each Tested release of the dbmeta entry passed `dbrun test`
   (dbmeta D112).
 - The server holds each whole result in memory, and paging over HTTP needs a
   cursor on one TCP connection. The second condition of "When it cannot be a
   driver" in [DRIVER.md](DRIVER.md) asks whether a result can be too large
-  to hold. Step 6 measures what a large result returns, and whether a
-  cursor `WITH HOLD` and `FETCH` work across requests on one connection.
-  Then Ken decides.
+  to hold. Answered: D88 gives this as its first reason, and no driver
+  follows.
 - A session outlives a request on a connection that stays open. Whether the
-  driver keeps one TCP connection for each `driver.Conn` is a decision of
-  step 9.
-- None about the name. Ken decided on 2026-09-28 that the driver is named
-  `cratedb` (D76).
+  driver keeps one TCP connection for each `driver.Conn` was a decision of
+  step 9. Answered: D88 means that there is no driver.
+- None about the name. A maintainer decided on 2026-09-28 that the driver is named
+  `cratedb` (D76). D88 withdrew that driver.
 - How the driver cancels a query on the server, since the response carries
-  no job id, is a decision of step 9 (D36).
+  no job id, was a decision of step 9 (D36). Answered: D88 means that there
+  is no driver.
 - A request with no credentials can run as `crate`. Whether the driver sends
-  a user every time is a decision of step 9.
+  a user every time was a decision of step 9. Answered: D88 means that there
+  is no driver.

@@ -3,7 +3,7 @@
 Status: Decided.
 
 `dbmeta` asked on 2026-10-11 for five more catalog statements, so that its model of Cosmos DB
-can fill the kinds that the first nine statements leave empty. Ken decided on 2026-10-11 to
+can fill the kinds that the first nine statements leave empty. A maintainer decided on 2026-10-11 to
 add all five (W45). This adds to item 17 of D190, and it follows the same rules: a statement
 is a `SELECT` against a reserved name, with a `WHERE` on the names of the database and of the
 container, the driver only reads, and each statement gives one flat row for each object, with

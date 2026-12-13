@@ -12,7 +12,7 @@ no testcontainers.
 `dbrun` in `dbmeta` starts every server, and nothing else does. `dbrun dsn`
 prints the DSN that `dbmeta` gives a driver. A database that `dbrun` does not
 know gets its entry in `dbmeta/container/` first, which is work for the
-`dbmeta` session or for Ken. The CI workflow checks out a pinned commit of
+`dbmeta` session or for a maintainer. The CI workflow checks out a pinned commit of
 `dbmeta` and runs `dbrun`, as in `cql` D20 and `n1ql` D28. A new pin is a
 commit in this repository.
 

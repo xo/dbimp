@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-29, at step 9 of the Databend driver.
+A maintainer decided this on 2026-09-29, at step 9 of the Databend driver.
 This is items 8 and 9 of step 9 of [DRIVER.md](../DRIVER.md) for Databend.
 
 - The driver reads each page by `next_uri`, one token at a time, and asks

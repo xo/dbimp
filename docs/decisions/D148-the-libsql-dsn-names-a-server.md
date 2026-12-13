@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-10-01, at step 9 of the libSQL driver. This is
+A maintainer decided this on 2026-10-01, at step 9 of the libSQL driver. This is
 items 1 to 3 of step 9 of [DRIVER.md](../DRIVER.md) for libSQL. The package
 is `github.com/xo/dbimp/libsql`, and it registers the one name `libsql`
 (D26, D28, D30 and D76). `turso` is an alias in `dburl`. The DSN is a

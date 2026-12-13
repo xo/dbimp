@@ -2,14 +2,14 @@
 
 Status: Decided.
 
-Ken decided on 2026-09-30, at step 6 of the Apache Pinot driver, that the
+A maintainer decided on 2026-09-30, at step 6 of the Apache Pinot driver, that the
 driver runs queries and takes no write. The Broker of Pinot refuses every
 insert, update and delete of rows through SQL: `INSERT … VALUES` on both
 engines, `INSERT … SELECT`, `UPDATE`, `DELETE` and `CREATE TABLE` fail with
 150 `SQLParsingError` on 1.4.0 and 1.5.1 (measured,
 [PINOT.md](../PINOT.md)). Rows arrive in Pinot by ingestion, and a table
 through the REST API of the Controller. DRIVER.md stops at a server that
-refuses one of insert, select, update and delete, and Ken chose to go on
+refuses one of insert, select, update and delete, and a maintainer chose to go on
 with a driver for the reads.
 
 - The driver sends each statement to the Broker, and a write reaches the

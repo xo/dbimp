@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided on 2026-09-29 how the ArangoDB driver turns a result into
+A maintainer decided on 2026-09-29 how the ArangoDB driver turns a result into
 columns. This is item 5 of step 9 of [DRIVER.md](../DRIVER.md). The cursor
 API sends no list of columns, and each value of `result` is what `RETURN`
 gave (measured on 3.12.12). So rule 1 of D18 never applies:

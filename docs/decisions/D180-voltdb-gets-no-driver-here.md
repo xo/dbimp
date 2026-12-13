@@ -2,7 +2,7 @@
 
 Status: Amends D179.
 
-Ken decided on 2026-10-08, at step 2 of [DRIVER.md](../DRIVER.md), that dbimp
+A maintainer decided on 2026-10-08, at step 2 of [DRIVER.md](../DRIVER.md), that dbimp
 writes no driver for VoltDB. It fails H: the releases that `dbrun` starts have
 no HTTP interface to measure (D16, D17 and D179).
 
@@ -24,7 +24,7 @@ order of the drivers is unchanged.
   this repository).
 - A driver for VoltDB would use the native protocol on port 21212. That is a
   binary encoding, which hard rule 6 of AGENTS.md allows only with the approval
-  of Ken for one database (D13), and Ken did not give it.
+  of a maintainer for one database (D13), and a maintainer did not give it.
 - `usql` reaches VoltDB with `VoltDB/voltdb-client-go/voltdbclient` already, so
   nothing is lost for a user.
 

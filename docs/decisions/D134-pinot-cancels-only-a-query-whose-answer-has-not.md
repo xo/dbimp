@@ -2,7 +2,7 @@
 
 Status: Amends D133.
 
-Ken decided this on 2026-09-30, at step 12 of the Apache Pinot driver.
+A maintainer decided this on 2026-09-30, at step 12 of the Apache Pinot driver.
 
 D133 says that the driver cancels a query when its context ends, or when its
 rows close before their end. The second case never finds a query to cancel.

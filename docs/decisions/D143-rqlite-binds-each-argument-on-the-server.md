@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-30, at step 9 of the rqlite driver. This is item
+A maintainer decided this on 2026-09-30, at step 9 of the rqlite driver. This is item
 6 of step 9 of [DRIVER.md](../DRIVER.md) for rqlite. The server binds `?`,
 `?NNN`, `:name`, `$name` and `@name` (RQLITE.md, Parameters), so the driver
 sends each argument as a JSON value after the statement, and a named

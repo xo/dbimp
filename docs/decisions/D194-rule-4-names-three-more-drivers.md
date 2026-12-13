@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided on 2026-10-11 that hard rule 4 of AGENTS.md names three more places
+A maintainer decided on 2026-10-11 that hard rule 4 of AGENTS.md names three more places
 where a driver keeps a context, as it names Snowflake and Athena (D183 and
 D192).
 

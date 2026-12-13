@@ -6,7 +6,7 @@ Step 8a of W22 found that the declared type of an SQLite column does not
 bind the values that it holds (RQLITE.md, Types). An `INTEGER` column of
 rqlite held the `REAL` 1.5, and a `DOUBLE` column held the text `'abc'`. The
 declared type is what rqlite names in `types`, and D135 gives each value the
-Go type that fits it. Ken decided on 2026-09-30 how the two rules meet.
+Go type that fits it. A maintainer decided on 2026-09-30 how the two rules meet.
 
 - The Go type of a column follows the rules of affinity of SQLite for its
   declared type: a name with `INT` is `int64`, a name with `CHAR`, `CLOB` or
@@ -30,4 +30,4 @@ Go type that fits it. Ken decided on 2026-09-30 how the two rules meet.
   JSON form, as above, and its scan type is `interface {}`.
 
 Gemini and DeepSeek reviewed each point on 2026-09-30 (RQLITE.md, Second
-opinions). Both proposed a new kind for `ANY`, which Ken did not take.
+opinions). Both proposed a new kind for `ANY`, which a maintainer did not take.

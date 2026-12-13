@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided on 2026-09-29 that `dburl` drops `Scheme.Override`, as this
+A maintainer decided on 2026-09-29 that `dburl` drops `Scheme.Override`, as this
 session recommended to the `dburl` session. The change is in `dburl`, which
 owns the schemes (D5). `dburl` released it in `v0.36.0` as dburl D37. This
 decision records what it means for the drivers here.

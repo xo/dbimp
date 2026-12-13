@@ -2,7 +2,7 @@
 
 Status: Amended by D44 and D136.
 
-Ken accepted this on 2026-09-27. D44 amends how a string scans into a byte
+A maintainer accepted this on 2026-09-27. D44 amends how a string scans into a byte
 slice.
 
 The signature names the kind of each column, and the driver decodes each

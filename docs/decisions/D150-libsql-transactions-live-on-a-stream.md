@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-10-01, at step 9 of the libSQL driver. This is item
+A maintainer decided this on 2026-10-01, at step 9 of the libSQL driver. This is item
 7 of step 9 of [DRIVER.md](../DRIVER.md) for libSQL.
 
 - `BeginTx` sends `BEGIN` on a new stream. Each statement of the
@@ -22,7 +22,7 @@ Ken decided this on 2026-10-01, at step 9 of the libSQL driver. This is item
 - One transaction runs one statement at a time, because the client waits
   for each answer before it sends the next request on a stream (the Hrana
   spec).
-- Ken added this on 2026-10-01: when the context of `BeginTx` ends,
+- A maintainer added this on 2026-10-01: when the context of `BeginTx` ends,
   `database/sql` rolls the transaction back, and that context would stop the
   `ROLLBACK` before it reaches the server. The server would then keep the
   transaction, and the write lock of SQLite, until the stream expires. So

@@ -2,7 +2,7 @@
 
 Status: Amends D45.
 
-Ken decided on 2026-09-29 how `BeginTx` works on ArangoDB. This is item 7
+A maintainer decided on 2026-09-29 how `BeginTx` works on ArangoDB. This is item 7
 of step 9 of [DRIVER.md](../DRIVER.md). A stream transaction must name its
 write collections when it begins, and a write to another collection fails
 with error 1652 (measured on 3.12.12). `BeginTx` does not know which

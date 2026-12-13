@@ -2,7 +2,7 @@
 
 Status: Amends D17.
 
-Ken decided on 2026-09-29 how the rule of D17 places three targets, after
+A maintainer decided on 2026-09-29 how the rule of D17 places three targets, after
 dbmeta D118 gave each of them a `dbrun` entry. Each one failed R before.
 
 - Milvus moves from P3 to P2. It failed R, because the standalone server

@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken answered the step 9 questions of [DRIVER.md](../DRIVER.md) for Exasol (W44) on 2026-10-11. This is his answer to item 6.
+A maintainer answered the step 9 questions of [DRIVER.md](../DRIVER.md) for Exasol (W44) on 2026-10-11. This is his answer to item 6.
 
 The server binds the `?` placeholders. The driver sends `createPreparedStatement`, then `executePreparedStatement`, then `closePreparedStatement` for a statement that has arguments. A statement of `database/sql` that was prepared keeps its handle until it closes.
 

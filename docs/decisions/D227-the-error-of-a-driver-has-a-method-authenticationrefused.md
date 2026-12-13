@@ -2,7 +2,7 @@
 
 Status: Decided on 2026-11-02.
 
-The `usql` session set one contract for a refused credential (W66 of `usql`), and Ken told this
+The `usql` session set one contract for a refused credential (W66 of `usql`), and a maintainer told this
 session on 2026-11-02 to implement it. The contract is a method on the error type and not a sentinel.
 `usql` declares the interface on its own side, as the standard library does with the method `Timeout`
 of `net.Error`, so a driver imports nothing from `usql`. D197 gave `ErrAuthentication` to a caller

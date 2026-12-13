@@ -15,7 +15,7 @@ Status: Decided on 2026-11-02. These follow from step 6.
    (D21). A result past 2600 rows is not measured, and `next_search_token` is not used, which
    step 14a measures.
 6. The API has no call to cancel a statement. The driver stops by closing the request when the
-   context ends, and the server may finish the statement (D36).
+   context ends, and the server can finish the statement (D36).
 7. The version is `SELECT @@version`, which answers `5.7.25-SQLFrontend-b30fece-dirty`.
 8. The driver follows no redirect, sends the credentials to the host of the DSN only, and has no
    flavor. The service is hosted, so `dbrun` cannot start it.

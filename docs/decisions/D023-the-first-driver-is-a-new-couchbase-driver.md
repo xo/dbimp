@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-27. Couchbase, through its query service and
+A maintainer decided this on 2026-09-27. Couchbase, through its query service and
 SQL++ (N1QL), is the first target in P1. This repository gets a clean
 implementation, and it replaces `xo/n1ql`. It is not a port of `go_n1ql`,
 and it keeps none of the three faults that D8 names.

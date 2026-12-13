@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-29. `CREATE GEO INDEX <name> ON <collection>
+A maintainer decided this on 2026-09-29. `CREATE GEO INDEX <name> ON <collection>
 (<field>)` of D92 sends `geoJson: true` for an index on one field. The server
 takes `false` by default. This was measured on 3.12.12 on 2026-09-29, with
 the same three documents in each index:

@@ -1,7 +1,7 @@
 # Targets
 
 This file names every database that `dbimp` aims to support, the priority
-of each one, the order in which Ken listed them, and the review of the list. It
+of each one, the order in which a maintainer listed them, and the review of the list. It
 is the only copy of that list (D15). Each target
 has an HTTP or HTTPS interface that takes a query that a person can type by
 hand: SQL, a dialect like SQL, JSON, or another query language (D14).
@@ -14,13 +14,13 @@ measured against a server. Measure a fact before a driver depends on it.
 
 ## Priorities
 
-Ken set two priorities on 2026-09-27. He first placed each target of
+A maintainer set two priorities on 2026-09-27. He first placed each target of
 `targets.csv` in P1, and each target of `targets-2.csv` in P2, and the review
 moved some of them (D17). A priority says how soon a target gets a driver.
 The word is "priority" and not "tier", because `dbmeta` uses tier for the
 Tested, Nightly, Verified and Staged releases in CI (D32 and dbmeta D119).
 
-Ken also named the ideal target (D16). An ideal target meets three tests:
+A maintainer also named the ideal target (D16). An ideal target meets three tests:
 
 - R: `dbrun` can start it.
 - H: it takes queries and returns results over HTTP.
@@ -30,12 +30,12 @@ D58 and D75 amend S. A graph query language that a person types meets it,
 and so do AQL and Flux.
 
 The review below measures each target against those three tests. It places
-each one in P1, P2 or P3 by the rule of D17, which Ken accepted. The tables at
-the end keep the split of the two lists that Ken wrote.
+each one in P1, P2 or P3 by the rule of D17, which a maintainer accepted. The tables at
+the end keep the split of the two lists that a maintainer wrote.
 
 ## The order
 
-Ken set the order of the work on 2026-09-27 (D73 and D74), and D88
+A maintainer set the order of the work on 2026-09-27 (D73 and D74), and D88
 changed it. After Couchbase, SurrealDB and Neo4j, the targets are these, in
 order:
 
@@ -98,16 +98,28 @@ order:
     search indexes in `v0.23.0`. Its integration tests run only where a person supplies an
     instance. See [TABLESTORE.md](TABLESTORE.md). `usql` has a driver, which the new one can
     replace (D24).
+25. Apache Hive and Apache Impala, over Thrift on HTTP (W56, D232 to D237). The driver is
+    `github.com/xo/dbimp/hive`, with Impala as a flavor (D233). Done, in `v0.26.0`. See
+    [HIVE.md](HIVE.md). `usql` has a driver for each, which the new one can replace (D24).
+26. Snowflake, over its SQL REST API (W34, D182 and D183). The driver is
+    `github.com/xo/dbimp/snowflake`. Done, in `v0.16.0`. See [SNOWFLAKE.md](SNOWFLAKE.md).
+27. Google Cloud Spanner, over its REST API (W38, D185, D187 and D191). The driver is
+    `github.com/xo/dbimp/spanner`. Done, in `v0.17.0`. See [SPANNER.md](SPANNER.md).
+
+The numbers are the places of the targets in the order that a maintainer set. They do not follow
+the tags, because other documents cite them, such as "number 17" in
+[CLICKHOUSE.md](CLICKHOUSE.md). Snowflake and Spanner came in `v0.16.0` and `v0.17.0`, and
+the list names them last.
 
 The other targets below keep their priority, and their place in the order
 is open.
 
 ### The first list
 
-Ken wrote this order in `drivers.txt`, with these numbers. A blank line in
+A maintainer wrote this order in `drivers.txt`, with these numbers. A blank line in
 that file separates the groups, and each group here is one paragraph. The
 numbers 10 and 20 are gone, because Stargate and Gel left the list (D84).
-Couchbase is first (D23). Ken arranged the rest after the first driver was
+Couchbase is first (D23). A maintainer arranged the rest after the first driver was
 complete (Q1 in [PLAN.md](PLAN.md), which D73 answers).
 
 1. Couchbase, with N1QL. It is the first driver, and it replaces `xo/n1ql`
@@ -159,7 +171,7 @@ driver depends on it.
 
 `dbrun` starts one container for each server, and publishes one port. A
 target that needs a second container fails R until `dbmeta` teaches `dbrun`
-to run a pod, which is a design change for Ken. A target that is only a
+to run a pod, which is a design change for a maintainer. A target that is only a
 cloud service fails R for good, unless an emulator exists. Every target that
 `dbrun` starts first needs its entry in `dbmeta/container/`.
 
@@ -178,7 +190,7 @@ Meilisearch, Typesense, Apache Solr in SolrCloud mode, TerminusDB, Apache
 Jena Fuseki, Virtuoso, Qdrant, Milvus, Weaviate, Chroma, ksqlDB with Kafka,
 Apache Drill, PostgREST on PostgreSQL 18, DynamoDB Local and ScyllaDB
 Alternator. Stardog, GraphDB 11 and VoltDB have entries that appear only
-when a licence file from Ken exists, and none of them has started yet.
+when a licence file from a maintainer exists, and none of them has started yet.
 Several notes below said that a target fails R, and the entries change
 that. D87 applies D17 to Milvus, PostgREST and ksqlDB.
 
@@ -195,7 +207,7 @@ that. D87 applies D17 to Milvus, PostgREST and ksqlDB.
 | InfluxDB | First in the order after Neo4j (D73). The driver is `github.com/xo/dbimp/influxdb`. One driver, `influxdb`, serves InfluxDB 1, InfluxDB 2, and InfluxDB 3 and later. Its dialect `influxdb` is SQL on InfluxDB 3 and later, and its dialect `influxql` is InfluxQL through `/query` on each release (D78). Flux meets S (D75), and the driver does not speak it. R: `dbrun` starts each release that D79 names, 1.11.8 to 3.11.5. SQL has an `information_schema`. A JSON result is an array of objects with no NULL keys, so the driver reads the columns from `DESCRIBE` (D80). See [INFLUXDB.md](INFLUXDB.md). |
 | rqlite | Seventh in the order after Neo4j (D73). SQLite over HTTP. The driver is `github.com/xo/dbimp/rqlite` (W22 and D141). Returns columns and types. The `dbmeta` model for sqlite3 can read it as a flavor. R: `dbrun` starts 9.4.5 and 10.3.6. H and S: `POST /db/query` answered SQL on both, as both principals (measured on 2026-09-30, W22). See [RQLITE.md](RQLITE.md). |
 | libSQL | Eighth in the order after Neo4j (D73). The driver is `github.com/xo/dbimp/libsql` (W23 and D148). Its driver is `libsql`, and `turso` is an alias in `dburl` (D76). The same as rqlite for `dbmeta`. R: `dbrun` starts the local `libsql-server` 0.24.33. Turso is the same protocol in the cloud, and the cloud service fails R. See [LIBSQL.md](LIBSQL.md). |
-| Hive and Impala | Thirty-third in the order, after Ken asked on 2026-11-09 (W56). The driver is `github.com/xo/dbimp/hive`, with Impala as a flavor (D233). Both serve the Thrift service of HiveServer2, and the driver speaks it over HTTP in the Thrift binary protocol that the root package writes with no package (D232). `usql` has `gohive` for Hive and `impala-go` for Impala, which this driver can replace (D24). R: `dbrun` starts `hive-4.2.1`, `hive-4.0.1`, `impala-4.5.3` and `impala-4.4.1` (measured on 2026-11-09), which are in the Verified tier. H and S: HiveQL and the SQL of Impala answered over `POST /cliservice`. The server binds no parameter, so the driver writes literals (D235). See [HIVE.md](HIVE.md). |
+| Hive and Impala | Twenty-fifth in the order, after a maintainer asked on 2026-11-09 (W56). The driver is `github.com/xo/dbimp/hive`, with Impala as a flavor (D233). Both serve the Thrift service of HiveServer2, and the driver speaks it over HTTP in the Thrift binary protocol that the root package writes with no package (D232). `usql` has `gohive` for Hive and `impala-go` for Impala, which this driver can replace (D24). R: `dbrun` starts `hive-4.2.1`, `hive-4.0.1`, `impala-4.5.3` and `impala-4.4.1` (measured on 2026-11-09), which are in the Verified tier. H and S: HiveQL and the SQL of Impala answered over `POST /cliservice`. The server binds no parameter, so the driver writes literals (D235). See [HIVE.md](HIVE.md). |
 | Apache Drill | Moves up from P2. Eleventh in the order (D162). The driver is `github.com/xo/dbimp/drill` (W26 and D165). `dbrun` starts 1.21.2 and 1.22.0 (measured in `dbmeta`). `usql` has no driver for it, so the driver replaces none (D24). See [DRILL.md](DRILL.md). It runs `CREATE TABLE AS` and refuses `INSERT`, `UPDATE` and `DELETE` (D163). Its REST interface can cap the size of a result, binds no argument, and runs a query on when the client leaves, so the driver cancels it by its `queryId`. `dburl` waits for a driver here before it settles its scheme, its port and its TLS (dburl D34). |
 | Apache Pinot | Moves up from P2. Sixth in the order after Neo4j (D73). The QuickStart image runs every part in one container. A selection with no `LIMIT` returns ten rows on the single-stage engine. The driver is `github.com/xo/dbimp/pinot`, and it takes no write, because the Broker takes none (W19 and D128). R: `dbrun` starts 1.4.0 and 1.5.1. H and S: `POST /query/sql` answered SQL on both, as both principals (measured on 2026-09-30, W19). See [PINOT.md](PINOT.md). |
 | Apache Solr | Moves up from P2. Twelfth in the order (D162). Parallel SQL needs SolrCloud mode, which runs in one container. The driver is `github.com/xo/dbimp/solr` (W27 and D166). `dbrun` starts 9.9.0, 9.10.1 and 10.0.0 (measured in `dbmeta`). It reads only, because the SQL of Solr refuses `INSERT`, `UPDATE` and `DELETE` (D163). `usql` has no driver for it, so the driver replaces none (D24). See [SOLR.md](SOLR.md). The answer names no type, so the driver reads the type of each column from `metadata.COLUMNS` and the luke handler. The server binds no argument, so the driver writes each one as a literal. `dburl` has no scheme for it yet. |
@@ -203,10 +215,10 @@ that. D87 applies D17 to Milvus, PostgREST and ksqlDB.
 | Elasticsearch and OpenSearch | Only through `_sql`, which pages with a cursor. The Query DSL and ES\|QL fail S. Elasticsearch is thirteenth in the order (D162), and its driver is `github.com/xo/dbimp/elasticsearch` (W28 and D167). `dbrun` starts 8.19.22, 9.4.6 and 9.5.3 (measured in `dbmeta`). It reads only, because SQL in Elasticsearch takes no write (D163). `usql` has no driver for it, so the driver replaces none (D24). See [ELASTICSEARCH.md](ELASTICSEARCH.md). OpenSearch is fourteenth in the order (D162), and its driver is `github.com/xo/dbimp/opensearch` (W29, D163 and D168). `dbrun` starts 2.19.6 and 3.9.0 (measured in `dbmeta`). It reads only, because SQL in OpenSearch takes no write (D163). `usql` has no driver for it, so the driver replaces none (D24). See [OPENSEARCH.md](OPENSEARCH.md). The server binds no argument that it keeps apart from the text, so the driver writes each one as a literal. |
 | SurrealDB | The second target (W8). The driver is `github.com/xo/dbimp/surrealdb`. R: yes, `dbrun` starts 2.7.0, 3.1.6, 3.2.4 and 3.3.0 (dbmeta D103). H: yes, `POST /rpc` on port 8000. S: yes, SurrealQL. P1. Returns objects and no column list, with the keys sorted by name. See [SURREALDB.md](SURREALDB.md). |
 | Neo4j | The third target (W9). The driver is `github.com/xo/dbimp/neo4j`. R: yes, `dbrun` starts 5.26.31 and 2026.09.0 (dbmeta D106). H: yes, the Query API, `POST /db/{database}/query/v2` on port 7474. S: yes, Cypher, by D58. P1. `dbrun` runs the Enterprise Edition under the evaluation agreement (D59). Returns the columns before the rows, in the order of the statement, with typed JSON (D62). See [NEO4J.md](NEO4J.md). |
-| Amazon DynamoDB | Fifteenth in the order (D162). The driver is `github.com/xo/dbimp/dynamodb` (W30 and D169). R: `dbrun` starts DynamoDB Local 3.2.0 and 3.3.1, which stand in for the cloud service. H: `POST /` with JSON, signed with AWS Signature Version 4. S: PartiQL through `ExecuteStatement`. ScyllaDB Alternator speaks the same API with no PartiQL, so it fails S, and the driver does not serve it (D163). Its recordings are removed (Ken, 2026-10-07). An item is a map with no column order, and a number can have 38 digits. `usql` reaches it through `btnguyen2k/godynamo`, which this driver can replace (D24). See [DYNAMODB.md](DYNAMODB.md). |
+| Amazon DynamoDB | Fifteenth in the order (D162). The driver is `github.com/xo/dbimp/dynamodb` (W30 and D169). R: `dbrun` starts DynamoDB Local 3.2.0 and 3.3.1, which stand in for the cloud service. H: `POST /` with JSON, signed with AWS Signature Version 4. S: PartiQL through `ExecuteStatement`. ScyllaDB Alternator speaks the same API with no PartiQL, so it fails S, and the driver does not serve it (D163). Its recordings are removed (a maintainer, 2026-10-07). An item is a map with no column order, and a number can have 38 digits. `usql` reaches it through `btnguyen2k/godynamo`, which this driver can replace (D24). See [DYNAMODB.md](DYNAMODB.md). |
 | Databend | New. Fourth in the order after Neo4j (D73). SQL on `/v1/query`. `usql` has a driver, and dbmeta D66 names it. Its driver is `databend`, and it replaces the driver of `usql` (D76). The driver is `github.com/xo/dbimp/databend` (W16). R: `dbrun` starts 1.2.881 and 1.2.948. H and S: `POST /v1/query` answered SQL on both, as both principals (measured on 2026-09-29, W16). See [DATABEND.md](DATABEND.md). |
 | GreptimeDB | No driver here (D170). It speaks the MySQL and PostgreSQL wire protocols, which `usql` reaches already. |
-| Apache Phoenix Query Server and Apache Calcite Avatica | A reviewer named it, and Ken placed it ninth in the order on 2026-09-27 (D74). The driver is `github.com/xo/dbimp/avatica` (W24). It speaks the Avatica protocol in JSON only (D153), and serves the standalone Avatica server and the Phoenix Query Server. Druid gets a driver of its own (D154). R: `dbrun` starts Avatica 1.28.0 and 1.29.0, the Phoenix Query Server 2.0-5.0, and Druid 36.0.0 and 37.0.0 (dbmeta D113). H: `POST /` on port 8765. S: SQL of HSQLDB or of Phoenix. `usql` has a driver for Avatica (D24). See [AVATICA.md](AVATICA.md). |
+| Apache Phoenix Query Server and Apache Calcite Avatica | A reviewer named it, and a maintainer placed it ninth in the order on 2026-09-27 (D74). The driver is `github.com/xo/dbimp/avatica` (W24). It speaks the Avatica protocol in JSON only (D153), and serves the standalone Avatica server and the Phoenix Query Server. Druid gets a driver of its own (D154). R: `dbrun` starts Avatica 1.28.0 and 1.29.0, the Phoenix Query Server 2.0-5.0, and Druid 36.0.0 and 37.0.0 (dbmeta D113). H: `POST /` on port 8765. S: SQL of HSQLDB or of Phoenix. `usql` has a driver for Avatica (D24). See [AVATICA.md](AVATICA.md). |
 | Apache Kylin | New. A reviewer named it. DeepSeek placed it in P1. SQL over HTTP. |
 | OrientDB | New. A reviewer named it. DeepSeek placed it in P1 or P2, and named it among the best additions to P1. It has a dialect like SQL over HTTP. DeepSeek was not sure of the licence. |
 
@@ -242,15 +254,15 @@ Fails S:
 
 Fails R:
 
-- SingleStore: Ken chose that `dbrun` gets no entry for it (dbmeta D118).
-- Snowflake: cloud only, and the one server is a hosted trial account. Ken asked
+- SingleStore: a maintainer chose that `dbrun` gets no entry for it (dbmeta D118).
+- Snowflake: cloud only, and the one server is a hosted trial account. A maintainer asked
   for a driver on 2026-10-09 (D182 and D183). The driver is
   `github.com/xo/dbimp/snowflake` (W34). It speaks the SQL REST API, and its
   integration tests run only where a person supplies an account. Done, in
   `v0.16.0`. See [SNOWFLAKE.md](SNOWFLAKE.md). `usql` has a driver, which the
   new one can replace (D24).
 - BigQuery and Databricks: cloud only. A community emulator for BigQuery
-  exists. Ken moved BigQuery into the order on 2026-10-10 (D184), and
+  exists. A maintainer moved BigQuery into the order on 2026-10-10 (D184), and
   Databricks on the same day (D188). The BigQuery driver is
   `github.com/xo/dbimp/bigquery` (W35 and D189). See [BIGQUERY.md](BIGQUERY.md).
   `usql` has drivers for both (D24).
@@ -258,23 +270,23 @@ Fails R:
 - PlanetScale: cloud only, and `psdb.v1alpha1` is the internal protocol of
   its serverless driver, not a documented public API.
 
-Held in P2 by Ken on 2026-09-29 (D87):
+Held in P2 by a maintainer on 2026-09-29 (D87):
 
 - ksqlDB. `dbrun` starts it with Kafka (dbmeta D118), so it meets R, and it
   meets H and S by the review. A push query streams new rows for as long as
   the client listens, and never ends, so it stays in P2 until step 2 of
   [DRIVER.md](DRIVER.md) measures its push queries and its pull queries.
 
-Placed in P2 by Ken on 2026-09-27. These places are his opinion, and
+Placed in P2 by a maintainer on 2026-09-27. These places are his opinion, and
 nothing about these targets is measured:
 
-- Azure Cosmos DB. `usql` has a driver, and a Linux emulator exists. Ken moved it
+- Azure Cosmos DB. `usql` has a driver, and a Linux emulator exists. A maintainer moved it
   into the order on 2026-10-10 (D184).
 - Apache Ignite. dbmeta D66 names it.
-- VoltDB: no driver here (D180). Ken moved it into the order on 2026-10-08
+- VoltDB: no driver here (D180). A maintainer moved it into the order on 2026-10-08
   (D179), and the `dbmeta` session then found that neither release serves an
   HTTP interface. See [VOLTDB.md](VOLTDB.md).
-- Amazon Athena, which is cloud only. Ken moved it into the order on 2026-10-10
+- Amazon Athena, which is cloud only. A maintainer moved it into the order on 2026-10-10
   (D184).
 - Google Cloud Spanner, over its REST API (W38, D185, D187 and D191). Done, in
   `v0.17.0`. The driver is `github.com/xo/dbimp/spanner`. Spanner Omni serves gRPC
@@ -302,7 +314,7 @@ nothing about these targets is measured:
   that is no request of HTTP for each statement. See
   [TDENGINE.md](TDENGINE.md).
 
-Placed in P3 by Ken on 2026-09-27. These places are his opinion, and
+Placed in P3 by a maintainer on 2026-09-27. These places are his opinion, and
 nothing about these targets is measured:
 
 - Kusto (Azure Data Explorer), which is KQL with a local emulator.
@@ -316,7 +328,7 @@ Two tests break a tie inside P1. The first test asks whether the server
 sends column metadata, so that a row keeps the order of the statement. The
 second test asks whether `usql` has no driver yet (D24). Both reviewers named
 the same first targets: CrateDB, QuestDB, rqlite, libSQL, InfluxDB 3 and
-TDengine. Each has a catalog that a `dbmeta` model can read. Ken then set
+TDengine. Each has a catalog that a `dbmeta` model can read. A maintainer then set
 the order in D73 and D74, and "The order" above holds it.
 
 ## The first list: targets.csv

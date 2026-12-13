@@ -2,7 +2,7 @@
 
 Status: Amends D3 and D11.
 
-Ken decided on 2026-09-27 that every repository in the `xo` namespace is set
+A maintainer decided on 2026-09-27 that every repository in the `xo` namespace is set
 up for coding agents the same way, and that dbimp follows the layout of
 `dbmeta`. dbmeta D110 is the standard, and this decision adopts it here.
 
@@ -13,7 +13,7 @@ up for coding agents the same way, and that dbimp follows the layout of
   because a Windows checkout writes a link as a small text file (D11).
   `TestClaudeImportsAgents` holds it.
 - `AGENTS.md` opens with the standing rules of every `xo` repository: stage a
-  change for review and commit only when Ken says so, load `simple-english`
+  change for review and commit only when a maintainer says so, load `simple-english`
   before writing text that a person reads, and load `go-pedantry` before
   writing or reviewing Go code. A rule of this repository wins where
   `go-pedantry` disagrees.

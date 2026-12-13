@@ -45,7 +45,7 @@ measured says so. The sources, each read on 2026-10-01, are these:
   insert", "crud: update", "crud: delete", "schema: create table" and
   "begin a transaction"). A write goes through the document API, such as
   `PUT /<index>/_doc/<id>` (recorded: "document: index a document").
-- The priority is P1 ([TARGETS.md](TARGETS.md)). Ken gave Elasticsearch and
+- The priority is P1 ([TARGETS.md](TARGETS.md)). A maintainer gave Elasticsearch and
   OpenSearch a driver each (D162).
 - `dburl` has no scheme for Elasticsearch (measured with `grep` in
   `dburl/scheme.go` on 2026-10-01). `usql` has no driver for it (measured
@@ -103,7 +103,12 @@ These facts come from the sources, and are not measured:
 
 ## The DSN
 
-- `dburl` has no scheme, so step 9 decides the URL (D27 and D35).
+- D167 settles the URL: `elasticsearch://user:password@host:9200`, with no
+  path. The keys are `tls`, `auth` (`basic` or `apikey`), `fetch_size`,
+  `time_zone`, `field_multi_value_leniency` and `catalog`, and the driver
+  refuses every other key. D238 adds `tls_ca`, `tls_server_name` and
+  `tls_skip_verify`, which set up the check of the certificate and need
+  `tls=true`.
 - The dbmeta entry gives each principal as `http://user:password@host:port`,
   with the port 9200 inside the container. `dbrun` publishes it on a port of
   its own (measured with `dbrun dsn --json` on 2026-10-02).
@@ -195,7 +200,7 @@ These facts come from the sources, and are not measured:
 
 The column Kind names the kind of each type in [TYPES.md](TYPES.md), which
 maps every kind onto its Go type (D135 and D137). Step 8a wrote this table
-on 2026-10-02 from the measurements below, and Ken reviewed it. The code
+on 2026-10-02 from the measurements below, and a maintainer reviewed it. The code
 writes it now (step 10). Run `DBIMP_UPDATE=1 go test -run TestTables
 ./elasticsearch` to write it.
 
@@ -704,7 +709,7 @@ against [TYPES.md](TYPES.md) and D135:
 
 ## Open questions
 
-Ken answered the five questions of step 8 on 2026-10-02, and D167 holds the
+A maintainer answered the five questions of step 8 on 2026-10-02, and D167 holds the
 answers:
 
 1. The mapping of the types is the table in Types. The day-time intervals are
@@ -720,19 +725,20 @@ answers:
 5. The page is 1000 rows by default, and the key `fetch_size` changes it
    (D167, item 2). A page cannot pass `index.max_result_window` of an index.
 
-These questions came from steps 10 to 17a. Ken closed questions 6 and 7 on
-2026-10-07 (D178). Questions 8 to 13 still wait for Ken:
+These questions came from steps 10 to 17a. A maintainer closed questions 6 and 7 on
+2026-10-07 (D178 items 2 and 3), and questions 8 to 11 on the same day (D178
+items 13 and 15). Questions 12 and 13 stay open:
 
 6. The rows of this driver keep the context of the statement, because the
    request for each next page needs it (`elasticsearch/rows.go`). The driver
-   does not store a context anywhere else. Ken decided on 2026-10-07 that hard
+   does not store a context anywhere else. A maintainer decided on 2026-10-07 that hard
    rule 4 of AGENTS.md names the rows of an Elasticsearch query (D178, item
    2).
 7. D36 says that `Rows.Close` before the end reads nothing more, and D167
    says that the driver closes the cursor when the caller closes the rows
    early. The cursor follows the rows of its page, so `Close` reads the rest of
    the current page to learn it, at most 256 KiB and for at most 5 seconds
-   (Cancellation and timeouts). Ken decided on 2026-10-07 that the driver does
+   (Cancellation and timeouts). A maintainer decided on 2026-10-07 that the driver does
    this, which differs from D36 for this driver (D178, item 3). The
    `keep_alive` default of 45 seconds is not measured.
 8. Closed by D178. A `float` and a `half_float` arrive as the shortest text of a 32-bit float.
@@ -756,7 +762,7 @@ These questions came from steps 10 to 17a. Ken closed questions 6 and 7 on
     errors have another shape (OPENSEARCH.md, Responses and Errors). Nothing
     moved to the root package. `elasticsearch/rows.go` and
     `elasticsearch/errors.go` hold the code that a second driver can take if
-    Ken wants it shared: the reader of pages, the bound on the read after
+    a maintainer wants it shared: the reader of pages, the bound on the read after
     `Close`, and the reader of the error object.
 13. Steps 16 and 20 send three requests, which wait for the release (W28 in
     [BACKLOG.md](BACKLOG.md)). The `url` that `dbrun` prints already has the

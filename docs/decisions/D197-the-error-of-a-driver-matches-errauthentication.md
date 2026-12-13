@@ -4,7 +4,7 @@ Status: Decided.
 
 The `usql` session asked on 2026-10-11 for one way to ask any dbimp error whether
 the server refused the credential, so that it can drop seven checks of its own
-and its rule for HTTP 401 (W42). Ken decided on 2026-10-11 to implement it for all
+and its rule for HTTP 401 (W42). A maintainer decided on 2026-10-11 to implement it for all
 the drivers in a consistent way.
 
 1. The root package has the sentinel `ErrAuthentication`, a constant of the type

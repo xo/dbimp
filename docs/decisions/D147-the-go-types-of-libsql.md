@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-10-01, at step 8a of the libSQL driver. This is
+A maintainer decided this on 2026-10-01, at step 8a of the libSQL driver. This is
 item 4 of step 9 of [DRIVER.md](../DRIVER.md) for libSQL.
 
 - D140 applies. The Go type of a column follows the rules of affinity of
@@ -22,7 +22,7 @@ item 4 of step 9 of [DRIVER.md](../DRIVER.md) for libSQL.
 - `F32_BLOB` is a `dbimp.Vector[float32]` from the little-endian bytes of the
   BLOB. A BLOB whose length is not a multiple of 4 keeps `[]byte`.
 - An infinity arrives as a float with a value of null, so the driver gives
-  `+Inf`, whose sign may be wrong. `CAST(x AS TEXT)` in the statement gives
+  `+Inf`, whose sign can be wrong. `CAST(x AS TEXT)` in the statement gives
   `Inf` or `-Inf`. DeepSeek proposed an error, and Gemini `+Inf`.
 - `ANY`, and a column with no declared type, read by the storage class of
   each value (D140).

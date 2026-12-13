@@ -2,7 +2,7 @@
 
 Status: Decided on 2026-11-09.
 
-Ken accepted on 2026-11-09 the type mapping of step 8a and the DSN keys for the package `hive` (W56, D232 and
+A maintainer accepted on 2026-11-09 the type mapping of step 8a and the DSN keys for the package `hive` (W56, D232 and
 D233). These are items 3 and 4 of step 9 of [DRIVER.md](../DRIVER.md). Each fact is in [HIVE.md](../HIVE.md).
 
 1. The Go types are the mapping of HIVE.md:
@@ -24,5 +24,5 @@ D233). These are items 3 and 4 of step 9 of [DRIVER.md](../DRIVER.md). Each fact
    false. Any other key is refused, and so is a key that repeats. The secret is the password of the URL (D94).
    The driver is HTTP only, so it has no key `transport`, `auth` or `service`, which `gohive` has.
 
-The key `tls` is not in the list that Ken read. The driver needs it to reach a server that uses HTTPS, and every
-other driver here has it. Ken can remove it.
+The key `tls` is not in the list that a maintainer read. The driver needs it to reach a server that uses HTTPS, and every
+other driver here has it. A maintainer can remove it.

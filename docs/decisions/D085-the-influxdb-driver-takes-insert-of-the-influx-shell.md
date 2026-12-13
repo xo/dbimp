@@ -2,7 +2,7 @@
 
 Status: Amends D78.
 
-Ken decided on 2026-09-28 that the InfluxDB driver writes data with the
+A maintainer decided on 2026-09-28 that the InfluxDB driver writes data with the
 statement that the `influx` shell takes, from the InfluxQL page on managing
 data in the documents of InfluxDB 2:
 
@@ -42,7 +42,7 @@ checks no other statement against the language or the release.
 
 ## DELETE
 
-Ken had no preference between the forms of DELETE on InfluxDB 3 Core, so
+A maintainer had no preference between the forms of DELETE on InfluxDB 3 Core, so
 D78 holds. The driver sends DELETE to the server on every release:
 
 - InfluxDB 1 and 2 run `DELETE FROM <measurement> WHERE ...` themselves

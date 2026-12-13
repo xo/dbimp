@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-30, at step 9 of the rqlite driver. This is
+A maintainer decided this on 2026-09-30, at step 9 of the rqlite driver. This is
 items 1 to 3, 10 and 11 of step 9 of [DRIVER.md](../DRIVER.md) for rqlite.
 The package is `github.com/xo/dbimp/rqlite`, and it registers the one name
 `rqlite` (D26, D28 and D30). The DSN is a standard URL (D27 and D35):

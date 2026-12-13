@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided on 2026-10-07 that dbimp writes no driver for QuestDB and no
+A maintainer decided on 2026-10-07 that dbimp writes no driver for QuestDB and no
 driver for GreptimeDB. It amends D73, which named QuestDB among the first
 targets. It follows D88, which gave CrateDB no driver for the same reason.
 

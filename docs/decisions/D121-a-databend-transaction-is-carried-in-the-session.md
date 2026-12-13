@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided on 2026-09-29 that the Databend driver has transactions, as
+A maintainer decided on 2026-09-29 that the Databend driver has transactions, as
 item 7 of step 9 of [DRIVER.md](../DRIVER.md). The client carries a
 transaction: each response returns `session`, with `txn_state` and
 `internal`, and the next statement sends them back

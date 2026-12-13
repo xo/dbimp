@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided on 2026-09-29 to record these, which the code held and no
+A maintainer decided on 2026-09-29 to record these, which the code held and no
 decision named:
 
 - `CheckNamedValue` calls `Value` of a `driver.Valuer` itself, and refuses a

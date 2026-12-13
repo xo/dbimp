@@ -142,7 +142,7 @@ survey and the measurements, and before its decisions:
    said in the product document.
 4. Write the mapping as the type table of the product document, in the form
    that `dbimptest.TypeTable` writes, with the column Kind.
-5. Ken reviews the mapping before any code is written. Step 10 then
+5. A maintainer reviews the mapping before any code is written. Step 10 then
    generates the table from the code, and the two must agree.
 
 ## Second opinions
@@ -166,7 +166,7 @@ from a brief with the mappings of the seven drivers.
 - Both proposed a UUID of their own, as `[16]byte`. Go 1.27 has `uuid.UUID`,
   which D25 uses, so the proposal does not apply.
 
-Ken then asked why a date, a time of day and a timestamp with no zone
+A maintainer then asked why a date, a time of day and a timestamp with no zone
 cannot all be a `time.Time`, read with `time.ParseInLocation` and
 `time.Local`. Both models kept the types of the root package. They said
 that a `time.Time` cannot show in `*any` which of the three kinds a value
@@ -175,33 +175,33 @@ rule 2, and that a local midnight does not exist on some days in a zone
 that changes its clock at midnight. The source of the drivers for
 PostgreSQL showed the other side: lib/pq v1.12.3 returns a date and a
 timestamp with no zone as a `time.Time`, and a time of day as a `time.Time`
-on 0000-01-01 in UTC. Ken chose the types of D138.
+on 0000-01-01 in UTC. A maintainer chose the types of D138.
 
-Ken did not like the name `TimeOfDay`. Asked for a better one, both models
+A maintainer did not like the name `TimeOfDay`. Asked for a better one, both models
 chose `LocalTime`, with `Time` as the second choice, because it pairs with
 `LocalDateTime` and is the name of java.time and of Neo4j.
 
 For the interval, the source of the drivers for PostgreSQL showed what they
 do: lib/pq v1.12.3 returns its text as a `[]byte`, and pgx v5.11.0 returns
 its text as a `string` through `database/sql`, and a `pgtype.Interval` of
-months, days and microseconds through its own API. Ken chose a struct of
+months, days and microseconds through its own API. A maintainer chose a struct of
 that shape, with nanoseconds.
 
-Ken asked whether `LocalTimestamp` is a better name than `LocalDateTime`.
+A maintainer asked whether `LocalTimestamp` is a better name than `LocalDateTime`.
 Both models kept `LocalDateTime`, because a Go reader takes a timestamp for
 an instant, and because java.time, JDBC 4.2, Neo4j and
 `cloud.google.com/go/civil` name the type after a date and a time. The SQL
 types and the drivers that mirror them, such as `pgtype.Timestamp`, name it
 a timestamp.
 
-Ken then asked whether to import `cloud.google.com/go/civil`, and to name
+A maintainer then asked whether to import `cloud.google.com/go/civil`, and to name
 its types with aliases. Both models advised against it, because `civil` has
 no interval, and because it is a package of the root module
 `cloud.google.com/go`, whose maintainers are the team of the Google Cloud
 libraries, and which is still at v0. A test in a copy of dbimp measured the
 cost: one line in `go.mod` and four in `go.sum` of dbimp, and one line in
 the `go.mod` of a consumer, whose graph of modules then holds 55 modules,
-gRPC and OpenTelemetry among them, though none of them is built. Ken chose
+gRPC and OpenTelemetry among them, though none of them is built. A maintainer chose
 to write the four types in the root package.
 
 ## Open questions

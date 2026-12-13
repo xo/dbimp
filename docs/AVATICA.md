@@ -94,12 +94,15 @@ These facts come from the sources, and are not measured:
 
 ## The DSN
 
-- Step 9 decides the URL (D27 and D35). The Go driver takes
-  `http://host:port[/schema][?key=value]`, with the keys `authentication`,
-  `avaticaUser`, `avaticaPassword`, `principal`, `keytab`, `krb5Conf`,
-  `krb5CredentialsCache`, `location`, `maxRowsTotal`, `frameMaxSize`,
-  `transactionIsolation` and `batching` (the Go driver). Its scheme is
-  `http`, which D35 does not allow here.
+- D156 settles the URL of the driver: `avatica://user:password@host:port`,
+  with the default port 8765 and no path. Its keys are `tls` (`true` for
+  HTTPS) and `auth` (`none` or `basic`), and any other key is refused. The
+  user and the password go in the info of `openConnection`.
+- The Go driver takes `http://host:port[/schema][?key=value]`, with the keys
+  `authentication`, `avaticaUser`, `avaticaPassword`, `principal`, `keytab`,
+  `krb5Conf`, `krb5CredentialsCache`, `location`, `maxRowsTotal`,
+  `frameMaxSize`, `transactionIsolation` and `batching` (the Go driver). Its
+  scheme is `http`, which D35 does not allow here.
 - The dbmeta entries give each principal as `http://user:password@host:port`,
   with `SA` and no password for the standalone server, and `phoenix` for the
   Phoenix Query Server.
@@ -142,7 +145,7 @@ These facts were recorded on each release:
 
 The column Kind names the kind of each type in [TYPES.md](TYPES.md), which
 maps every kind onto its Go type (D135 and D137). Step 8a wrote this table,
-Ken reviewed it on 2026-10-01 (D155), and `avatica/tables_test.go` writes it
+a maintainer reviewed it on 2026-10-01 (D155), and `avatica/tables_test.go` writes it
 from the code (step 10).
 
 <!-- dbimp:types -->
@@ -391,7 +394,7 @@ Go driver):
 - Its DSN is an `http` URL, so its scheme is not the name of the driver
   (D35).
 - It needs protobuf, a Kerberos library and a digest library (`go.mod`),
-  where D13 allows the standard library, apd and a binary encoding that Ken
+  where D13 allows the standard library, apd and a binary encoding that a maintainer
   approves.
 - It speaks protobuf only, so a person cannot read a request (Gemini).
 - It keeps no cookies, so a load balancer with sticky sessions can send a
@@ -436,33 +439,33 @@ Step 8a asked both models on 2026-10-01 to review the mapping of the types:
 
 ## Open questions
 
-Ken decided D155 to D159 on 2026-10-01. Step 10 wrote the code and step 14
-ran the tests, and these questions came up. Ken answered each of them the
+A maintainer decided D155 to D159 on 2026-10-01. Step 10 wrote the code and step 14
+ran the tests, and these questions came up. A maintainer answered each of them the
 same day:
 
-1. A `DATE` before 1582-10-15 arrives in the Julian calendar of Java. Ken
+1. A `DATE` before 1582-10-15 arrives in the Julian calendar of Java. A maintainer
    decided that the driver does not convert it (D160).
-2. The driver binds no `ARRAY` and no `INTERVAL`. Ken decided that it does
+2. The driver binds no `ARRAY` and no `INTERVAL`. A maintainer decided that it does
    not (D160).
 3. The workflow tests the releases whose product is the name of a folder of
    a driver. The product of `phoenix-2.0-5.0` in `dbmeta` is `phoenix`, so
-   CI did not test the driver on Phoenix. Ken decided that the workflow
+   CI did not test the driver on Phoenix. A maintainer decided that the workflow
    tests each product that the manifest of a driver recorded (D161).
 4. A connection, a transaction and the rows of a query keep a context, for
-   the requests that a method with no context sends. Ken accepted these
+   the requests that a method with no context sends. A maintainer accepted these
    exceptions to hard rule 4.
 5. The end of a transaction sets `readOnly` and `transactionIsolation`
    back to their values before it, where D159 names `autoCommit` only. If
    the driver did not, the next statement outside the transaction would be
-   read-only. Ken added this to D159.
+   read-only. A maintainer added this to D159.
 
-Open, from D181 on 2026-10-08:
+Decided, from D181 on 2026-10-08:
 
 6. The standalone server runs HSQLDB, which has a query for the release, and
    the Phoenix Query Server has none, but gives the release to the request
    `databaseProperties` (Principals). D181 gives no support to a product that
    has a query, and it does not say what to do for a driver with two
-   flavors. The driver adds nothing. Ken decided on 2026-10-08 that Avatica
+   flavors. The driver adds nothing. A maintainer decided on 2026-10-08 that Avatica
    gets no support on either flavor (D181 item 10).
 
 ## Compared with Couchbase

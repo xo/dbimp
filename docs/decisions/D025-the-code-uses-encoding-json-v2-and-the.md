@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-27. The module targets Go 1.27.1 or newer (D2),
+A maintainer decided this on 2026-09-27. The module targets Go 1.27.1 or newer (D2),
 and it uses the newest conventions of Go where they fit:
 
 - JSON is read and written with `encoding/json/v2` and

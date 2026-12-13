@@ -4,7 +4,7 @@ Status: Decided.
 
 `dbmeta` and `usql` read the release of a database with `SELECT version()`.
 Some products give the release only over HTTP, so this repository adds the
-statement for them. Ken decided it on 2026-10-08. It is the part of the
+statement for them. A maintainer decided it on 2026-10-08. It is the part of the
 read-only SQL layer that D171 left for later, and it covers this one
 statement.
 
@@ -43,7 +43,7 @@ statement.
    (the Presto flavor of Trino), or the connection (OpenSearch). SurrealDB
    reads the release with the RPC method `version`, because the driver has the
    code and a recording for it already.
-10. The measurement of 2026-10-08 gave these results, and Ken decided them the
+10. The measurement of 2026-10-08 gave these results, and a maintainer decided them the
     same day:
     - Elasticsearch, OpenSearch, Solr, SurrealDB and the Presto flavor of
       Trino answer the statement.

@@ -5,7 +5,7 @@ Status: Decided. Amends D195.
 The `usql` session reported on 2026-10-11 that `INSERT INTO t VALUES (?, ?)` with a NULL
 argument fails on the hosted service for a `NUMERIC` or a `TIMESTAMP` column, with `Value has
 type STRING which cannot be inserted into column n, which has type NUMERIC`. The cause is item
-4 of D195, which sends a NULL as a `STRING` with no value. Ken decided on 2026-10-11 to fix it
+4 of D195, which sends a NULL as a `STRING` with no value. A maintainer decided on 2026-10-11 to fix it
 (W46).
 
 The driver tried each way to type a NULL parameter on the hosted service, on 2026-10-11, with

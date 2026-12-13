@@ -270,7 +270,7 @@ maps every kind onto its Go type (D135 and D137). Step 8a wrote this table on
 | LIST | array | `[]any, of the decoded JSON values of its elements` | `[]interface {}` | `LIST` | yes |
 <!-- /dbimp:types -->
 
-Each type of this table has the Go type of its kind. Ken decided the two
+Each type of this table has the Go type of its kind. A maintainer decided the two
 facts that were open on 2026-10-02 (D165): a list that arrives under the name
 of its element is a `[]any`, and `ColumnTypeScanType` names `any` for a
 column that held a list in a row that the caller read. The NULL that a change
@@ -772,15 +772,15 @@ Step 8a asked both models on 2026-10-02 to review the mapping of the types:
 
 ## Open questions
 
-Ken decided questions 1 to 8 on 2026-10-02, and D165 holds each answer: D163
+A maintainer decided questions 1 to 8 on 2026-10-02, and D165 holds each answer: D163
 and D165 answer 1, item 3 of D165 answers 2, item 4 answers 3, item 7 answers
 4, 5 and 6, item 8 answers 7, and item 10 answers 8. Questions 9 to 15 came
-up in steps 10 to 17a of 2026-10-07. Ken closed question 9 on the same day
-(D178, item 1). Questions 10 to 15 still wait for Ken:
+up in steps 10 to 17a of 2026-10-07. A maintainer closed question 9 on the same day
+(D178, item 1), and the answers to questions 10 to 15 are in D178 too:
 
 1. The server refuses `INSERT`, `UPDATE` and `DELETE`, and writes only with
    `CREATE TABLE AS` into `dfs.tmp` (recorded: "crud: insert", "crud:
-   update" and "crud: delete"). Step 6 says to ask Ken when a server refuses
+   update" and "crud: delete"). Step 6 says to ask a maintainer when a server refuses
    one of the four. Each test of step 14a then makes a table with `CREATE
    TABLE AS`, reads it, and drops it.
 2. A list of a scalar type arrives under the name of its element, such as
@@ -821,30 +821,30 @@ up in steps 10 to 17a of 2026-10-07. Ken closed question 9 on the same day
    documentation, which is what the driver does now, send a request that
    carries a setting of one statement without the cookie, so that the setting
    ends with its own session, or send no cookie at all, which D165 rejected.
-   Ken decided on 2026-10-07 to leave it and to name it in the documentation
+   A maintainer decided on 2026-10-07 to leave it and to name it in the documentation
    (D178, item 1). A caller clears the limit with `ALTER SESSION RESET ALL`.
 10. Closed by D178. The profile of a query that failed has no error for a few milliseconds
     after the answer ends (see Errors). D165 item 7 says that the driver reads
     the message from the profile, and says nothing about the wait. The driver
     reads the profile again, with a wait of 10 milliseconds that doubles up to
     250 milliseconds, until the profile holds an error or 2 seconds passed.
-    After 2 seconds the message says that the server gave no reason. Ken
+    After 2 seconds the message says that the server gave no reason. A maintainer
     decides the limit.
 11. Closed by D178. D165 item 8 names the context that ends. The driver also sends the cancel
     when the caller closes the rows before their end, because the server runs
     the query on when the client leaves (recorded: "the running queries after
-    the client left"), as the Druid driver does (D164). Ken decides whether
+    the client left"), as the Druid driver does (D164). A maintainer decides whether
     `Rows.Close` cancels.
 12. Closed by D178. D109 asks for five options. The REST interface of Drill has no setting for
     a timeout and none that refuses a write, so `WithTimeout` above zero and
     `WithReadonly(true)` fail with `dbimp.ErrNotSupported`, as D109 says. The
     context of a statement still bounds it on the client. `WithDatabase` sets
     `defaultSchema`, and `WithSchema` is the same option with the name of the
-    key of the DSN. `WithAutoLimit` is the option for `autolimit`. Ken
+    key of the DSN. `WithAutoLimit` is the option for `autolimit`. A maintainer
     decides the names.
 13. Closed by D178. `Ping` runs `SELECT 1 AS one FROM (VALUES(1))`. `GET /status.json` and `GET
     /cluster.json` answer HTTP 200 to a wrong password (measured on 2026-10-07),
-    so only a statement checks the credentials. Ken decides whether a ping
+    so only a statement checks the credentials. A maintainer decides whether a ping
     that costs a plan is right.
 14. Closed by D178. `RowsAffected` of `Exec` is the count in the column `Number of records
     written`, which `CREATE TABLE AS` and `ANALYZE TABLE` answer, and
@@ -852,7 +852,7 @@ up in steps 10 to 17a of 2026-10-07. Ken closed question 9 on the same day
     is `dbimp.ErrNotSupported`.
 15. Closed by D178. A statement that ends with a semicolon fails on the server (recorded: "a
     statement that ends with a semicolon"). The driver sends the statement as
-    it is and does not cut the semicolon, and D165 does not say. Ken decides
+    it is and does not cut the semicolon, and D165 does not say. A maintainer decides
     whether the driver cuts one.
 
 Hard rule 4 holds with no exception for Drill. The driver stores no context in

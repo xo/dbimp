@@ -15,7 +15,7 @@ read only, because the SQL of Solr refuses `INSERT`, `UPDATE` and `DELETE`.
    refused.
 3. The Go types are the type table of SOLR.md. The answer names no type, so
    the driver reads the type of each column from `metadata.COLUMNS` once for
-   each collection, and keeps it for the connection. Ken decided on
+   each collection, and keeps it for the connection. A maintainer decided on
    2026-10-02 that the driver reads the field type there too: a `BoolField`
    is a `bool`, a `BinaryField` a `[]byte` from base64, and a `UUIDField` a
    `uuid.UUID`, though the SQL of Solr names each one `VARCHAR`.

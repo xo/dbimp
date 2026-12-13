@@ -16,4 +16,4 @@ A server that restricts the keys that a statement can set could refuse the key. 
 not, and a caller that meets the refusal can use a DSN of a server that allows it. This is not measured on such a
 server.
 
-Ken decided it on 2026-11-09.
+A maintainer decided it on 2026-11-09.

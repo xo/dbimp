@@ -2,7 +2,7 @@
 
 Status: Amends D38.
 
-Ken decided this on 2026-09-27, and it amends D38. The DSN takes the key
+A maintainer decided this on 2026-09-27, and it amends D38. The DSN takes the key
 `txtimeout`, a duration such as `30m`, and `WithTransactionTimeout` sets it
 for one transaction, by the order of D40. The driver sends it with
 `BEGIN WORK`. If the DSN has no such key, the driver sends none, and the

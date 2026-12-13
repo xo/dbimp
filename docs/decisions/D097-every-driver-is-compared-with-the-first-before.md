@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided on 2026-09-29 that each driver is compared with `couchbase`,
+A maintainer decided on 2026-09-29 that each driver is compared with `couchbase`,
 the first driver, and that he reviews the comparison before the commit of
 step 18. He asked for it after a comparison of the ArangoDB driver with the
 Couchbase driver. That comparison showed a difference that a caller sees
@@ -16,14 +16,14 @@ Step 17a of [DRIVER.md](../DRIVER.md) holds the rule:
   `### The driver` compares the two Go packages.
 - Under each table is the list of the differences that a caller of
   `database/sql` sees, each with the decision that gives its reason. A
-  difference with no reason is a question for Ken.
+  difference with no reason is a question for a maintainer.
 - It is written after step 17, and before step 18, so that it compares the
   code as it is committed.
 - `TestEveryDriverIsComparedWithTheFirst` checks that the section and its two
-  parts exist. It cannot check that Ken read it, so the review is a stop of
-  "Where you stop and ask Ken".
+  parts exist. It cannot check that a maintainer read it, so the review is a stop of
+  "Where you stop and ask a maintainer".
 
-Ken also decided that day that SurrealDB, Neo4j and InfluxDB, which were
+A maintainer also decided that day that SurrealDB, Neo4j and InfluxDB, which were
 released before this rule, get their comparison too, and that the gate
 names no driver as an exception other than `couchbase`.
 

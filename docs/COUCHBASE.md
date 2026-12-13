@@ -113,7 +113,7 @@ lead, not a fact.
   first row, so the driver knows the columns before it reads a row (D18).
 - 7.6.12 and 8.0.3 send the signature and every result object in the order
   of the projection. 7.2.9 sends both in the order of the names (recorded).
-  Ken accepted the order of the names on 7.2 for `xo/n1ql`, rather than a
+  A maintainer accepted the order of the names on 7.2 for `xo/n1ql`, rather than a
   second request for each query (n1ql D33). This driver keeps the order of
   the names on 7.2 too (D39).
 - For `SELECT RAW`, the signature is a string such as `"json"`, not an
@@ -414,7 +414,7 @@ and 8.0.3:
 
 ## Flavors
 
-Ken decided on 2026-09-27 that Couchbase Analytics is part of this target,
+A maintainer decided on 2026-09-27 that Couchbase Analytics is part of this target,
 and not a target of its own. By his reading, it is the same as the query
 service. The models describe it as `POST /analytics/service` on port 8095,
 with the same fields in the request and in the response, no transactions,
@@ -479,7 +479,7 @@ The `Version` function of the Couchbase driver in `usql` called
 depended on the JSON text fault, and usql commit `8407785` removed it when
 `usql` moved to this driver.
 
-The `n1ql` session stopped its rewrite of `xo/n1ql` on 2026-09-27, when Ken
+The `n1ql` session stopped its rewrite of `xo/n1ql` on 2026-09-27, when a maintainer
 decided that this driver replaces it. Its `docs/PLAN.md` keeps its decisions
 as a record, and these parts of them fit this driver: the standard library
 only, `ctx` everywhere, `driver.RowsColumnScanner`, no request sent again
@@ -565,7 +565,7 @@ The survey of step 5a asked the same two models four more questions on
 
 ## Open questions
 
-Ken decided the questions of step 9 on 2026-09-27, in D38 to D42 of
+A maintainer decided the questions of step 9 on 2026-09-27, in D38 to D42 of
 [decisions/](decisions/README.md). The durability of a transaction is D43: a
 key of the DSN and an option for one transaction, which the tests set to
 `none`. D44 decides how a string scans into a byte slice, D45 that a

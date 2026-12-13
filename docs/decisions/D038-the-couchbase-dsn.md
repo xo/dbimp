@@ -2,7 +2,7 @@
 
 Status: Amended by D43 and D46.
 
-Ken accepted this on 2026-09-27. D43 adds the key `durability_level`, and
+A maintainer accepted this on 2026-09-27. D43 adds the key `durability_level`, and
 D46 adds the key `txtimeout`.
 
 The DSN is `couchbase://user:pass@host:port/?key=value` (D27 and D35). The
@@ -23,4 +23,4 @@ The driver talks to the host of the URL only. It does not find the other
 nodes of a cluster, because `dbrun` cannot test that, and a cluster in a
 container answers with addresses that a client outside it cannot reach
 ([COUCHBASE.md](../COUCHBASE.md)). It follows no redirect, and none was seen.
-An agent asks Ken before it adds a key.
+An agent asks a maintainer before it adds a key.

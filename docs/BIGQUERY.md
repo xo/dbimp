@@ -925,7 +925,7 @@ Notes on the mapping. D189 settled the notes that name it:
   text `null`.
 - Decided, D189: a `STRUCT` column is a `map[string]any`. A struct whose members
   repeat a name or have none makes the driver return an error that names the
-  column. The default of that error is the choice of the decision, and Ken can
+  column. The default of that error is the choice of the decision, and a maintainer can
   change it. The note on the tuple above gives the reason that the names can
   repeat.
 - Decided, D189: the driver asks for timestamps as `ISO8601_STRING`. The recording
@@ -1702,16 +1702,17 @@ snapshot. The snapshot expires after 7 days. The tests and what each one holds:
 - A second model of another vendor did not answer. Qwen Max (`qwen-max`) timed out
   twice on 2026-10-10, and DeepSeek Pro (`deepseek-v4-pro`) answered an empty text
   once, and then timed out twice. So the review of the section Hosted and emulator
-  has one model, and Ken must add a second one when a vendor answers. The JDBC
+  has one model, and a maintainer must add a second one when a vendor answers. The JDBC
   and Python clients were not read.
 
 
 ## Open questions
 
-Ken decided the step 9 questions on 2026-10-10 in D189, and the questions that
+A maintainer decided the step 9 questions on 2026-10-10 in D189, and the questions that
 the live run raised on 2026-10-11 in D194 and D195. The decided answers come first,
 and what is still open follows. Questions 1 to 8 and 10 of "Still open" are choices of
-the package that Ken accepted on 2026-10-11 (D195 item 4). Questions 9 and 11 are open.
+the package that a maintainer accepted on 2026-10-11 (D195 item 4). Question 9 is decided
+in D199, and question 11 is open.
 
 Decided:
 

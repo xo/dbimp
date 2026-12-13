@@ -2,7 +2,7 @@
 
 Status: Amends D122.
 
-Ken decided this on 2026-09-29, after the `usql` session measured the
+A maintainer decided this on 2026-09-29, after the `usql` session measured the
 Databend driver of `v0.6.0`. D122 kept the session of a connection, and set
 it back to the session of the DSN in `ResetSession`. `database/sql` calls
 `ResetSession` each time a connection goes back to the pool, so a caller that

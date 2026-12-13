@@ -2,7 +2,7 @@
 
 Status: Amends D38 and D40.
 
-Ken decided this on 2026-09-27, and it amends D38 and D40. The DSN takes the
+A maintainer decided this on 2026-09-27, and it amends D38 and D40. The DSN takes the
 key `durability_level`, with the values that the server takes: `none`,
 `majority`, `majorityAndPersistActive` and `persistToMajority`. If the DSN
 has no such key, the driver sends none, and the server uses its default,

@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-29, at step 17a of the Databend driver. A
+A maintainer decided this on 2026-09-29, at step 17a of the Databend driver. A
 statement that changes rows returns columns such as
 `number of rows inserted`, `number of rows updated` and
 `number of rows deleted`, and `MERGE INTO` returns one for each action

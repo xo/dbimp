@@ -2,7 +2,7 @@
 
 Status: Amends D3.
 
-Ken decided on 2026-09-27 that a large project keeps each decision in a file
+A maintainer decided on 2026-09-27 that a large project keeps each decision in a file
 of its own, and dbmeta D111 names dbimp as one. `docs/PLAN.md` held every
 decision and the open questions in one file, which D3 decided, so this
 amends D3.
@@ -24,7 +24,7 @@ The move found that the headings in `docs/PLAN.md` said only `Decided` or
 `Proposed`, and each amendment was written in the text of the decisions. The
 status of each decision that amends another, or that another amends, now
 names the other one. D53 names D70, which proposes an amendment and waits
-for Ken.
+for a maintainer.
 
 A script cut `docs/PLAN.md` at each heading of a decision, moved each one to
 its file, raised each heading inside it by two levels, and made each
@@ -32,4 +32,4 @@ relative link one folder deeper. The words of the old decisions and the new
 files were counted, and the only words that changed are those of each
 status.
 
-Note of 2026-09-29: Ken accepted D70 on 2026-09-29.
+Note of 2026-09-29: a maintainer accepted D70 on 2026-09-29.

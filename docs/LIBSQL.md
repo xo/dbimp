@@ -33,7 +33,7 @@ measured says so. The sources, each read on 2026-09-27, are these:
 - "GitHub" is the releases and the tags of `tursodatabase/libsql`, and
   "ghcr.io" is the tag list of the image `ghcr.io/tursodatabase/libsql-server`.
 - "The dbmeta entry" is `container/libsql.go` in `dbmeta`, as dbmeta D153
-  changed it on 2026-10-01. It is staged, and not committed.
+  changed it on 2026-10-01. It was staged on that day.
 - "Gemini" is `gemini-3.8-flash`, and "DeepSeek" is `deepseek-flash`, asked
   on 2026-09-27 and again on 2026-10-01.
 
@@ -72,7 +72,7 @@ measured says so. The sources, each read on 2026-09-27, are these:
   key, and prints two principals, each with a fixed JWT as the password of
   its URL: `admin` with the claim `a` of `rw`, and `dbmeta_user` with `ro`
   (the dbmeta entry, and measured with `dbrun dsn --json` on 2026-10-01).
-  Ken decided on 2026-10-01 that the entry has an ordinary user through a
+  A maintainer decided on 2026-10-01 that the entry has an ordinary user through a
   JWT (W23).
 
 ## Requests
@@ -132,7 +132,10 @@ These facts come from the sources, and are not measured:
 
 ## The DSN
 
-- Step 9 decides the URL (D27 and D35). `dburl` has no scheme yet.
+- D148 settles the URL of the driver: `libsql://user:token@host:port`, with
+  no path. The keys are `tls` (`true` by default), `auth` (`bearer` by
+  default, or `basic`) and `namespace`, and the driver refuses every other
+  key. The next three points describe the Go client and the server.
 - The Go client registers `libsql`. It takes `libsql://`, `https://`,
   `http://`, `wss://`, `ws://` and `file:` URLs, and reads a token from the
   query keys `auth_token`, `authToken` or `jwt` (the Go client, `sql.go`).
@@ -188,7 +191,7 @@ These facts come from the sources, and are not measured:
 
 The column Kind names the kind of each type in [TYPES.md](TYPES.md), which
 maps every kind onto its Go type (D135 and D137). Step 8a wrote this table,
-Ken reviewed it on 2026-10-01 (D147), and step 10 will write it from the
+a maintainer reviewed it on 2026-10-01 (D147), and step 10 will write it from the
 code.
 
 <!-- dbimp:types -->
@@ -206,7 +209,7 @@ code.
 | F32_BLOB | vector | `dbimp.Vector[float32], from the bytes of the BLOB, and []byte for a BLOB that is not 4n bytes` | `dbimp.Vector[float32]` | `F32_BLOB` | yes |
 <!-- /dbimp:types -->
 
-The table follows D140, which Ken decided for rqlite: the Go type follows
+The table follows D140, which a maintainer decided for rqlite: the Go type follows
 the rules of affinity of SQLite for the declared type, and a value whose
 form cannot have the Go type of its column keeps the Go type of its own
 storage class. Hrana names the storage class of each value, so that
@@ -549,15 +552,15 @@ Step 8a asked both models on 2026-10-01 to review the mapping of the types:
   the table says.
 - DeepSeek said that a `TIMESTAMP` with no zone read as UTC is a guess, and
   that the driver keeps it as text or documents UTC. Gemini agreed with UTC,
-  and Ken chose UTC (D147).
+  and a maintainer chose UTC (D147).
 - They disagreed on an infinity. DeepSeek agreed that it is an error of the
   row, because nil would look like NULL. Gemini said that the driver returns
-  `+Inf`, or an error of the column only. Ken chose `+Inf` (D147).
+  `+Inf`, or an error of the column only. A maintainer chose `+Inf` (D147).
 - DeepSeek said that the driver checks that a vector has 4n or 8n bytes.
 
 ## Open questions
 
-- None of step 9. Ken decided D147 to D152 on 2026-10-01.
+- None of step 9. A maintainer decided D147 to D152 on 2026-10-01.
 
 ## Compared with Couchbase
 

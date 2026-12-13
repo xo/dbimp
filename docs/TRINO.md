@@ -66,7 +66,7 @@ marked "not measured" names its source. The sources, each read on
   "crud: truncate"). A catalog that accepts `UPDATE` and `DELETE`, such as
   Iceberg, is not in the `dbrun` images, and `CREATE CATALOG` fails with
   `CREATE CATALOG is not supported by the static catalog store` (measured
-  with `curl` on trino-476 on 2026-10-07). DRIVER.md says to stop and ask Ken
+  with `curl` on trino-476 on 2026-10-07). DRIVER.md says to stop and ask a maintainer
   when a server refuses one of insert, select, update and delete. See Open
   questions.
 - The driver is `github.com/xo/dbimp/trino`, and D175 holds its decisions of
@@ -305,7 +305,7 @@ writes the interval types in upper case, and Presto writes them in lower case
 | trino 483 VARIANT | json | `the decoded JSON value, from the JSON value of the capability VARIANT` | `interface {}` | `VARIANT` | yes |
 <!-- /dbimp:types -->
 
-The mapping is a proposal of step 8a, and Ken has not reviewed it. A type
+The mapping is a proposal of step 8a, and a maintainer has not reviewed it. A type
 whose Go type differs from the Go type of its kind, or that fits no kind, has
 a reason:
 
@@ -996,14 +996,14 @@ Step 8a, the review of the type table (Gemini and DeepSeek, 2026-10-07):
 
 ## Open questions
 
-Ken released the driver in `v0.12.0`. D175 holds the answers to questions 1, 8,
-11 and 13 to 17, which Ken added on 2026-10-07, after step 17a (items 11 to 15
+A maintainer released the driver in `v0.12.0`. D175 holds the answers to questions 1, 8,
+11 and 13 to 17, which a maintainer added on 2026-10-07, after step 17a (items 11 to 15
 of D175). Questions 2 and 3 are closed, and questions 4 to 7, 9, 10 and 18 are
-decided. Only question 12 still waits for Ken. The text of each question stays,
+decided. D178 item 15 closed question 12 on 2026-10-07. The text of each question stays,
 so that the numbers do not change.
 
 1. The `memory` catalog of each `dbrun` image refuses `UPDATE`, `DELETE` and
-   `MERGE`, and Presto refuses `TRUNCATE`. DRIVER.md says to stop and ask Ken
+   `MERGE`, and Presto refuses `TRUNCATE`. DRIVER.md says to stop and ask a maintainer
    when a server refuses one of insert, select, update and delete. Does the
    driver go on with `INSERT`, `SELECT` and `CREATE TABLE AS SELECT` only, or
    does `dbmeta` first add a catalog that supports row changes, such as
@@ -1019,7 +1019,7 @@ so that the numbers do not change.
    because `follow` records each poll. They compress to 1.7 megabytes, against
    1.1 for `testdata/influxdb/`, and the whole pack of the repository is 8.6
    megabytes, so the size is kept. This question is closed.
-4. Picoseconds. Ken decided on 2026-10-07 that the driver drops digits beyond
+4. Picoseconds. A maintainer decided on 2026-10-07 that the driver drops digits beyond
    the ninth only when they are all zero, and fails for a value with a
    non-zero digit there (D175).
 5. A Trino 483 `NUMBER` is an `*apd.Decimal` (D175).
@@ -1031,8 +1031,8 @@ so that the numbers do not change.
    the column, so both flavors give the same Go values (D175).
 10. The decisions of step 9 are D175.
 
-These questions came with the driver. D175 closes all but question 12, as each
-one says:
+These questions came with the driver. D175 closes all but question 12, which D178 closes,
+as each one says:
 
 11. A `DELETE` of the `nextUri` aborts a transaction (see Transactions), and
     D175 says to send it when the rows close early. The driver reads up to four
@@ -1042,8 +1042,8 @@ one says:
     KiB each in a transaction, and sends the `DELETE` only for a larger result.
 12. Closed by D178. `QueryContext` reads up to the first row, so that an error that comes before
     any row is the error of `QueryContext`, as step 12 of DRIVER.md says. D175
-    says only that the driver polls `nextUri`. This question still waits for
-    Ken.
+    says only that the driver polls `nextUri`. A maintainer confirmed this choice on
+    2026-10-07 (D178 item 15).
 13. D175 gives `WithParameter` no meaning, because the servers take no body of
     keys. The driver sets a property of the session with it, as the keys
     `session.<name>` of the DSN do. `WithDatabase` sets the catalog, and
@@ -1063,7 +1063,7 @@ one says:
 17. The default `source` of a statement is `dbimp`, and the default time zone
     is the one of the server. D175 item 15 decides this.
 18. A `ROW` value is a `[]any` in the order of its fields, so a caller cannot
-    read the field names from the value (D135 and D137). Ken decided on
+    read the field names from the value (D135 and D137). A maintainer decided on
     2026-10-07 to do nothing now, and to remove the `Row` type that held a
     row argument. The names are in the type name of the column, such as
     `row(a integer, b varchar)`, from `ColumnTypeDatabaseTypeName`. If a
@@ -1075,7 +1075,7 @@ one says:
     - Add a named scan type, as the official client does with its `Row`
       struct. A caller who wants the names scans into it. It breaks the rule
       of one Go type for each kind (D135 and D137), so it needs a decision
-      from Ken first.
+      from a maintainer first.
     A row argument has no type either. A `[]any` is an `ARRAY`, so a caller
     who needs to send a `ROW` writes `CAST(JSON_PARSE(?) AS row(...))` and
     passes JSON text.

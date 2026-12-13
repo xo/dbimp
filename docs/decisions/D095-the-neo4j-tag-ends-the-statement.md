@@ -2,7 +2,7 @@
 
 Status: Amends D67.
 
-Ken accepted this on 2026-09-29, after the tests of `usql` against `v0.4.0`.
+A maintainer accepted this on 2026-09-29, after the tests of `usql` against `v0.4.0`.
 With `cancel=tag`, D67 put the comment `/* dbimp:<id> */ ` at the start of
 each statement. That moved each position of an error by the length of the
 comment, and the message of the error showed the comment. A caller could

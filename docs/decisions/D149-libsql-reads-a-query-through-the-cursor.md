@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-10-01, at step 9 of the libSQL driver. This is item
+A maintainer decided this on 2026-10-01, at step 9 of the libSQL driver. This is item
 8 of step 9 of [DRIVER.md](../DRIVER.md) for libSQL.
 
 - `QueryContext` sends the statement to `/v3/cursor`, which streams each row

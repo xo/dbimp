@@ -60,8 +60,8 @@ are these:
 - `dburl` has the provisional scheme `rqlite`, with the alias `rq` and the
   default port 4001, the HTTP port. It passes the path and the query through
   (dburl D36, released in dburl `v0.36.0` as dburl D38, read on
-  2026-09-29). Nothing of it is settled until step 9 decides the name and
-  the URL.
+  2026-09-29). D141 settles the name and the URL of
+  the driver.
 - `usql` has no driver for rqlite. Its backlog lists
   `github.com/rqlite/gorqlite/stdlib` at `v0.0.0-20260504155303` as a driver
   that it can add. So a driver here is new to `usql` (D24).
@@ -145,8 +145,10 @@ These facts come from the sources, and are not measured:
 
 ## The DSN
 
-- Step 9 decides the URL (D27 and D35). No endpoint names a database (the
-  API document), so the path has no meaning yet.
+- D141 settles the URL of the driver: `rqlite://user:password@host:port`,
+  with no path, because no endpoint names a database (the API document). The
+  port is 4001 without one. The keys are `tls`, `level` and `freshness`, and
+  the driver refuses every other key.
 - gorqlite takes `http[s]://[user[:password]@]host[:port]/[?key=value]`,
   with the keys `level`, `disableClusterDiscovery` and `timeout`. An empty
   host is `localhost:4001` (gorqlite `conn.go`). Its scheme is `http` or
@@ -218,7 +220,7 @@ These facts come from the server source, and are not measured:
 
 The column Kind names the kind of each type in [TYPES.md](TYPES.md), which
 maps every kind onto its Go type (D135 and D137). Step 8a wrote this table,
-Ken reviewed it on 2026-09-30 (D140), and step 10 will write it from the
+a maintainer reviewed it on 2026-09-30 (D140), and step 10 will write it from the
 code.
 
 <!-- dbimp:types -->
@@ -692,7 +694,7 @@ Step 8a asked both models on 2026-09-30 to review the mapping of the types:
   DeepSeek said that this softens D135, and that an error makes
   ordinary SQLite data unreadable.
 - Both proposed a kind of its own, `dynamic`, for `ANY` and for the type
-  `""` of an expression. Ken did not take it: `ANY` is not a supported type,
+  `""` of an expression. A maintainer did not take it: `ANY` is not a supported type,
   and each value of such a column reads by its JSON form (D140).
 - Both agreed that the driver reports a value that the server damaged as the
   server sends it, and that this document says so. DeepSeek added that the
@@ -700,21 +702,22 @@ Step 8a asked both models on 2026-09-30 to review the mapping of the types:
 - Both disagreed with a `time.Time` for all three types of time. Each said
   that the `Z` of a `DATETIME` is made up by the server, so a `DATE` is a
   `dbimp.Date`, a `DATETIME` a `dbimp.LocalDateTime`, and a `TIMESTAMP` a
-  `time.Time`. Ken took their view (D140).
+  `time.Time`. A maintainer took their view (D140).
 - Both disagreed that `UUID` is a number. Gemini said that a declared type
   that no rule names is `dynamic`, and DeepSeek said that it is a string.
   DeepSeek also said that `NUMERIC` and `DECIMAL` are `float64`. SQLite
   gives such a type the affinity `NUMERIC`, which stores 12 as an integer,
   and text that is not a number as text (recorded: "every type with the
   storage class"). So the table keeps `number`, and the fallback keeps the
-  text of a `UUID` as a `string`. Ken kept `number` (D140).
+  text of a `UUID` as a `string`. A maintainer kept `number` (D140).
 
 ## Open questions
 
-- None of step 9. Ken decided D140 to D146 on 2026-09-30.
+- None of step 9. A maintainer decided D140 to D146 on 2026-09-30.
 - rqlite has no namespace. The recordings name each table with the prefix
-  `dbimp_`. How an integration test keeps its tables apart is a question of
-  step 14.
+  `dbimp_`. Answered: each run of the integration tests names its tables with
+  the prefix `dbimp_it_`, a suffix of the run and a letter for each test
+  (`rqlite/integration_test.go`).
 
 ## Compared with Couchbase
 
