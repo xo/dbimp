@@ -1,0 +1,1394 @@
+{
+  "driver": "cosmos",
+  "auth": "cosmos",
+  "header": {
+    "administrator": {
+      "Accept": [
+        "application/json"
+      ]
+    }
+  },
+  "requests": [
+    {
+      "item": 1,
+      "name": "setup: drop the database",
+      "method": "DELETE",
+      "path": "/dbs/dbimp_wr",
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "setup: create the database",
+      "method": "POST",
+      "path": "/dbs",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "dbimp_wr"
+      },
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "setup: create the container w",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "w",
+        "partitionKey": {
+          "paths": [
+            "/pk"
+          ],
+          "kind": "Hash"
+        }
+      },
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "setup: create the container nest",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "nest",
+        "partitionKey": {
+          "paths": [
+            "/a/b"
+          ],
+          "kind": "Hash"
+        }
+      },
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "setup: create the container hier",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "hier",
+        "partitionKey": {
+          "paths": [
+            "/tenant",
+            "/user"
+          ],
+          "kind": "MultiHash",
+          "version": 2
+        }
+      },
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "the container w",
+      "method": "GET",
+      "path": "/dbs/dbimp_wr/colls/w"
+    },
+    {
+      "item": 1,
+      "name": "the container nest",
+      "method": "GET",
+      "path": "/dbs/dbimp_wr/colls/nest"
+    },
+    {
+      "item": 1,
+      "name": "the container hier",
+      "method": "GET",
+      "path": "/dbs/dbimp_wr/colls/hier"
+    },
+    {
+      "item": 1,
+      "name": "the container that does not exist",
+      "method": "GET",
+      "path": "/dbs/dbimp_wr/colls/nope"
+    },
+    {
+      "item": 1,
+      "name": "an insert of a document",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "d1",
+        "pk": "a",
+        "n": 1,
+        "s": "q"
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert of the same id again",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "d1",
+        "pk": "a",
+        "n": 2
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert of the same id in another partition",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"b\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "d1",
+        "pk": "b",
+        "n": 3
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert with no id",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "pk": "a",
+        "n": 1
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert with an id that is a number",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": 5,
+        "pk": "a"
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert with an empty id",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "",
+        "pk": "a"
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert with an id that holds a slash",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "a/b",
+        "pk": "a"
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert with the wrong key in the header",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"zzz\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "d2",
+        "pk": "a"
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert with a header of two keys",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\", \"b\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "d2",
+        "pk": "a"
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert with a number key",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[5]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "k5",
+        "pk": 5
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert with a bool key",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[true]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "kt",
+        "pk": true
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert with a null key",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[null]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "kn",
+        "pk": null
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert with no key attribute and a null header",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[null]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "kz"
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert with an id that has a space",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "a b",
+        "pk": "a",
+        "n": 1
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert with an id that has a letter outside ASCII",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "\u00e9t\u00e9",
+        "pk": "a",
+        "n": 1
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert with numbers as they are written",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "big",
+        "pk": "a",
+        "n": 12345678901234567890,
+        "f": 1.5,
+        "o": {
+          "w": [
+            1,
+            {
+              "y": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert of two rows, the first",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "m1",
+        "pk": "a",
+        "n": 1
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert of two rows, the second",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "m2",
+        "pk": "a",
+        "n": 2
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert into the container with a nested key",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/nest/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"k\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "n1",
+        "a": {
+          "b": "k"
+        }
+      }
+    },
+    {
+      "item": 1,
+      "name": "a patch of a document",
+      "method": "PATCH",
+      "path": "/dbs/dbimp_wr/colls/w/docs/d1",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "operations": [
+          {
+            "op": "set",
+            "path": "/n",
+            "value": 7
+          },
+          {
+            "op": "set",
+            "path": "/s",
+            "value": null
+          },
+          {
+            "op": "set",
+            "path": "/obj",
+            "value": {
+              "q": [
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "op": "set",
+            "path": "/new",
+            "value": "v"
+          }
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "the document after the patch",
+      "method": "GET",
+      "path": "/dbs/dbimp_wr/colls/w/docs/d1",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a patch with a name that holds a slash and a tilde",
+      "method": "PATCH",
+      "path": "/dbs/dbimp_wr/colls/w/docs/d1",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "operations": [
+          {
+            "op": "set",
+            "path": "/a~1b~0c",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "the document after the patch of the odd name",
+      "method": "GET",
+      "path": "/dbs/dbimp_wr/colls/w/docs/d1",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a patch of the id",
+      "method": "PATCH",
+      "path": "/dbs/dbimp_wr/colls/w/docs/d1",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "operations": [
+          {
+            "op": "set",
+            "path": "/id",
+            "value": "d9"
+          }
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a patch of the partition key attribute",
+      "method": "PATCH",
+      "path": "/dbs/dbimp_wr/colls/w/docs/d1",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "operations": [
+          {
+            "op": "set",
+            "path": "/pk",
+            "value": "c"
+          }
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a patch of a document that does not exist",
+      "method": "PATCH",
+      "path": "/dbs/dbimp_wr/colls/w/docs/nope",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "operations": [
+          {
+            "op": "set",
+            "path": "/n",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a patch with the wrong partition key",
+      "method": "PATCH",
+      "path": "/dbs/dbimp_wr/colls/w/docs/d1",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"zzz\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "operations": [
+          {
+            "op": "set",
+            "path": "/n",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a patch with no partition key header",
+      "method": "PATCH",
+      "path": "/dbs/dbimp_wr/colls/w/docs/d1",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "operations": [
+          {
+            "op": "set",
+            "path": "/n",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a patch of 10 operations",
+      "method": "PATCH",
+      "path": "/dbs/dbimp_wr/colls/w/docs/m1",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "operations": [
+          {
+            "op": "set",
+            "path": "/c0",
+            "value": 0
+          },
+          {
+            "op": "set",
+            "path": "/c1",
+            "value": 1
+          },
+          {
+            "op": "set",
+            "path": "/c2",
+            "value": 2
+          },
+          {
+            "op": "set",
+            "path": "/c3",
+            "value": 3
+          },
+          {
+            "op": "set",
+            "path": "/c4",
+            "value": 4
+          },
+          {
+            "op": "set",
+            "path": "/c5",
+            "value": 5
+          },
+          {
+            "op": "set",
+            "path": "/c6",
+            "value": 6
+          },
+          {
+            "op": "set",
+            "path": "/c7",
+            "value": 7
+          },
+          {
+            "op": "set",
+            "path": "/c8",
+            "value": 8
+          },
+          {
+            "op": "set",
+            "path": "/c9",
+            "value": 9
+          }
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a patch of 11 operations",
+      "method": "PATCH",
+      "path": "/dbs/dbimp_wr/colls/w/docs/m2",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "operations": [
+          {
+            "op": "set",
+            "path": "/c0",
+            "value": 0
+          },
+          {
+            "op": "set",
+            "path": "/c1",
+            "value": 1
+          },
+          {
+            "op": "set",
+            "path": "/c2",
+            "value": 2
+          },
+          {
+            "op": "set",
+            "path": "/c3",
+            "value": 3
+          },
+          {
+            "op": "set",
+            "path": "/c4",
+            "value": 4
+          },
+          {
+            "op": "set",
+            "path": "/c5",
+            "value": 5
+          },
+          {
+            "op": "set",
+            "path": "/c6",
+            "value": 6
+          },
+          {
+            "op": "set",
+            "path": "/c7",
+            "value": 7
+          },
+          {
+            "op": "set",
+            "path": "/c8",
+            "value": 8
+          },
+          {
+            "op": "set",
+            "path": "/c9",
+            "value": 9
+          },
+          {
+            "op": "set",
+            "path": "/c10",
+            "value": 10
+          }
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a patch of a document with an id that has a space",
+      "method": "PATCH",
+      "path": "/dbs/dbimp_wr/colls/w/docs/a b",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "operations": [
+          {
+            "op": "set",
+            "path": "/n",
+            "value": 2
+          }
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a patch with a number for the key",
+      "method": "PATCH",
+      "path": "/dbs/dbimp_wr/colls/w/docs/k5",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[5]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "operations": [
+          {
+            "op": "set",
+            "path": "/v",
+            "value": "five"
+          }
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a patch of a document on a nested key",
+      "method": "PATCH",
+      "path": "/dbs/dbimp_wr/colls/nest/docs/n1",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"k\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "operations": [
+          {
+            "op": "set",
+            "path": "/v",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert for a replace of many columns",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "r1",
+        "pk": "a",
+        "n": 1,
+        "keep": "k"
+      }
+    },
+    {
+      "item": 1,
+      "name": "a read for a replace of many columns",
+      "method": "GET",
+      "path": "/dbs/dbimp_wr/colls/w/docs/r1",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ]
+      },
+      "capture": {
+        "r1": "header:ETag"
+      }
+    },
+    {
+      "item": 1,
+      "name": "a replace of r1",
+      "method": "PUT",
+      "path": "/dbs/dbimp_wr/colls/w/docs/r1",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ],
+        "If-Match": [
+          "{{r1}}"
+        ]
+      },
+      "body": {
+        "id": "r1",
+        "pk": "a",
+        "n": 100,
+        "keep": "k",
+        "c1": 1,
+        "c2": 2,
+        "c3": 3,
+        "c4": 4,
+        "c5": 5,
+        "c6": 6,
+        "c7": 7,
+        "c8": 8,
+        "c9": 9,
+        "c10": 10
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert for a replace of a name with a slash",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "r2",
+        "pk": "a"
+      }
+    },
+    {
+      "item": 1,
+      "name": "a read for a replace of a name with a slash",
+      "method": "GET",
+      "path": "/dbs/dbimp_wr/colls/w/docs/r2",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ]
+      },
+      "capture": {
+        "r2": "header:ETag"
+      }
+    },
+    {
+      "item": 1,
+      "name": "a replace of r2",
+      "method": "PUT",
+      "path": "/dbs/dbimp_wr/colls/w/docs/r2",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ],
+        "If-Match": [
+          "{{r2}}"
+        ]
+      },
+      "body": {
+        "id": "r2",
+        "pk": "a",
+        "k/v": 1
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert for a replace that loses the race",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/w/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "r3",
+        "pk": "a",
+        "n": 1
+      }
+    },
+    {
+      "item": 1,
+      "name": "a read for a replace that loses the race",
+      "method": "GET",
+      "path": "/dbs/dbimp_wr/colls/w/docs/r3",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ]
+      },
+      "capture": {
+        "r3": "header:ETag"
+      }
+    },
+    {
+      "item": 1,
+      "name": "a write between the read and the replace",
+      "method": "PATCH",
+      "path": "/dbs/dbimp_wr/colls/w/docs/r3",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "operations": [
+          {
+            "op": "set",
+            "path": "/n",
+            "value": 2
+          }
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a replace of r3",
+      "method": "PUT",
+      "path": "/dbs/dbimp_wr/colls/w/docs/r3",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ],
+        "If-Match": [
+          "{{r3}}"
+        ]
+      },
+      "body": {
+        "id": "r3",
+        "pk": "a",
+        "n": 5,
+        "k/v": 1
+      }
+    },
+    {
+      "item": 1,
+      "name": "a read of a document that does not exist",
+      "method": "GET",
+      "path": "/dbs/dbimp_wr/colls/w/docs/nope",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a patch of a name with a space",
+      "method": "PATCH",
+      "path": "/dbs/dbimp_wr/colls/w/docs/d1",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "operations": [
+          {
+            "op": "set",
+            "path": "/a b",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a read of a document for a replace",
+      "method": "GET",
+      "path": "/dbs/dbimp_wr/colls/w/docs/m2",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ]
+      },
+      "capture": {
+        "etag": "header:ETag"
+      }
+    },
+    {
+      "item": 1,
+      "name": "a replace with the etag of the read",
+      "method": "PUT",
+      "path": "/dbs/dbimp_wr/colls/w/docs/m2",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ],
+        "If-Match": [
+          "{{etag}}"
+        ]
+      },
+      "body": {
+        "id": "m2",
+        "pk": "a",
+        "n": 20,
+        "added": true
+      }
+    },
+    {
+      "item": 1,
+      "name": "a replace with the etag of the read again",
+      "method": "PUT",
+      "path": "/dbs/dbimp_wr/colls/w/docs/m2",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ],
+        "If-Match": [
+          "{{etag}}"
+        ]
+      },
+      "body": {
+        "id": "m2",
+        "pk": "a",
+        "n": 21
+      }
+    },
+    {
+      "item": 1,
+      "name": "a replace of a document that does not exist",
+      "method": "PUT",
+      "path": "/dbs/dbimp_wr/colls/w/docs/nope",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "nope",
+        "pk": "a"
+      }
+    },
+    {
+      "item": 1,
+      "name": "a delete of a document",
+      "method": "DELETE",
+      "path": "/dbs/dbimp_wr/colls/w/docs/m1",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a delete of the same document again",
+      "method": "DELETE",
+      "path": "/dbs/dbimp_wr/colls/w/docs/m1",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a delete with the wrong partition key",
+      "method": "DELETE",
+      "path": "/dbs/dbimp_wr/colls/w/docs/m2",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"zzz\"]"
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a delete with no partition key header",
+      "method": "DELETE",
+      "path": "/dbs/dbimp_wr/colls/w/docs/m2"
+    },
+    {
+      "item": 1,
+      "name": "a delete of an id that has a space",
+      "method": "DELETE",
+      "path": "/dbs/dbimp_wr/colls/w/docs/a b",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a delete of an id that has a letter outside ASCII",
+      "method": "DELETE",
+      "path": "/dbs/dbimp_wr/colls/w/docs/\u00e9t\u00e9",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a delete with a null key",
+      "method": "DELETE",
+      "path": "/dbs/dbimp_wr/colls/w/docs/kn",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[null]"
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a delete of a document on a nested key",
+      "method": "DELETE",
+      "path": "/dbs/dbimp_wr/colls/nest/docs/n1",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"k\"]"
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a delete of the document of another partition",
+      "method": "DELETE",
+      "path": "/dbs/dbimp_wr/colls/w/docs/d1",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"b\"]"
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a delete in a container that does not exist",
+      "method": "DELETE",
+      "path": "/dbs/dbimp_wr/colls/nope/docs/z",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a patch in a container that does not exist",
+      "method": "PATCH",
+      "path": "/dbs/dbimp_wr/colls/nope/docs/z",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "operations": [
+          {
+            "op": "set",
+            "path": "/n",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert in a container that does not exist",
+      "method": "POST",
+      "path": "/dbs/dbimp_wr/colls/nope/docs",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "z",
+        "pk": "a"
+      }
+    },
+    {
+      "item": 1,
+      "name": "a replace in a container that does not exist",
+      "method": "PUT",
+      "path": "/dbs/dbimp_wr/colls/nope/docs/z",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ],
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "id": "z",
+        "pk": "a"
+      }
+    },
+    {
+      "item": 1,
+      "name": "a delete in a database that does not exist",
+      "method": "DELETE",
+      "path": "/dbs/nodb/colls/w/docs/z",
+      "header": {
+        "X-Ms-Documentdb-Partitionkey": [
+          "[\"a\"]"
+        ]
+      }
+    },
+    {
+      "item": 1,
+      "name": "a read of the container in a database that does not exist",
+      "method": "GET",
+      "path": "/dbs/nodb/colls/w"
+    },
+    {
+      "item": 1,
+      "name": "teardown: drop the database",
+      "method": "DELETE",
+      "path": "/dbs/dbimp_wr",
+      "phase": "teardown"
+    }
+  ]
+}

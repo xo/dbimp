@@ -79,19 +79,6 @@ func (c *conn) QueryContext(ctx context.Context, statement string, args []driver
 	return r, nil
 }
 
-// ExecContext satisfies driver.ExecerContext. The driver reads only. The SQL
-// of Cosmos DB has no statement that writes, and a write is a request on a
-// document, which needs a language of its own that W40 records (D190), so
-// Exec fails with dbimp.ErrNotSupported.
-func (c *conn) ExecContext(context.Context, string, []driver.NamedValue) (driver.Result, error) {
-	return nil, errReadOnly()
-}
-
-// errReadOnly returns the error of a statement that writes.
-func errReadOnly() error {
-	return fmt.Errorf("running a statement with Exec: the driver reads only, and Cosmos DB has no SQL that writes (D190): %w", dbimp.ErrNotSupported)
-}
-
 // PrepareContext satisfies driver.ConnPrepareContext. The statement is sent
 // when it runs, with its arguments.
 func (c *conn) PrepareContext(_ context.Context, statement string) (driver.Stmt, error) {
@@ -109,10 +96,11 @@ func (c *conn) Begin() (driver.Tx, error) {
 }
 
 // BeginTx satisfies driver.ConnBeginTx. A batch of Cosmos DB is atomic inside
-// one request only, and it needs a language that writes, so the driver has no
-// transaction (D20 and D190).
+// one request only, and a transaction spans many statements, so the driver has
+// no transaction, and each statement that writes is its own request (D20, D190
+// and D242).
 func (c *conn) BeginTx(context.Context, driver.TxOptions) (driver.Tx, error) {
-	return nil, fmt.Errorf("beginning a transaction: a batch of Cosmos DB is atomic only inside one request, and the driver reads only: %w", dbimp.ErrNotSupported)
+	return nil, fmt.Errorf("beginning a transaction: a batch of Cosmos DB is atomic only inside one request, so each statement that writes runs alone: %w", dbimp.ErrNotSupported)
 }
 
 // Close satisfies driver.Conn. A connection holds nothing to close on the
@@ -155,15 +143,15 @@ func (s *stmt) Close() error  { return nil }
 func (s *stmt) NumInput() int { return -1 }
 
 func (s *stmt) Exec([]driver.Value) (driver.Result, error) {
-	return nil, errReadOnly()
+	return nil, fmt.Errorf("running a statement without a context: %w", dbimp.ErrNotSupported)
 }
 
 func (s *stmt) Query([]driver.Value) (driver.Rows, error) {
 	return nil, fmt.Errorf("running a statement without a context: %w", dbimp.ErrNotSupported)
 }
 
-func (s *stmt) ExecContext(context.Context, []driver.NamedValue) (driver.Result, error) {
-	return nil, errReadOnly()
+func (s *stmt) ExecContext(ctx context.Context, args []driver.NamedValue) (driver.Result, error) {
+	return s.c.ExecContext(ctx, s.query, args)
 }
 
 func (s *stmt) QueryContext(ctx context.Context, args []driver.NamedValue) (driver.Rows, error) {

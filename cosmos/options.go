@@ -55,9 +55,9 @@ func WithTimeout(d time.Duration) Option {
 	return func(o *options) { o.timeout = d }
 }
 
-// WithReadonly asks that the statement write nothing. The driver reads only
-// (D190), so WithReadonly(true) holds for every statement and changes
-// nothing.
+// WithReadonly asks that the statement write nothing. A query writes nothing,
+// so WithReadonly(true) changes nothing for it, and Exec of an INSERT, an
+// UPDATE or a DELETE fails with dbimp.ErrInvalidValue (D242).
 func WithReadonly(readonly bool) Option {
 	return func(o *options) { o.readonly = readonly }
 }

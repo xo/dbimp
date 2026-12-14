@@ -75,9 +75,11 @@ which is which.
   partition query). The language has no `INSERT`, `UPDATE` or `DELETE`, and
   both servers answer each with HTTP 400 (recorded: "a statement of INSERT", "a
   statement of UPDATE", "a statement of DELETE"). A write is a REST request on a
-  document. Decided, D190: the driver reads only, and `Exec` returns the error of
-  D20 for a statement that writes. W40 records the need for a small parser for
-  `INSERT`, `UPDATE` and `DELETE`.
+  document. Decided, D190: the driver sends a query as it is. D190 first decided
+  that the driver reads only. W40 then gave the driver a small parser for `INSERT`,
+  `UPDATE` and `DELETE` (D242, proposed). `Exec` turns those three statements into
+  requests on a document, and it fails with `dbimp.ErrNotSupported` for every other
+  statement. See Writes.
 - Whether it can be a driver: yes, and no condition of "When it cannot be a
   driver" holds. The columns are not known before the first row, but D18
   supplies them (see Responses). A result is a list that arrives in pages by the
@@ -99,7 +101,8 @@ which is which.
   statements, one flat set of rows for each, through `QueryContext`, as a `SELECT`
   against a reserved name such as `"$containers"`. They are for `dbmeta`, which
   needs the partition key, the policies and the throughput of a container. See
-  Catalog statements. The driver still writes nothing (D190 items 2 and 14).
+  Catalog statements. Only `Exec` writes, and only for `INSERT`, `UPDATE` and
+  `DELETE` (D242).
 - What the emulator did that the hosted account does not, and the reverse:
   - Signature. The emulator did not look at it. A request with no signature
     answered HTTP 200 (emulator, "a request that the recorder sends with no
@@ -800,9 +803,10 @@ D190 item 12 says that the other proposals of step 9 stand as this document writ
 - A batch gives no `BEGIN`, no read inside a transaction and no `COMMIT`. A
   transaction that spans calls does not exist. The real service has the same
   shape (not measured, source: models, see Second opinions).
-- What the driver does (D20 and D190). `BeginTx` returns an error that wraps
-  `dbimp.ErrNotSupported`, because a batch is atomic only inside one request and
-  needs a language that writes (W40).
+- What the driver does (D20, D190 and D242). `BeginTx` returns an error that wraps
+  `dbimp.ErrNotSupported`, because a batch is atomic only inside one request and a
+  transaction spans many statements. Each statement that writes is one request or
+  more, and a write never runs inside a transaction.
 - No other kind of transaction was measured. A stored procedure runs inside one
   partition on the real service (not measured, source: Microsoft). The hosted
   account ran a stored procedure that only returns `1` (recorded: "a call of the
@@ -1006,6 +1010,80 @@ The match is false for:
   credential, and no recording of it is a missing privilege.
 - Every other status, such as 400, 404 and 429.
 
+## Writes
+
+Decided on 2026-12-14: the language is SQL (W40). The design below is D242, which is
+proposed, so a maintainer must confirm it. It was measured on the emulator
+`cosmos-EN20261123`, and the exchanges are in `testdata/cosmos-write/`, with the script
+`requests.json` that recorded them. The hosted account was not measured for it. The
+recorder replaces the user name `x` in a body, so the script uses no `x` in a value.
+
+- The parser is `dbimp.ParseWrite` in the root package (`write.go`), and it knows
+  nothing about Cosmos DB. `conn.ExecContext` calls `dbimp.IsWrite`, then `ParseWrite`,
+  then maps the `dbimp.Write` to requests (`cosmos/write.go`). D242 holds the grammar.
+- The table of the statement is the container, and a name before a dot is the
+  database. The key goes in the header `X-Ms-Documentdb-Partitionkey`, from an option
+  or the DSN first, and then from the statement. The driver reads the container for the
+  path of the key (recorded: "the container w", "the container nest", "the container
+  hier") only when no option names the key.
+- `INSERT` creates a document with `POST .../docs` and answers HTTP 201. An id that
+  exists is HTTP 409 (recorded: "an insert of the same id again"). The same id in
+  another partition is a second document (recorded: "an insert of the same id in
+  another partition"). The wrong key in the header is HTTP 400 with the substatus 1001
+  (recorded: "an insert with the wrong key in the header"). A document with no `id` is
+  HTTP 400 (recorded: "an insert with no id"), so the driver also checks it.
+- The emulator took an id that is a number, an empty id and an id with a slash
+  (recorded: "an insert with an id that is a number", "an insert with an empty id", "an
+  insert with an id that holds a slash"). The hosted service refuses ids with `/ \ ? #` (not
+  measured, source: Microsoft), so the driver refuses an id that is not a string that is
+  not empty and has none of them.
+- The key can be a string, a number, a bool or null (recorded: "an insert with a number
+  key", "an insert with a bool key", "an insert with a null key"). A header of two keys for
+  a container with one path is HTTP 400 with the substatus 1001 (recorded: "an insert
+  with a header of two keys").
+- `UPDATE` is `PATCH .../docs/<id>` with `set` operations (recorded: "a patch of a
+  document"). A `set` on a column that the document lacks adds it, and a `null` value is
+  stored as null. A patch of 10 operations works, and a patch of 11 is HTTP 400 with the
+  text "The number of patch operations cannot exceed '10'." (recorded: "a patch of 10
+  operations", "a patch of 11 operations"). A patch of `/pk` is HTTP 400 "The partition key
+  value of an item is immutable." (recorded: "a patch of the partition key attribute").
+  A patch of `/id` is HTTP 404 on the emulator (recorded: "a patch of the id").
+- The emulator reads the patch path `/a~1b~0c` as the name `a~1b~0c`, so it does not
+  decode the escapes of a JSON pointer (recorded: "the document after the patch of the
+  odd name"). The hosted service can differ, so a column with `/` or `~` goes through a
+  replace, which has no such path.
+- A replace is a read and `PUT .../docs/<id>` with `If-Match` set to the etag of the read.
+  It answers HTTP 200 (recorded: "a replace of r1", "a replace of r2"). A replace with an etag that
+  is no longer the etag of the document is HTTP 412 with "E-tag mismatch detected" (recorded: "a
+  replace of r3", after "a write between the read and the replace").
+- `DELETE` is `DELETE .../docs/<id>` and answers HTTP 204. A second delete of the same
+  document, and a delete with another partition key, are HTTP 404 with the text "Resource
+  Not Found" and no substatus (recorded: "a delete of the same document again", "a delete with
+  the wrong partition key"). A delete with no key header is HTTP 400 "Partition key is
+  required for this operation" (recorded: "a delete with no partition key header").
+- A missing document and a missing container are both HTTP 404 on the hosted service
+  (recorded: the hosted exchanges for a delete of a missing document and a create in a
+  missing container). The emulator marks a missing container or database with the
+  substatus 1003 and the text "Database/Collection ... does not exist" (recorded: "a
+  delete in a container that does not exist", "a patch in a container that does not exist",
+  "a delete in a database that does not exist"). The driver reads the container after a
+  404, and a missing container is an error and a missing document is zero rows.
+- An id with a space and an id with a letter outside ASCII work for a create, a patch and a
+  delete (recorded: "an insert with an id that has a space", "a patch of a document with an id
+  that has a space", "a delete of an id that has a letter outside ASCII"). The driver escapes the
+  id in the path with `url.PathEscape`, and signs the path without the escapes, as the rest of the
+  driver does. The emulator checks no signature, so the hosted service is not measured for this.
+- A number that is too large for `int64` is stored with all its digits (recorded: "an insert
+  with numbers as they are written"), and the emulator answers a query for it with a double
+  such as `1.2345678901234567e+19`.
+- `LastInsertId` fails with `dbimp.ErrNotSupported`. `RowsAffected` is 1 for each document that
+  the statement wrote, 0 for an `UPDATE` or a `DELETE` of a document that does not exist.
+- A write is not in a transaction. The rows of one `INSERT` are separate requests, and the
+  first failure stops the statement and says how many rows stay written.
+- Not measured: the hosted account for these requests, a write that fires a trigger, a
+  patch of a name with a slash on the hosted service, a `PATCH` with the conditional
+  `filter`, and a batch of the rows of an `INSERT`.
+
 ## Principals
 
 - The recordings are of the master key of the account, on both servers (recorded in
@@ -1064,9 +1142,9 @@ The match is false for:
 | `driver.Validator` | no | A connection holds nothing on the server, so it is always valid. |
 | `driver.NamedValueChecker` | yes | It keeps an Option, a decimal, a list and a map, which the driver binds as JSON values (D190). |
 | `driver.QueryerContext` | yes | The server binds each argument by its name (D190). |
-| `driver.ExecerContext` | yes | Exec fails with dbimp.ErrNotSupported for every statement, because the driver reads only (D190). |
+| `driver.ExecerContext` | yes | Exec runs INSERT, UPDATE and DELETE as requests on a document, and fails with dbimp.ErrNotSupported for every other statement (D190 and D242). |
 | `driver.ConnPrepareContext` | yes | A prepared statement runs as its text, with its arguments, each time. |
-| `driver.ConnBeginTx` | yes | BeginTx fails with dbimp.ErrNotSupported, because a batch is atomic only inside one request and needs a write language (D190). |
+| `driver.ConnBeginTx` | yes | BeginTx fails with dbimp.ErrNotSupported, because a batch is atomic only inside one request, so each statement that writes runs alone (D190 and D242). |
 | `driver.RowsColumnScanner` | yes | A value is decoded when its document is read, and assigned when it is scanned. |
 | `driver.RowsNextResultSet` | no | A request holds one statement, so an answer has one result. |
 | `driver.RowsColumnTypeScanType` | yes | A column has no type, so the scan type is any (D190). |
@@ -1538,7 +1616,8 @@ query. Each answer is a lead, not a fact. Nothing below was run.
 ## Open questions
 
 A maintainer decided the questions of step 9 in D190 (see the marks "decided, D190"
-above): no merge across partitions, a read only driver (W40), the columns, the
+above): no merge across partitions, a driver that reads (D242 later gave it
+three statements that write), the columns, the
 DSN, the semicolon, the emulator in CI and the mappings of the types. Questions 1
 to 4 below are decided too. Questions 5 to 7 stay open, and each one says why.
 
@@ -1573,7 +1652,7 @@ follows the rules:
    used that conversion. A run that needs no conversion needs `dbmeta` to print the
    DSN of D190, or `dburl` to write it. W36 holds the requests, and no decision
    answers them.
-6. Open. No decision names it, and D109 asks for it. `WithReadonly(true)` runs the statement, because the driver reads only.
+6. Open. No decision names it, and D109 asks for it. `WithReadonly(true)` runs a statement that reads, and it fails a statement that writes with `dbimp.ErrInvalidValue` (D242).
    `WithTimeout` with a positive value fails with `dbimp.ErrNotSupported`,
    because the REST API has no such setting. D109 asks for this.
 7. Open in part. D190 item 17 decided the catalog statements. They take `database`,
@@ -1620,11 +1699,13 @@ tests turn into the DSN:
 
 The account has one principal, the master key, and no ordinary user, so each test
 runs as that key only and the manifest has no ordinary user. The SQL of Cosmos DB
-has no statement that writes, and the driver reads only, so the tests make their
-database, their containers and their documents through the REST API, with
-`cosmos.Raw` from `cosmos/export_test.go`, and read through the driver. A test
-that writes a row for the round trip does it through a wrapper of the connector,
-as the tests of the Druid driver do.
+has no statement that writes, so most tests make their database, their containers
+and their documents through the REST API, with `cosmos.Raw` from
+`cosmos/export_test.go`, and read through the driver. `TestIntegrationWrite` writes
+through the driver itself, with `INSERT`, `UPDATE` and `DELETE` (D242), and reads
+each document back through the REST API. A test that writes a row for the round
+trip does it through a wrapper of the connector, as the tests of the Druid driver
+do.
 
 The tests make one database for the run, whose name is `dbimp_it_` and eight
 characters, with 400 request units a second shared by its containers. Each test
@@ -1645,7 +1726,15 @@ what each one holds:
   service gives and the emulator does not.
 - `TestIntegrationCRUD`: insert, select, update, replace with an etag, upsert,
   patch and delete on three containers, which an index serves, and the refusal of
-  `INSERT`, `UPDATE` and `DELETE` by the driver and by the server.
+  statements that are outside the grammar of the write parser, by the driver and by
+  the server.
+- `TestIntegrationWrite`: `INSERT`, `UPDATE` and `DELETE` through `Exec` on the
+  emulator (D242). It covers values of every type, arguments with SQL in them, keys
+  that are numbers, bools and NULL, ids with a space and a letter outside ASCII, the
+  failure of a row in the middle of an `INSERT`, a patch, a replace for 11 columns
+  and for a name with a slash, a document that does not exist, a container whose
+  key is not `/pk`, a container that does not exist, and a name of a database in the
+  statement.
 - `TestIntegrationSchema`: a database, a container, the partition key, a
   hierarchical key (which the hosted account refuses), a unique key, an indexing
   policy, a composite index, a time to live, the change feed, a stored procedure,
@@ -1705,8 +1794,10 @@ The differences that a caller sees:
 - A query across partitions that has an aggregate, `TOP`, `ORDER BY`,
   `OFFSET LIMIT` or `DISTINCT` fails on the hosted account, and the caller names
   the partition key. The driver plans nothing and merges nothing (D190 item 1).
-- The driver reads only. `Exec` fails, because the SQL has no statement that
-  writes (D190 item 2 and W40).
+- The SQL has no statement that writes, so `Exec` parses `INSERT`, `UPDATE` and
+  `DELETE` with the parser of the root package and sends requests on a document
+  (D242, which is proposed). Every other statement fails with
+  `dbimp.ErrNotSupported`.
 - The columns are the keys of the first document, and a later key that the first
   lacks is an error (D190 item 3). Couchbase names them in the signature.
 - The caller names the database and the container, in the path of the DSN or in
@@ -1723,7 +1814,7 @@ The differences that a caller sees:
 | --- | --- | --- |
 | Size, without tests, on 2026-10-10 | About 1300 lines in 8 files | About 1400 lines in 10 files |
 | `Config` | `QueryContext`, `ScanConsistency`, `Timeout`, `Durability`, `TxTimeout` | `Host`, `Port`, `TLS`, `Insecure`, `Database`, `Container`, `User`, `Key`, `PageSize` and `PartitionKey`. The DSN has the keys `tls`, `insecure`, `pagesize` and `partitionkey` (D190) |
-| Options for one statement | Six `With` options for one statement, through `WithOptions` or an argument, and two for `BeginTx`, through `WithOptions` only (D40, D46 and D109). `WithParameter` sets any key of the body | `WithTimeout`, `WithReadonly`, `WithParameter`, `WithDatabase`, `WithContainer`, `WithPartitionKey` and `WithPageSize`, through `WithOptions` or an argument (D109). `WithTimeout` with a positive value fails with `dbimp.ErrNotSupported`. `WithReadonly(true)` runs the statement, because the driver reads only |
+| Options for one statement | Six `With` options for one statement, through `WithOptions` or an argument, and two for `BeginTx`, through `WithOptions` only (D40, D46 and D109). `WithParameter` sets any key of the body | `WithTimeout`, `WithReadonly`, `WithParameter`, `WithDatabase`, `WithContainer`, `WithPartitionKey` and `WithPageSize`, through `WithOptions` or an argument (D109). `WithTimeout` with a positive value fails with `dbimp.ErrNotSupported`. `WithReadonly(true)` runs a query, and it fails a statement that writes with `dbimp.ErrInvalidValue` (D242) |
 | Arguments | Sent to the server as `args` and `$name` | Named arguments only, sent as the list `parameters`. A `[]byte` is base64 text, a `time.Time` is RFC 3339 text, and an `*apd.Decimal` is a JSON number (`cosmos/params.go`) |
 | Rows | `dbimp.ObjectRows` from the root package, after the driver reads the signature | `dbimp.ContinueObjectRows` for each page, after the driver reads the kind of the first document, and a reader of its own for the pages and for rows that are not objects (`cosmos/rows.go`) |
 | Types of the columns | `ColumnTypeDatabaseTypeName` and `ColumnTypeScanType` from the signature, and `ColumnTypeNullable` | An empty name, the scan type `any` and nullable for every column, because a column has no type |

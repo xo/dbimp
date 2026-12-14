@@ -330,35 +330,8 @@ func TestAStatementWithAComment(t *testing.T) {
 	})
 }
 
-// TestExecReadsOnly holds D190: Exec fails with dbimp.ErrNotSupported for
-// every statement, and sends nothing.
-func TestExecReadsOnly(t *testing.T) {
-	t.Parallel()
-	// The server is not started, so a request would fail with another error.
-	db, err := sql.Open(cosmos.Name, "cosmos://x:"+escapedKey+"@127.0.0.1:1/db/c?tls=false")
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer db.Close()
-	for _, q := range []string{"INSERT INTO c VALUES (1)", "UPDATE c SET c.n = 1", "DELETE FROM c", "SELECT 1"} {
-		if _, err := db.ExecContext(t.Context(), q); !errors.Is(err, dbimp.ErrNotSupported) {
-			t.Errorf("Exec(%q) = %v, want %v", q, err, dbimp.ErrNotSupported)
-		}
-		func() {
-			stmt, err := db.PrepareContext(t.Context(), q)
-			if err != nil {
-				t.Fatal(err)
-			}
-			defer stmt.Close()
-			if _, err := stmt.ExecContext(t.Context()); !errors.Is(err, dbimp.ErrNotSupported) {
-				t.Errorf("Exec of the prepared %q = %v, want %v", q, err, dbimp.ErrNotSupported)
-			}
-		}()
-	}
-}
-
-// TestBeginTx holds D20 and D190: a transaction is an error, and nothing is
-// faked.
+// TestBeginTx holds D20, D190 and D242: a transaction is an error, and nothing
+// is faked.
 func TestBeginTx(t *testing.T) {
 	t.Parallel()
 	db, err := sql.Open(cosmos.Name, "cosmos://x:"+escapedKey+"@127.0.0.1:1/db/c?tls=false")

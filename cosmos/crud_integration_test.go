@@ -199,8 +199,10 @@ func TestIntegrationCRUD(t *testing.T) {
 	})
 
 	t.Run("sql dml", func(t *testing.T) {
-		// The driver reads only, so Exec fails before it sends anything (D190).
-		for _, s := range []string{"INSERT INTO c VALUES (1)", "UPDATE c SET c.n = 1", "DELETE FROM c"} {
+		// Each statement is outside the grammar of the driver (no column list,
+		// no WHERE), so Exec fails before it sends anything (D242). The
+		// statements that are inside it are in TestIntegrationWrite.
+		for _, s := range []string{"INSERT INTO c VALUES (1)", "UPDATE c SET n = 1", "DELETE FROM c"} {
 			if _, err := customers.ExecContext(t.Context(), s); !errors.Is(err, dbimp.ErrNotSupported) {
 				t.Errorf("Exec(%q) = %v, want %v", s, err, dbimp.ErrNotSupported)
 			}

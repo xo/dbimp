@@ -6,9 +6,12 @@
 //
 // A statement is the SQL of Cosmos DB, which the driver sends as a query to
 // the documents of one container. The master key of the account is the
-// password of the DSN, and signs each request. The driver reads only: the
-// SQL of Cosmos DB has no statement that writes, so Exec fails with
-// dbimp.ErrNotSupported (D190).
+// password of the DSN, and signs each request. The SQL of Cosmos DB has no
+// statement that writes, so Query reads and Exec runs three statements that
+// the driver parses itself: INSERT, UPDATE and DELETE of one document, which
+// it sends as the requests of a document (D242). Exec of any other statement
+// fails with dbimp.ErrNotSupported, and so does BeginTx, so each statement
+// that writes runs alone.
 //
 // The columns of a result are the keys of its first row, in the order that
 // they arrive, and a later row that lacks a key has nil for it. A later row
