@@ -1,6 +1,6 @@
 # D190. The Cosmos DB driver
 
-Status: Decided.
+Status: Decided. Amended by D242.
 
 These are the answers of a maintainer to the step 9 questions of
 [COSMOS.md](../COSMOS.md) (W36). He decided them on 2026-10-10.

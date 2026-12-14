@@ -269,6 +269,24 @@ linters:
       - path: libsql/
         linters:
           - tagliatelle
+      # The arrow package reads the integers of a binary format. A length or
+      # an offset that it reads is checked against the buffer before use, and
+      # a signed value of the format is the two's complement of its unsigned
+      # bytes, so the conversion is the point. The accessors of a Flatbuffers
+      # table take the same arguments in every form, where a caller happens
+      # to pass the same value. The tests build streams with the same
+      # conversions, and read their own source files.
+      - path: (arrow/|databend/arrow\.go)
+        linters:
+          - gosec
+        text: G115|G304
+      - path: arrow/flatbuffer\.go
+        linters:
+          - unparam
+      - path: arrow/.*_test\.go
+        linters:
+          - ireturn
+          - testpackage
       # The tags of the Databend driver are the names that the server sends,
       # such as final_uri and has_result_set, which the driver cannot rename.
       - path: databend/

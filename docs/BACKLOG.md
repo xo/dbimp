@@ -60,7 +60,7 @@ from a maintainer on 2026-10-11 (D200). W47 and W48 came from a maintainer on 20
 and W50 came from a maintainer and `dbmeta` on 2026-10-30. W51 came from `usql` on
 2026-11-02, W52 from `tblfmt` on 2026-11-04, W53 from `cassandra` on
 2026-11-04, and W54 and W55 from `usql` on 2026-11-08. W56 came from a maintainer on
-2026-11-09.
+2026-11-09. W57 to W59 came from the site `dbimp-site` on 2026-12-14.
 
 ## W1. Set up the repository in the xo layout. Done.
 
@@ -863,18 +863,22 @@ back, and a transaction worked. That closed this item.
 ## W17. Read Databend in Arrow as well as JSON
 
 This item has the lowest priority of the backlog. A maintainer asked for it on
-2026-09-29, in D119. The Databend driver reads JSON only. Arrow is a binary
+2026-09-29, in D119. The Databend driver read JSON only. Arrow is a binary
 encoding, so it needed a maintainer's approval before any code (D13). A maintainer approved it
 on 2026-12-14, written here with the standard library, in the package
-`github.com/xo/dbimp/arrow` so that no other driver links it (D239). The item
-is still open: the measurement below comes first.
+`github.com/xo/dbimp/arrow` so that no other driver links it (D239). The work
+is done and staged, and D241 is proposed. A maintainer must confirm its choices before the item is closed.
 
-- Measure what Arrow carries on each release in the range, from 1.2.899,
-  which the Go driver needs: the request with `arrow_result_version_max`
-  and `Accept: application/vnd.apache.arrow.stream`, and whether a `Bitmap`
-  arrives as bytes, which JSON never gives (D119).
-- Add the reader beside the JSON one, through the interface that D119
-  shapes after SurrealDB (D108), so the rows code does not change.
+- Done: the measure on 1.2.881 and 1.2.976 is in [DATABEND.md](DATABEND.md), under "Arrow, measured on
+  2026-12-14", and the exchanges are in `testdata/databend/`. A `Bitmap` arrives as bytes in Arrow.
+  1.2.948 is no longer in `dbrun`, so it was not measured again.
+- Done: the package `arrow` reads the stream, and the Databend reader sits beside the JSON one, through the
+  `pageReader` interface (D108 and D119). The DSN key `encoding` chooses it, and JSON stays the default (D241).
+- Not done: a `Variant` that arrives as JSONB, from 1.2.881 and from version 1 of 1.2.976, is refused with
+  `dbimp.ErrNotSupported`. The driver does not decode JSONB.
+- Not done: an option of one statement for the encoding, which D109 allows if a maintainer wants it.
+- To close the item: a maintainer confirms the choices at the end of D241, and the status of D241 becomes
+  Decided.
 
 ## W18. Write the TDengine driver. Dropped.
 
@@ -1996,6 +2000,32 @@ first. The `gocosmos` statements and a JSON command are the two known forms
 been named. The root package holds code that drivers share (D4), so a parser
 that two drivers use goes there.
 
+A maintainer decided the language on 2026-12-14: SQL write statements. The work is
+written and staged, and it waits for a maintainer to confirm D242, which is
+proposed.
+
+- Done. `dbimp.ParseWrite`, `dbimp.IsWrite`, `dbimp.Write` and `dbimp.WriteKind` in
+  `write.go` of the root package, with table tests, error tests and a fuzz test
+  (`write_test.go`). The grammar is in D242 and in the comment of `ParseWrite`.
+- Done. The `cosmos` driver maps an `INSERT`, an `UPDATE` and a `DELETE` to the
+  requests of a document (`cosmos/write.go`): a create, a patch or a read and
+  a replace with the etag, and a delete. `RowsAffected` counts the documents, and
+  `LastInsertId` fails with `dbimp.ErrNotSupported`. Every other statement still fails
+  with `dbimp.ErrNotSupported`, and so does `BeginTx`.
+- Done. The recording of the requests on the emulator `cosmos-EN20261123`
+  (`testdata/cosmos-write/`), replay tests (`cosmos/write_test.go`), and the
+  integration test `TestIntegrationWrite` on the emulator.
+- Done. D242, COSMOS.md (Writes), DESIGN.md and the comments of the driver.
+- Open. A maintainer must confirm the choices that D242 lists. Then change D242 to
+  `Decided`, and write that D242 amends items 2 and 14 of D190, on both sides.
+- Open. The hosted account has not run the write requests, so the escape of a name
+  with a slash or a tilde in a patch, an id that the service refuses, and the
+  signature of an id with a space are not measured.
+- Open. The requests to the consumers (step 16 of [DRIVER.md](DRIVER.md)) wait for a
+  release. `usql` can then write to Cosmos DB through this driver, with the SQL of the
+  grammar. It still loses the statements of `gocosmos` that the grammar leaves out,
+  such as `UPSERT`, `CREATE DATABASE`, `DROP` and `WITH pk=`.
+
 ## W41. Add the catalog statements of the Cosmos DB driver. Done.
 
 `dbmeta` asked on 2026-10-11, and a maintainer decided the same day (D190 item 17), that
@@ -2185,8 +2215,6 @@ The decision is [D231](decisions/D231-errverbose-writes-the-layout-of-psql.md). 
 adds `dbimp.Position`, and rewrites the method of the 27 drivers and of the response errors of Couchbase, Neo4j and
 SurrealDB. W54 gave the method, and this item gives its format. The Trino method leaves the position out of its message when it writes the `LINE` line.
 
-Status: written and staged.
-
 ## W56. Write the Hive and Impala driver. Done.
 
 A maintainer asked for it on 2026-11-09, after the question whether the HTTP mode of the `hive` driver of
@@ -2201,3 +2229,23 @@ starts Hive 4.0.1 and 4.2.1 and Impala 4.4.1 and 4.5.3, but publishes only their
 ports, so `dbmeta` must add HTTP entries before step 5.
 
 Status: released. The Thrift codec is `thrift.go`, the recorder is `dbimptest/cmd/record/thrift.go`, and the recordings of four releases are in `testdata/hive/`. A maintainer accepted the type mapping and the DSN on 2026-11-09 (D234) and the other items of step 9 (D235). The driver in `hive/`, its tests and the recordings are staged. The integration tests passed on `hive-4.2.1` and `impala-4.5.3` on 2026-11-09. Released in `v0.26.0`. `v0.26.1` makes Hive name a column as the statement writes it (D237).
+
+## W57. Name the minimum release of each server in the product documents
+
+The site `dbimp-site` asked for it on 2026-12-14 (its item W3). The documents of the drivers and the list of `dbrun`
+do not agree on the oldest release that each driver supports, so no page of the site states one. Add the minimum
+release to each `docs/<PRODUCT>.md`, with the evidence for it (a recorded exchange or a measurement), and make the
+documents and the releases that `dbrun` starts agree. The site reads the figure from the document.
+
+## W58. Say what each option does in the package comments
+
+The site `dbimp-site` asked for it on 2026-12-14 (its item W4). The meaning of some options is not in the package
+comment of the driver, so the option tables of the site show only the signatures. These are `WithLevel` and
+`WithFreshness` of `rqlite`, `WithEngine` of `pinot`, `WithSource` of `trino` and `WithAutoLimit` of `drill`. Write one
+sentence for each option, and check the others in the same way.
+
+## W59. Give the port of each driver in its table of the README
+
+The site `dbimp-site` asked for it on 2026-12-14 (its item W5). The table of drivers in `README.md` has no port for the
+hosted drivers and for `influxdb`, `libsql` and `dynamodb`, so the data of the site has an empty port for each. Add the
+port that the driver uses by default, or write that the driver has none because the service is hosted.

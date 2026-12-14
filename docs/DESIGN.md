@@ -3,8 +3,9 @@
 This file holds the design of the code that every driver shares. It is W4
 in [BACKLOG.md](BACKLOG.md). The root package `dbimp` holds the code that a
 driver uses at run time (D4). The package `dbimptest` holds the code that a
-driver uses in its tests (D37). [DRIVER.md](DRIVER.md) says when a driver
-uses each part.
+driver uses in its tests (D37). The package `arrow` holds a reader of Apache
+Arrow for the drivers that need it (D239). [DRIVER.md](DRIVER.md) says when a
+driver uses each part.
 
 ## The root package
 
@@ -25,6 +26,7 @@ The root package imports the standard library and `apd`, and nothing else
 | `version.go` | `IsVersionQuery` and `NewVersionRows`, which a driver uses to answer `SELECT version()` when its product has no query for the release (D181) |
 | `placeholder.go` | `Syntax` and `Placeholder`, which find placeholders and bind arguments (D34) |
 | `options.go` | `Option`, `WithOptions`, `IsOption`, `Resolve`, `Unsupported` and `MarshalParams`, the machinery of the options of every driver (D109) |
+| `write.go` | `ParseWrite`, `IsWrite`, `Write`, `WriteKind` and `Condition`, which read a statement of `INSERT`, `UPDATE` or `DELETE` that names one document, for a driver whose database takes a request on a document and no statement that writes (D242, proposed) |
 | `sqlite.go` | `Affinity` and `AffinityOf`, which the drivers of the SQLite family, rqlite and libSQL, use to read a value from the type that its column declares (D140 and D147) |
 | `thrift.go` | `ThriftDecoder`, `NewThriftDecoder`, `ThriftEncoder`, `ThriftType` and `ThriftMessageType` with their constants, which read and write the binary protocol of Thrift (D232) |
 | `tls.go` | `TLS`, `ParseTLS`, `TLS.Values`, `TLS.Config` and the keys `KeyTLS`, `KeyTLSCA`, `KeyTLSServerName` and `KeyTLSSkipVerify`, which set up the check of a server certificate for the drivers that take `tls_ca`, `tls_server_name` and `tls_skip_verify` (D238) |
@@ -307,6 +309,27 @@ The tests run a server that the test file writes with `net/http` and a hijack.
 The tests of the contexts also run over a real TCP connection whose body has no deadline,
 because `net.Pipe` has a deadline and hides the fault of D217. `FuzzWebSocketFrame` holds the
 reader of frames.
+
+## The package arrow
+
+The package `github.com/xo/dbimp/arrow` reads an Arrow IPC stream. It is a package of its own, so that a
+program that imports no driver that reads Arrow links none of it (D239). Only the Databend driver imports it
+(D241). It imports the standard library only, and `imports_test.go` fails if a file imports any other package.
+It does not import the root package.
+
+| File | Holds |
+| --- | --- |
+| `doc.go` | The package documentation |
+| `errors.go` | `Error`, and the sentinels `ErrInvalid` and `ErrUnsupported` |
+| `flatbuffer.go` | A reader of Flatbuffers that checks every offset, for the messages and the schema |
+| `schema.go` | `Schema`, `Field`, `Type`, `Kind` and `Unit`, read from the schema message |
+| `array.go` | `Array`, and the code that builds the arrays of a record batch from its buffers |
+| `lz4.go` | A decoder of LZ4 frames, for the buffers that the server compresses |
+| `reader.go` | `Reader`, `NewReader`, `Batch`, which read the messages of a stream and return one record batch at a time |
+
+A reader returns `io.EOF` at the end of the stream. A stream that is not valid gives an error that wraps
+`ErrInvalid`, and a feature that the reader does not have gives one that wraps `ErrUnsupported`. A reader holds
+one batch at a time, and an `Array` is valid until the next call of `Next`.
 
 ## The package dbimptest
 
