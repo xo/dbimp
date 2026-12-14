@@ -90,6 +90,13 @@ func canon(b []byte) string {
 // query of more than one page, and hands every other request to the replay.
 func replay(t *testing.T, release string) *sql.DB {
 	t.Helper()
+	return replayWith(t, release, "")
+}
+
+// replayWith is replay with more keys in the query of the DSN, such as
+// "&encoding=arrow".
+func replayWith(t *testing.T, release, query string) *sql.DB {
+	t.Helper()
 	srv := dbimptest.ReplayRelease(t, testdata, release, matcher())
 	target, err := url.Parse(srv.URL)
 	if err != nil {
@@ -111,7 +118,7 @@ func replay(t *testing.T, release string) *sql.DB {
 		proxy.ServeHTTP(w, r)
 	}))
 	t.Cleanup(front.Close)
-	db, err := sql.Open(databend.Name, strings.Replace(front.URL, "http://", "databend://root:secret@", 1)+"/dbmeta?cancel=none&timezone=UTC")
+	db, err := sql.Open(databend.Name, strings.Replace(front.URL, "http://", "databend://root:secret@", 1)+"/dbmeta?cancel=none&timezone=UTC"+query)
 	if err != nil {
 		t.Fatal(err)
 	}

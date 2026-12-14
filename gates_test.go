@@ -23,8 +23,9 @@ import (
 // step that a driver skipped. Each problem names the step, so that the
 // message says what to do.
 
-// notDrivers are the folders at the root that hold no driver.
-var notDrivers = []string{"dbimptest", "docs", "testdata"}
+// notDrivers are the folders at the root that hold no driver. arrow holds the
+// reader of Arrow that the Databend driver imports (D239 and D241).
+var notDrivers = []string{"arrow", "dbimptest", "docs", "testdata"}
 
 // gate reads the repository at root, and returns its problems.
 type gate func(root string) []string

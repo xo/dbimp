@@ -54,6 +54,9 @@ func NewConnector(cfg Config) *Connector {
 	if cfg.Auth == "" {
 		cfg.Auth = AuthBasic
 	}
+	if cfg.Encoding == "" {
+		cfg.Encoding = EncodingJSON
+	}
 	t := dbimp.NewTransport(tlsCfg)
 	return &Connector{
 		cfg:       cfg,
@@ -81,8 +84,9 @@ func (c *Connector) Close() error {
 }
 
 // do sends one request to path, with body as JSON when it is not nil, and
-// with the headers h. It returns a response of JSON with a 2xx status. Any
-// other response is an error, and its body is closed.
+// with the headers h. It returns a response of JSON with a 2xx status, or one
+// of Arrow when h asks for it. Any other response is an error, and its body is
+// closed.
 func (c *Connector) do(ctx context.Context, method, path string, body []byte, h http.Header) (*http.Response, error) {
 	var reader io.Reader
 	if body != nil {
@@ -96,7 +100,10 @@ func (c *Connector) do(ctx context.Context, method, path string, body []byte, h 
 	if reader != nil {
 		req.Header.Set("Content-Type", "application/json")
 	}
-	req.Header.Set("Accept", "application/json")
+	// A request that asks for Arrow in its headers h keeps that Accept (D241).
+	if req.Header.Get("Accept") == "" {
+		req.Header.Set("Accept", "application/json")
+	}
 	dbimp.SetAuth(req, c.cfg.Auth, "Bearer", c.cfg.User, c.cfg.Password)
 	res, err := dbimp.Send(c.client, req)
 	if err != nil {
@@ -105,7 +112,10 @@ func (c *Connector) do(ctx context.Context, method, path string, body []byte, h 
 	if err := checkStatus(res); err != nil {
 		return nil, err
 	}
-	if ct := res.Header.Get("Content-Type"); ct != "" && !strings.HasPrefix(ct, "application/json") {
+	// A server answers Arrow only to a request that asks for it, and answers an
+	// error and a result with no rows in JSON even then (measured).
+	ct := res.Header.Get("Content-Type")
+	if ct != "" && !strings.HasPrefix(ct, "application/json") && (!isArrow(res) || !strings.HasPrefix(req.Header.Get("Accept"), arrowType)) {
 		_ = res.Body.Close()
 		return nil, &Error{HTTPStatus: http.StatusBadGateway, Code: http.StatusBadGateway, Message: "the answer is " + ct + " and not JSON"}
 	}

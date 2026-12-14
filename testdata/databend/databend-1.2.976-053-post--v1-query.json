@@ -1,0 +1,36 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/query",
+    "header": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Accept": [
+        "application/vnd.apache.arrow.stream"
+      ],
+      "Authorization": [
+        "REDACTED"
+      ]
+    },
+    "body": "{\"sql\":\"SELECT 1 AS a, 2.5::DECIMAL(10, 2) AS b, NULL::INT AS c\"}"
+  },
+  "response": {
+    "status": 400,
+    "header": {
+      "Content-Type": [
+        "application/json; charset=utf-8"
+      ],
+      "X-Databend-Version": [
+        "1.2.976"
+      ],
+      "Content-Length": [
+        "211"
+      ],
+      "Date": [
+        "Mon, 14 Dec 2026 02:58:15 GMT"
+      ]
+    },
+    "body": "{\"error\":{\"code\":400,\"message\":\"Some(400) BadArguments. Code: 1006, Text = Arrow responses require arrow_result_version_max in the request body to declare the client max supported Arrow result format version.\"}}"
+  }
+}

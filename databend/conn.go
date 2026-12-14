@@ -81,6 +81,9 @@ type request struct {
 	SQL     string         `json:"sql"`
 	Session session        `json:"session"`
 	Params  jsontext.Value `json:"params,omitzero"`
+	// ArrowVersion asks for the rows as Arrow, up to that version of the
+	// result (D241).
+	ArrowVersion int `json:"arrow_result_version_max,omitzero"`
 }
 
 // QueryContext satisfies driver.QueryerContext.
@@ -155,7 +158,11 @@ func (c *conn) query(ctx context.Context, query string, args []driver.NamedValue
 	prev := c.current()
 	settings := o.settings()
 	sent := prev.with(o.database, settings)
-	body, err := dbimp.MarshalParams(request{SQL: query, Session: sent, Params: params}, o.params)
+	req := request{SQL: query, Session: sent, Params: params}
+	if c.c.cfg.Encoding == EncodingArrow {
+		req.ArrowVersion = arrowVersion
+	}
+	body, err := dbimp.MarshalParams(req, o.params)
 	if err != nil {
 		return nil, fmt.Errorf("writing the request: %w", err)
 	}
@@ -163,6 +170,9 @@ func (c *conn) query(ctx context.Context, query string, args []driver.NamedValue
 	// answer arrives (D123).
 	id := strings.ToLower(rand.Text())
 	h := http.Header{"X-Databend-Query-Id": {id}}
+	if c.c.cfg.Encoding == EncodingArrow {
+		h.Set("Accept", arrowType)
+	}
 	// A transaction lives on one node, which need_sticky names (measured).
 	if c.node != "" && string(prev["need_sticky"]) == "true" {
 		h.Set("X-Databend-Sticky-Node", c.node)

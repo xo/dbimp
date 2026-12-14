@@ -45,6 +45,7 @@ import (
 	"time"
 
 	"github.com/xo/dbimp"
+	"github.com/xo/dbimp/arrow"
 	"github.com/xo/dbimp/dbimptest"
 )
 
@@ -641,11 +642,18 @@ func lookup(v any, path string) (any, error) {
 }
 
 // next returns the URI of body at the path follow, or "" when the body has
-// none.
+// none. A body that is a stream of Arrow, as Databend sends it, holds its JSON
+// in the metadata of its schema, under response_header (D241).
 func next(body []byte, follow string) string {
 	var v any
 	if json.Unmarshal(body, &v) != nil {
-		return ""
+		rd, err := arrow.NewReader(bytes.NewReader(body))
+		if err != nil {
+			return ""
+		}
+		if json.Unmarshal([]byte(rd.Schema().Metadata["response_header"]), &v) != nil {
+			return ""
+		}
 	}
 	cur, err := lookup(v, follow)
 	if err != nil {

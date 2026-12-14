@@ -219,7 +219,10 @@ func (r *rows) open(res *http.Response) error {
 // is the first when prev is nil.
 func (r *rows) start(res *http.Response, prev *page) error {
 	p := &page{}
-	rd := newJSONPage(res)
+	var rd pageReader = newJSONPage(res)
+	if isArrow(res) {
+		rd = newArrowPage(res)
+	}
 	r.p, r.rd, r.body = p, rd, res.Body
 	if err := rd.head(p); err != nil {
 		return err

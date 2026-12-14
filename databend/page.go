@@ -40,8 +40,7 @@ type page struct {
 }
 
 // pageReader reads one response in one wire format. jsonPage reads JSON, the
-// only format of the driver, and a reader of another format, such as Arrow,
-// would stand beside it (D119, after D108).
+// default, and arrowPage reads Arrow beside it (D119, D241, after D108).
 type pageReader interface {
 	// head reads the members of the response up to its rows into p.
 	head(p *page) error
@@ -108,11 +107,17 @@ func (r *jsonPage) head(p *page) error {
 
 // member reads the value of the member name into p, or skips it.
 func (r *jsonPage) member(p *page, name string) error {
-	dec := r.s.Decoder()
-	v, err := dec.ReadValue()
+	v, err := r.s.Decoder().ReadValue()
 	if err != nil {
 		return fmt.Errorf("reading the member %s of the response: %w", name, err)
 	}
+	return p.member(name, v)
+}
+
+// member stores the value v of the member name of a response in p, or skips
+// it. Both readers use it, because the head of an Arrow response is the same
+// object of JSON (D241).
+func (p *page) member(name string, v jsontext.Value) error {
 	var target any
 	switch name {
 	case "id":

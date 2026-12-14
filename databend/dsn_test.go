@@ -12,7 +12,7 @@ import (
 
 // cfg returns the configuration of a DSN with every default, host and port.
 func cfg(host string, port int, db string) databend.Config {
-	return databend.Config{Host: host, Port: port, Database: db, Cancel: "kill", Auth: "basic"}
+	return databend.Config{Host: host, Port: port, Database: db, Cancel: "kill", Auth: "basic", Encoding: "json"}
 }
 
 func TestDSNRoundTrip(t *testing.T) {
@@ -38,6 +38,8 @@ func TestDSNRoundTrip(t *testing.T) {
 		{"databend://:eyJ.token@h/db?auth=bearer", with(cfg("h", 8000, "db"), func(c *databend.Config) {
 			c.Password, c.Auth = "eyJ.token", "bearer"
 		})},
+		{"databend://h/db?encoding=arrow", with(cfg("h", 8000, "db"), func(c *databend.Config) { c.Encoding = "arrow" })},
+		{"databend://h/db?encoding=json", cfg("h", 8000, "db")},
 		{"databend://u@h/db", with(cfg("h", 8000, "db"), func(c *databend.Config) { c.User = "u" })},
 	} {
 		got, err := databend.ParseDSN(tt.dsn)
@@ -78,6 +80,8 @@ func TestParseDSNRefuses(t *testing.T) {
 		{"databend://localhost/?tls=maybe", dbimp.ErrInvalidValue},
 		{"databend://localhost/?cancel=tag", dbimp.ErrInvalidValue},
 		{"databend://localhost/?auth=jwt", dbimp.ErrInvalidValue},
+		{"databend://localhost/?encoding=protobuf", dbimp.ErrInvalidValue},
+		{"databend://localhost/?encoding=arrow&encoding=json", dbimp.ErrRepeatedKey},
 		{"databend://localhost:0/", dbimp.ErrInvalidValue},
 		{"databend:///", dbimp.ErrInvalidValue},
 		{"databend://::/", dbimp.ErrInvalidValue},
@@ -99,7 +103,7 @@ func TestParseDSNHidesThePassword(t *testing.T) {
 func FuzzParseDSN(f *testing.F) {
 	for _, s := range []string{
 		"databend://localhost",
-		"databend://u:p@[::1]:1/db?tls=true&cancel=none&timezone=UTC",
+		"databend://u:p@[::1]:1/db?tls=true&cancel=none&timezone=UTC&encoding=arrow",
 		"databend://:tok@h/a%2Fb?auth=bearer",
 	} {
 		f.Add(s)

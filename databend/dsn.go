@@ -17,6 +17,7 @@ const (
 	keyAuth     = "auth"
 	keyCancel   = "cancel"
 	keyTimezone = "timezone"
+	keyEncoding = "encoding"
 )
 
 // defaultPort is the port of a DSN with no port, for HTTP and HTTPS alike
@@ -37,6 +38,18 @@ const (
 
 // cancels are the values of the key cancel.
 var cancels = []string{CancelKill, CancelNone}
+
+// The values of the key encoding, which say how the server writes the rows of
+// a result (D241).
+const (
+	// EncodingJSON reads the rows as JSON. It is the default.
+	EncodingJSON = "json"
+	// EncodingArrow reads the rows as Apache Arrow, which a Bitmap needs.
+	EncodingArrow = "arrow"
+)
+
+// encodings are the values of the key encoding.
+var encodings = []string{EncodingJSON, EncodingArrow}
 
 // The values of the key auth, which say how the driver sends the password
 // (D94).
@@ -70,6 +83,9 @@ type Config struct {
 	// Timezone is the timezone of the session, such as UTC, or "" for the
 	// setting of the server.
 	Timezone string
+	// Encoding is EncodingJSON, or EncodingArrow to read the rows as Arrow
+	// (D241).
+	Encoding string
 }
 
 // ParseDSN parses a DSN of the form
@@ -79,7 +95,7 @@ func ParseDSN(dsn string) (*Config, error) {
 	if err != nil {
 		return nil, err
 	}
-	q, err := dbimp.NewQuery(u, keyTLS, keyAuth, keyCancel, keyTimezone)
+	q, err := dbimp.NewQuery(u, keyTLS, keyAuth, keyCancel, keyTimezone, keyEncoding)
 	if err != nil {
 		return nil, err
 	}
@@ -88,6 +104,7 @@ func ParseDSN(dsn string) (*Config, error) {
 		Port:     defaultPort,
 		Cancel:   q.String(keyCancel, CancelKill),
 		Timezone: q.String(keyTimezone, ""),
+		Encoding: q.String(keyEncoding, EncodingJSON),
 	}
 	if cfg.Host == "" {
 		return nil, fmt.Errorf("parsing the dsn: no host: %w", dbimp.ErrInvalidValue)
@@ -107,6 +124,9 @@ func ParseDSN(dsn string) (*Config, error) {
 	}
 	if !slices.Contains(cancels, cfg.Cancel) {
 		return nil, fmt.Errorf("parsing key %q: %q: %w", keyCancel, cfg.Cancel, dbimp.ErrInvalidValue)
+	}
+	if !slices.Contains(encodings, cfg.Encoding) {
+		return nil, fmt.Errorf("parsing key %q: %q: %w", keyEncoding, cfg.Encoding, dbimp.ErrInvalidValue)
 	}
 	if p := u.Port(); p != "" {
 		if cfg.Port, err = strconv.Atoi(p); err != nil || cfg.Port < 1 || cfg.Port > 65535 {
@@ -158,6 +178,9 @@ func (cfg *Config) FormatDSN() string {
 	}
 	if cfg.Timezone != "" {
 		q.Set(keyTimezone, cfg.Timezone)
+	}
+	if cfg.Encoding != "" && cfg.Encoding != EncodingJSON {
+		q.Set(keyEncoding, cfg.Encoding)
 	}
 	u.RawQuery = q.Encode()
 	return u.String()

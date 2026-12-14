@@ -1,0 +1,46 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/query",
+    "header": {
+      "Authorization": [
+        "REDACTED"
+      ],
+      "Content-Type": [
+        "application/json"
+      ],
+      "Accept": [
+        "application/vnd.apache.arrow.stream"
+      ]
+    },
+    "body": "{\"sql\":\"SELECT repeat('x', 100000) AS big, 'short' AS small\",\"arrow_result_version_max\":2}"
+  },
+  "response": {
+    "status": 200,
+    "header": {
+      "Date": [
+        "Mon, 14 Dec 2026 02:58:01 GMT"
+      ],
+      "X-Databend-Query-Id": [
+        "01a2727c58e275a3b842513862a1400e"
+      ],
+      "X-Databend-Query-State": [
+        "Succeeded"
+      ],
+      "X-Databend-Query-Page-Rows": [
+        "1"
+      ],
+      "Content-Type": [
+        "application/vnd.apache.arrow.stream"
+      ],
+      "X-Databend-Version": [
+        "1.2.881"
+      ],
+      "Content-Length": [
+        "2088"
+      ]
+    },
+    "body": "",
+    "binary": "/////yAFAAAQAAAAAAAKAA4ADAALAAQACgAAABQAAAAAAAABBAAKAAwAAAAIAAQACgAAAAgAAACABAAAAQAAAAwAAAAIAAwACAAEAAgAAAAIAAAAUAQAAEcEAAB7ImlkIjoiMDFhMjcyN2M1OGUyNzVhM2I4NDI1MTM4NjJhMTQwMGUiLCJzZXNzaW9uX2lkIjoiIiwibm9kZV9pZCI6IjRHN0xPRkM2ekpjU2dGa0JrVmJJaDMiLCJzdGF0ZSI6IlN1Y2NlZWRlZCIsInNlc3Npb24iOnsiY2F0YWxvZyI6ImRlZmF1bHQiLCJkYXRhYmFzZSI6ImRlZmF1bHQiLCJyb2xlIjoiYWNjb3VudF9hZG1pbiIsInNldHRpbmdzIjp7fSwidHhuX3N0YXRlIjoiQXV0b0NvbW1pdCIsIm5lZWRfc3RpY2t5IjpmYWxzZSwibmVlZF9rZWVwX2FsaXZlIjpmYWxzZSwiaW50ZXJuYWwiOiJ7XCJsYXN0X25vZGVfaWRcIjpcIjRHN0xPRkM2ekpjU2dGa0JrVmJJaDNcIixcImxhc3RfcXVlcnlfaWRzXCI6W1wiMDFhMjcyN2M1OGUyNzVhM2I4NDI1MTM4NjJhMTQwMGVcIl19In0sImVycm9yIjpudWxsLCJ3YXJuaW5ncyI6W10sImhhc19yZXN1bHRfc2V0Ijp0cnVlLCJzY2hlbWEiOltdLCJkYXRhIjpbXSwiYWZmZWN0IjpudWxsLCJyZXN1bHRfdGltZW91dF9zZWNzIjo2MCwic2V0dGluZ3MiOnsidGltZXpvbmUiOiJVVEMiLCJnZW9tZXRyeV9vdXRwdXRfZm9ybWF0IjoiR0VPSlNPTiIsImJpbmFyeV9vdXRwdXRfZm9ybWF0IjoiSEVYIiwiaHR0cF9qc29uX3Jlc3VsdF9tb2RlIjoiZGlzcGxheSJ9LCJzdGF0cyI6eyJzY2FuX3Byb2dyZXNzIjp7InJvd3MiOjEsImJ5dGVzIjoxfSwid3JpdGVfcHJvZ3Jlc3MiOnsicm93cyI6MCwiYnl0ZXMiOjB9LCJyZXN1bHRfcHJvZ3Jlc3MiOnsicm93cyI6MSwiYnl0ZXMiOjEwMDAwNX0sInRvdGFsX3NjYW4iOnsicm93cyI6MSwiYnl0ZXMiOjF9LCJzcGlsbF9wcm9ncmVzcyI6eyJmaWxlX251bXMiOjAsImJ5dGVzIjowfSwicnVubmluZ190aW1lX21zIjo0fSwic3RhdHNfdXJpIjoiL3YxL3F1ZXJ5LzAxYTI3MjdjNThlMjc1YTNiODQyNTEzODYyYTE0MDBlIiwiZmluYWxfdXJpIjoiL3YxL3F1ZXJ5LzAxYTI3MjdjNThlMjc1YTNiODQyNTEzODYyYTE0MDBlL2ZpbmFsIiwibmV4dF91cmkiOiIvdjEvcXVlcnkvMDFhMjcyN2M1OGUyNzVhM2I4NDI1MTM4NjJhMTQwMGUvZmluYWwiLCJraWxsX3VyaSI6Ii92MS9xdWVyeS8wMWEyNzI3YzU4ZTI3NWEzYjg0MjUxMzg2MmExNDAwZS9raWxsIn0ADwAAAHJlc3BvbnNlX2hlYWRlcgACAAAAQAAAAAQAAADY////FAAAAAwAAAAAAAAYDAAAAAAAAADI////BQAAAHNtYWxsAAAAEAAUABAAAAAPAAQAAAAIABAAAAAYAAAADAAAAAAAABgQAAAAAAAAAAQABAAEAAAAAwAAAGJpZwAAAAAA//////AAAAAQAAAADAAWABQAEwAEAAgADAAAACAAAAAAAgAAAAAAAAAAAAMEAA4AIAAUABAADAAIAAQADgAAABwAAACwAAAAVAAAACgAAAABAAAAAAAAAAAAAAACAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAACQAAAAAAAAAQAAAAAAAAABgAAAAAAAAAKAAAAAAAAACrAQAAAAAAANgBAAAAAAAACQAAAAAAAADoAQAAAAAAABgAAAAAAAAABAAEAAQAAAD///////////8AAAAAAAAA//////////+ghgEAeHh4eAAAAAAAAAAAoIYBAAAAAAAEIk0YYFD7lAEAAB94AQD//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////w5geHh4eHh4AAAAAAAAAAAA////////////AAAAAAAAAP//////////BQAAAHNob3J0AAAAAAAAAP////8AAAAA"
+  }
+}

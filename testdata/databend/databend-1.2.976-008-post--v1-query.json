@@ -1,0 +1,36 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/query",
+    "header": {
+      "Accept": [
+        "application/vnd.apache.arrow.stream"
+      ],
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "REDACTED"
+      ]
+    },
+    "body": "{\"sql\":\"SELECT 1 AS a, 2.5::DECIMAL(10, 2) AS b, NULL::INT AS c\",\"arrow_result_version_max\":0}"
+  },
+  "response": {
+    "status": 400,
+    "header": {
+      "Content-Type": [
+        "application/json; charset=utf-8"
+      ],
+      "X-Databend-Version": [
+        "1.2.976"
+      ],
+      "Content-Length": [
+        "126"
+      ],
+      "Date": [
+        "Mon, 14 Dec 2026 02:58:11 GMT"
+      ]
+    },
+    "body": "{\"error\":{\"code\":400,\"message\":\"Some(400) BadArguments. Code: 1006, Text = arrow_result_version_max must be greater than 0.\"}}"
+  }
+}

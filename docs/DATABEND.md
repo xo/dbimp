@@ -165,7 +165,7 @@ Measured on 2026-09-29:
   `databend://user:password@host:port/database?key=value`. The path is the
   database, `default` without one. The port is 8000 without one. The keys
   are `tls` (`true` for HTTPS), `auth` (`basic` or `bearer`), `cancel`
-  (`kill` or `none`, D123) and `timezone`. Any other key is refused, and so
+  (`kill` or `none`, D123), `timezone` and `encoding` (`json` or `arrow`, D241). Any other key is refused, and so
   are the keys of the Go driver below.
 - `dburl` passes the URL through as it was typed, so a URL typed with the
   alias `bend` reaches the driver with the scheme `bend` (`dburl/dsn.go` and
@@ -342,8 +342,8 @@ Measured on 2026-09-29 (recorded, item 3):
   array argument, and its text, to a `Vector` (measured on 1.2.948 on
   2026-09-30). The driver reads a `Vector` as a `dbimp.Vector[float32]`, and
   sends a `dbimp.Vector` as a JSON array (D139).
-- A `Bitmap` arrives as the text `<bitmap binary>`, so its value is lost.
-  `bitmap_to_array(bm)` gives `[1,3,5]`.
+- A `Bitmap` arrives as the text `<bitmap binary>` in JSON, so its value is lost.
+  `bitmap_to_array(bm)` gives `[1,3,5]`. Arrow carries its bytes (Arrow, measured on 2026-12-14).
 - With `format_null_as_str=1`, a NULL is the string `NULL`, in an `Int32`
   column and in a `String` column alike, so it cannot be told from the text
   `NULL` (recorded). Its default is 0, and a NULL is then JSON `null`.
@@ -681,7 +681,8 @@ These are faults of the server that the tests met (measured on 1.2.881 and
   always (`types.go`).
 - `POST /v1/session/login` with basic authentication is HTTP 500, with
   "request handler panicked" (recorded, item 1).
-- A `Bitmap` arrives as the text `<bitmap binary>` in every setting (Types).
+- A `Bitmap` arrives as the text `<bitmap binary>` in JSON in every setting (Types). With `encoding=arrow`,
+  it arrives as bytes (D241).
 
 These are faults of the Go driver that a driver here does not repeat (the
 Go driver):
@@ -790,6 +791,55 @@ each tested on both releases:
 - A temporary table needs a session kept by a cookie. Right, with
   `X-DATABEND-CLIENT-CAPS: session_cookie` (measured with `curl`).
 
+## Arrow, measured on 2026-12-14 (W17 and D241)
+
+A maintainer approved Arrow on 2026-12-14 (D239). The measure ran on the two releases that `dbrun` lists,
+1.2.881 and 1.2.976, with the administrator and with the ordinary user. 1.2.948 is no longer in `dbrun`,
+so it was not measured again. The exchanges are in `testdata/databend/`, with the words "arrow:" in the name
+of the request. The recorder reads the `next_uri` of an Arrow answer from the metadata of its schema (see
+below).
+
+- The request asks for Arrow with the header `Accept: application/vnd.apache.arrow.stream` and the member
+  `arrow_result_version_max` in the body. The answer has the content type of the header. A `GET` of
+  `next_uri` takes the format from its own `Accept` header. A page holds at most 10,000 rows. A result of
+  25,000 rows was 83 KB in Arrow and 181 KB in JSON.
+- The answer is a plain Arrow IPC stream: a schema message, then one record batch for each page, then the end
+  of the stream. The metadata of the schema has the key `response_header`, and its value is the whole JSON
+  head of a response: `id`, `node_id`, `state`, `session`, `error`, `has_result_set`, `settings`, `next_uri`,
+  `final_uri` and `kill_uri`. Its `schema` and `data` are empty arrays, and the Arrow schema takes their place.
+- The server answers in JSON, and not in Arrow, when the result has no rows, for a DDL statement, for an error,
+  and for `final_uri`. The reader is chosen from the content type of each response, and not from the request.
+- Each buffer of a record batch is compressed with LZ4 frames, and the body names the codec in its record
+  batch header. A buffer starts with its size when it is not compressed, as an int64, and -1 marks a buffer
+  that is stored as it is. The driver needs no ZSTD, which the server never sent.
+- 1.2.976 needs `arrow_result_version_max`. Without it, or with 0, the answer is HTTP 400 with the code 1006
+  and a message that starts "Arrow responses require arrow_result_version_max". 1.2.881 sends Arrow without it.
+  A login on 1.2.976 names `server_max_arrow_result_version` as 3. A login on 1.2.881 is HTTP 500.
+- Versions 2 and 3 are the same on both releases. Version 1 differs from them in the Variant only.
+- A `Variant` is the extension `Variant` of a binary column in JSONB on 1.2.881 for every version, and on
+  1.2.976 for version 1. It is a large string column of JSON text on 1.2.976 for versions 2 and 3. The
+  driver asks for version 2, and it does not decode JSONB, so a `Variant` of 1.2.881 fails with
+  `dbimp.ErrNotSupported` when `encoding=arrow` (D241). The Go driver needs 1.2.899 for the same reason.
+- A `Bitmap` is the extension `Bitmap` of a large binary column, and its bytes arrive. The value of
+  `to_bitmap('1,3,5')` is 29 bytes that start with `HB`. JSON gives the text `<bitmap binary>`, so Arrow
+  answers the question of D119.
+- Every other type has a standard Arrow type: Boolean, Int8 to Int64, UInt8 to UInt64, Float32, Float64,
+  Decimal of 64, 128 and 256 bits (the precision and the scale are in the type), Date32, Timestamp in
+  microseconds with no timezone (the value is the UTC instant, and the driver gives it the timezone of the
+  session), a `String` as Utf8View, a `Binary` as LargeBinary, an `Array` as LargeList, a `Map` as a map
+  with an entries struct, a `Tuple` as a struct with the field names "1", "2" and on, a `Vector` as a
+  fixed size list of Float32 with the extension `Vector`, and a NULL column as the Null type.
+- Three types are an extension in the metadata of a field, under the key `Extension`: `TimestampTz` is a
+  Decimal128 whose low 8 bytes are the microseconds and whose bytes 8 to 11 are the offset in seconds,
+  `Interval` is a Decimal128 of an int64 for the microseconds, an int32 for the days at byte 8 and an int32
+  for the months at byte 12, and `Geometry` and `Geography` are a large binary column. The geometry is text
+  as UTF-8 for WKT, EWKT and GEOJSON, and bytes for WKB and EWKB, as `geometry_output_format` says, also
+  inside an array or a tuple.
+- `select []` gives a column of the extension `EmptyArray`, and `select {}` one of `EmptyMap`. Each one is
+  a Boolean column with the value true, and the driver reads them as an empty array and an empty map.
+- Arrow is not better on every release. 1.2.881 gives a `Variant` that the driver cannot read in Arrow,
+  and JSON gives every type on it. So JSON stays the default (D241).
+
 ## Open questions
 
 Step 9 answers the questions below in D117 to D123 of
@@ -810,8 +860,9 @@ Step 9 answers the questions below in D117 to D123 of
 - A DDL inside a transaction commits it, and the next statement of the
   transaction fails with 4003 (Transactions). Answered: D121 says how
   `BeginTx` answers that.
-- JSON or Arrow. Arrow is a binary encoding, and it needs a maintainer's approval for
-  this driver (D13). JSON gives every type except the value of a `Bitmap`.
+- JSON or Arrow. Arrow is a binary encoding, and it needed a maintainer's approval for
+  this driver (D13). JSON gives every type except the value of a `Bitmap`. Answered: a maintainer approved
+  Arrow on 2026-12-14 (D239), and D241 adds it as the DSN key `encoding`, with JSON as the default.
 - How the driver reads an `Array`, a `Map` and a `Tuple`, which arrive as
   text of SQL and not JSON, and a `Bitmap`, which arrives as
   `<bitmap binary>` (Types). Answered: D119 and D118.
@@ -870,7 +921,7 @@ The differences that a caller sees:
 | Arguments | Sent to the server as `args` and `$name` | Sent in `params`: an array for `?`, or an object for `:name`, never both (D120). A decimal goes as a string (D124). A `[]byte` is refused |
 | Rows | `dbimp.ObjectRows` from the root package, after the driver reads the signature. `SELECT RAW` has a reader of its own | A reader of its own (`rows.go` and `page.go`), which follows `next_uri` one page at a time with the context of `QueryContext` (D123). The page reader is an interface of three methods, after SurrealDB (D108 and D119) |
 | Types of the columns | `ColumnTypeDatabaseTypeName` and `ColumnTypeScanType` from the signature, and `ColumnTypeNullable` | `ColumnTypeDatabaseTypeName`, `ColumnTypeScanType`, `ColumnTypeNullable` and `ColumnTypePrecisionScale`, from `schema` (D118) |
-| Values | `int64`, `float64`, or `*apd.Decimal` for an integer too large for `int64`. Bytes are decoded from base64 (D44) | Every value arrives as text, and the driver decodes it by its type: `int64`, `float64`, `*apd.Decimal`, `bool`, `[]byte`, `time.Time`, and `[]any` and maps for the nested types (D118 and D119). A `Bitmap` fails with `dbimp.ErrNotSupported` |
+| Values | `int64`, `float64`, or `*apd.Decimal` for an integer too large for `int64`. Bytes are decoded from base64 (D44) | Every value arrives as text, and the driver decodes it by its type: `int64`, `float64`, `*apd.Decimal`, `bool`, `[]byte`, `time.Time`, and `[]any` and maps for the nested types (D118 and D119). A `Bitmap` fails with `dbimp.ErrNotSupported` in JSON, and reads as `[]byte` with `encoding=arrow` (D241) |
 | Result of `Exec` | `RowsAffected` from `metrics.mutationCount` | `RowsAffected` from the columns named `number of rows ...`, or `dbimp.ErrNotSupported` when the result names none, as for `REPLACE INTO`. `LastInsertId` returns `dbimp.ErrNotSupported` |
 | Transactions | `BeginTx` sends `BEGIN WORK`. `ReadOnly` sends `readonly` | `BeginTx` sends `BEGIN`, and the session carries the transaction (D121). A DDL statement or any error ends it, and `Commit` then returns why (D121 and D122). `ReadOnly` gives `dbimp.ErrNotSupported` |
 | Reset of a session | `ResetSession`, which it keeps as a guard (D41 and D102), and `IsValid` | None. `USE` and `SET` stay on the connection for as long as it lives (D126) |
@@ -885,8 +936,8 @@ The differences that a caller sees:
   as Couchbase has from its signature.
 - A value keeps its type, a time and a decimal too, where Couchbase gives
   JSON shapes (D118). A nested value is decoded from text of SQL (D119).
-- A `Bitmap` cannot be read at all, because JSON carries none of its bytes
-  (D119).
+- A `Bitmap` cannot be read in JSON, because JSON carries none of its bytes
+  (D119). With `encoding=arrow` it reads as `[]byte` (D241).
 - Positional and named arguments cannot be mixed in one statement (D120).
 - A `[]byte` argument is refused, where Couchbase sends it as base64 (D44),
   because `params` has no form for bytes (D120).
