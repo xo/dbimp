@@ -118,7 +118,7 @@ func (t TLS) Config(enabled bool) (*tls.Config, error) {
 		}
 		cfg.RootCAs = pool
 	}
-	//nolint:gosec // The caller asks for it with tls_skip_verify, for a server that it cannot verify.
+	// The caller asks for this with tls_skip_verify, for a server that it cannot verify.
 	cfg.InsecureSkipVerify = t.SkipVerify
 	return cfg, nil
 }
