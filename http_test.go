@@ -5,6 +5,7 @@ import (
 	"database/sql/driver"
 	"errors"
 	"io"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -131,5 +132,50 @@ func TestStream(t *testing.T) {
 	}
 	if err := s.End(); !errors.Is(err, dbimp.ErrInvalidValue) {
 		t.Errorf("End with data after the value = %v, want ErrInvalidValue", err)
+	}
+}
+
+// failingBody returns a fault that is not the error of the context, as a
+// connection that the transport closed does.
+type failingBody struct{}
+
+func (failingBody) Read([]byte) (int, error) { return 0, net.ErrClosed }
+func (failingBody) Close() error             { return nil }
+
+// roundTripFunc is an http.RoundTripper.
+type roundTripFunc func(*http.Request) (*http.Response, error)
+
+func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
+
+func TestClientWrapsTheErrorOfTheContextInAFailedRead(t *testing.T) {
+	t.Parallel()
+	c := dbimp.NewClient(roundTripFunc(func(*http.Request) (*http.Response, error) {
+		return &http.Response{StatusCode: http.StatusOK, Body: failingBody{}}, nil
+	}), false)
+	for _, tt := range []struct {
+		name   string
+		cancel bool
+	}{{"a live context", false}, {"a context that ended", true}} {
+		ctx, cancel := context.WithCancel(t.Context())
+		req, err := http.NewRequestWithContext(ctx, http.MethodGet, "http://example.invalid/", nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		res, err := c.Do(req)
+		if err != nil {
+			t.Fatalf("%s: Do = %v", tt.name, err)
+		}
+		if tt.cancel {
+			cancel()
+		}
+		_, err = io.ReadAll(res.Body)
+		res.Body.Close()
+		cancel()
+		if !errors.Is(err, net.ErrClosed) {
+			t.Errorf("%s: the read error is %v, want the fault to stay in the chain", tt.name, err)
+		}
+		if got := errors.Is(err, context.Canceled); got != tt.cancel {
+			t.Errorf("%s: errors.Is(err, context.Canceled) = %v, want %v", tt.name, got, tt.cancel)
+		}
 	}
 }

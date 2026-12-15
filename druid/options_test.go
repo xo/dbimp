@@ -91,6 +91,13 @@ func (s *optionServer) requests() []map[string]any {
 	return b
 }
 
+// received returns how many bodies the server holds, and forgets none.
+func (s *optionServer) received() int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return len(s.bodies)
+}
+
 // queryContext returns the context of a body.
 func queryContext(b map[string]any) map[string]any {
 	m, _ := b["context"].(map[string]any)
@@ -284,11 +291,23 @@ func TestCancel(t *testing.T) {
 	t.Parallel()
 	s := &optionServer{}
 	db := s.open(t, "")
-	ctx, cancel := context.WithTimeout(t.Context(), 100*time.Millisecond)
+	// The test ends the context after the server has the query, so that a
+	// busy machine cannot end it before the request leaves.
+	ctx, cancel := context.WithCancel(t.Context())
+	go func() {
+		for s.received() == 0 {
+			select {
+			case <-ctx.Done():
+				return
+			case <-time.After(time.Millisecond):
+			}
+		}
+		cancel()
+	}()
 	_, err := db.ExecContext(ctx, "SLOW")
 	cancel()
-	if !errors.Is(err, context.DeadlineExceeded) {
-		t.Errorf("the error is %v, want context.DeadlineExceeded", err)
+	if !errors.Is(err, context.Canceled) {
+		t.Errorf("the error is %v, want context.Canceled", err)
 	}
 	cancelRows(t, db)
 	if _, err := db.ExecContext(t.Context(), "SELECT a FROM t"); err != nil {

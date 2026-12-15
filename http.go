@@ -3,7 +3,9 @@ package dbimp
 import (
 	"crypto/tls"
 	"database/sql/driver"
+	"errors"
 	"fmt"
+	"io"
 	"net"
 	"net/http"
 	"net/http/httptrace"
@@ -38,13 +40,61 @@ func NewTransport(cfg *tls.Config) *http.Transport {
 // step 9 of docs/DRIVER.md whether it follows a redirect. When a client
 // follows one to another host, net/http drops the Authorization header.
 func NewClient(rt http.RoundTripper, redirects bool) *http.Client {
-	c := &http.Client{Transport: rt}
+	c := &http.Client{Transport: contextTransport{rt: rt}}
 	if !redirects {
 		c.CheckRedirect = func(*http.Request, []*http.Request) error {
 			return http.ErrUseLastResponse
 		}
 	}
 	return c
+}
+
+// contextTransport wraps the body of each response, so that a read that fails
+// after the context of the request ended returns an error that wraps the
+// error of the context (D36). Without it, net/http returns the error of the
+// context or the error of the closed connection, whichever it sees first, and
+// a caller cannot tell a cancel from a fault.
+type contextTransport struct {
+	rt http.RoundTripper
+}
+
+// RoundTrip satisfies http.RoundTripper.
+func (t contextTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	res, err := t.rt.RoundTrip(req)
+	if err == nil && res.StatusCode != http.StatusSwitchingProtocols {
+		res.Body = &contextBody{ReadCloser: res.Body, ended: req.Context().Err}
+	}
+	return res, err
+}
+
+// CloseIdleConnections lets http.Client close the idle connections of the
+// transport that it wraps.
+func (t contextTransport) CloseIdleConnections() {
+	if c, ok := t.rt.(interface{ CloseIdleConnections() }); ok {
+		c.CloseIdleConnections()
+	}
+}
+
+// contextBody is the body of a response that can tell whether the context of
+// its request has ended. It holds the method Err of the context and not the
+// context, so that it can read after RoundTrip returns and cannot start any
+// work with the context.
+type contextBody struct {
+	io.ReadCloser
+
+	ended func() error
+}
+
+// Read reads from the body. It wraps the error of the context into a failed
+// read when the context has ended.
+func (b *contextBody) Read(p []byte) (int, error) {
+	n, err := b.ReadCloser.Read(p)
+	if err != nil && !errors.Is(err, io.EOF) {
+		if cerr := b.ended(); cerr != nil && !errors.Is(err, cerr) {
+			err = fmt.Errorf("reading the response: %w: %w", cerr, err)
+		}
+	}
+	return n, err
 }
 
 // Send sends req with c. It sends each request once, and never again after

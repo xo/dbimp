@@ -8,6 +8,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -68,6 +69,13 @@ func (s *fakeServer) requests() []map[string]any {
 	b := s.bodies
 	s.bodies = nil
 	return b
+}
+
+// received returns how many bodies the server holds, and forgets none.
+func (s *fakeServer) received() int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return len(s.bodies)
 }
 
 // queryOptions returns the query options of a body, by their keys.
@@ -228,15 +236,44 @@ func TestCancel(t *testing.T) {
 	for _, how := range []string{pinot.CancelKill, pinot.CancelNone} {
 		s := &fakeServer{}
 		db := s.open(t, "?cancel="+how)
-		ctx, cancel := context.WithTimeout(t.Context(), 100*time.Millisecond)
+		// The test ends the context after the server has the query, so that a
+		// busy machine cannot end it before the request leaves.
+		ctx, cancel := context.WithCancel(t.Context())
+		go func() {
+			for s.received() == 0 {
+				select {
+				case <-ctx.Done():
+					return
+				case <-time.After(time.Millisecond):
+				}
+			}
+			cancel()
+		}()
 		_, err := db.ExecContext(ctx, "SLOW")
 		cancel()
-		if !errors.Is(err, context.DeadlineExceeded) {
-			t.Errorf("%s: the error is %v, want context.DeadlineExceeded", how, err)
+		if !errors.Is(err, context.Canceled) {
+			t.Errorf("%s: the error is %v, want context.Canceled", how, err)
 		}
-		id := queryOptions(t, s.requests()[0])["clientQueryId"]
+		reqs := s.requests()
+		if len(reqs) == 0 {
+			t.Fatalf("%s: the server received no query", how)
+		}
+		id := queryOptions(t, reqs[0])["clientQueryId"]
+		// The cancel goes out after the call returns, so wait for it.
+		if how == pinot.CancelKill {
+			for deadline := time.Now().Add(5 * time.Second); time.Now().Before(deadline); time.Sleep(5 * time.Millisecond) {
+				s.mu.Lock()
+				n := len(s.cancels)
+				s.mu.Unlock()
+				if n > 0 {
+					break
+				}
+			}
+		} else {
+			time.Sleep(50 * time.Millisecond)
+		}
 		s.mu.Lock()
-		got := s.cancels
+		got := slices.Clone(s.cancels)
 		s.mu.Unlock()
 		want := []string{"/query/" + id + "?client=true"}
 		if how == pinot.CancelNone {
