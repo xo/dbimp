@@ -860,14 +860,14 @@ back, and a transaction worked. That closed this item.
    `information_schema` with `?`, which the driver binds on the server
    (D120).
 
-## W17. Read Databend in Arrow as well as JSON
+## W17. Read Databend in Arrow as well as JSON. Done.
 
 This item has the lowest priority of the backlog. A maintainer asked for it on
 2026-09-29, in D119. The Databend driver read JSON only. Arrow is a binary
 encoding, so it needed a maintainer's approval before any code (D13). A maintainer approved it
 on 2026-12-14, written here with the standard library, in the package
 `github.com/xo/dbimp/arrow` so that no other driver links it (D239). The work
-is done and staged, and D241 is proposed. A maintainer must confirm its choices before the item is closed.
+is done. A maintainer confirmed D241 and its choices on 2026-12-16.
 
 - Done: the measure on 1.2.881 and 1.2.976 is in [DATABEND.md](DATABEND.md), under "Arrow, measured on
   2026-12-14", and the exchanges are in `testdata/databend/`. A `Bitmap` arrives as bytes in Arrow.
@@ -877,8 +877,6 @@ is done and staged, and D241 is proposed. A maintainer must confirm its choices 
 - Not done: a `Variant` that arrives as JSONB, from 1.2.881 and from version 1 of 1.2.976, is refused with
   `dbimp.ErrNotSupported`. The driver does not decode JSONB.
 - Not done: an option of one statement for the encoding, which D109 allows if a maintainer wants it.
-- To close the item: a maintainer confirms the choices at the end of D241, and the status of D241 becomes
-  Decided.
 
 ## W18. Write the TDengine driver. Dropped.
 
@@ -1988,7 +1986,7 @@ no answer of its own (D181). Step 20 sent the requests below after the release, 
   `DBExecutionError`. `\copy` inserts with no transaction, because `BeginTx` fails
   with `dbimp.ErrNotSupported` (D20).
 
-## W40. Write a small parser for INSERT, UPDATE and DELETE
+## W40. Write a small parser for INSERT, UPDATE and DELETE. Done.
 
 A maintainer asked for it on 2026-10-10, with D190. The Cosmos DB driver reads only,
 because the SQL of Cosmos DB has no statement that writes, and a write is a REST
@@ -2001,8 +1999,7 @@ been named. The root package holds code that drivers share (D4), so a parser
 that two drivers use goes there.
 
 A maintainer decided the language on 2026-12-14: SQL write statements. The work is
-written and staged, and it waits for a maintainer to confirm D242, which is
-proposed.
+written, and a maintainer confirmed D242 on 2026-12-16.
 
 - Done. `dbimp.ParseWrite`, `dbimp.IsWrite`, `dbimp.Write` and `dbimp.WriteKind` in
   `write.go` of the root package, with table tests, error tests and a fuzz test
@@ -2016,8 +2013,8 @@ proposed.
   (`testdata/cosmos-write/`), replay tests (`cosmos/write_test.go`), and the
   integration test `TestIntegrationWrite` on the emulator.
 - Done. D242, COSMOS.md (Writes), DESIGN.md and the comments of the driver.
-- Open. A maintainer must confirm the choices that D242 lists. Then change D242 to
-  `Decided`, and write that D242 amends items 2 and 14 of D190, on both sides.
+- Done. A maintainer confirmed the choices that D242 lists. D242 amends items 2 and 14 of D190, on both
+  sides.
 - Open. The hosted account has not run the write requests, so the escape of a name
   with a slash or a tilde in a patch, an id that the service refuses, and the
   signature of an id with a space are not measured.

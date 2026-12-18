@@ -1,11 +1,11 @@
 # D242. SQL write statements for Cosmos DB, through a parser in the root package
 
-Status: Proposed. Amends D190.
+Status: Decided on 2026-12-16. Amends D190.
 
 W40 asked for a small parser for `INSERT`, `UPDATE` and `DELETE`, so that `usql` and `dbtpl` can write through the
 Cosmos DB driver. A maintainer decided the language on 2026-12-14: the statements are SQL. The grammar, the mapping to
-requests and the other rules below are a design of the driver session. A maintainer must confirm them. If a maintainer
-accepts this decision, items 2 and 14 of D190 no longer hold, because `Exec` then runs these three statements. The
+requests and the other rules below are a design of the driver session. A maintainer confirmed them on 2026-12-16.
+Items 2 and 14 of D190 no longer hold, because `Exec` runs these three statements. The
 other items of D190 stand.
 
 The SQL of Cosmos DB has no statement that writes. A write is a request on one document. The emulator
@@ -123,7 +123,7 @@ needs several rows to be one unit can use a batch through the REST API, which th
 other statement fails with `dbimp.ErrNotSupported`, as before, and a `SELECT` goes through `QueryContext`. `Query` of an
 `INSERT` still goes to the server as a query and gets its HTTP 400.
 
-## What the driver session chose, for a maintainer to confirm
+## What the driver session chose, which a maintainer confirmed on 2026-12-16
 
 1. The grammar above, and that the parser is in the root package with the names `ParseWrite`, `IsWrite`, `Write`,
    `WriteKind` and `Condition`.

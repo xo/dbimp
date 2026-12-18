@@ -261,5 +261,5 @@ D72 moved the decisions here from `docs/PLAN.md`. Work items are in
 | [D238](D238-the-tls-options-of-the-hosted-http-drivers.md) | Four drivers take the options tls_ca, tls_server_name and tls_skip_verify | Decided on 2026-12-14 |
 | [D239](D239-arrow-is-approved-in-a-package-of-its-own.md) | Arrow is approved, written here, in a package of its own | Decided on 2026-12-14 |
 | [D240](D240-the-protocol-of-the-exasol-driver-defaults-to-3.md) | The key protocol of the Exasol driver defaults to 3 | Decided on 2026-12-14. Amends D205 |
-| [D241](D241-databend-reads-arrow-with-the-key-encoding.md) | Databend reads Arrow with the key encoding | Proposed |
-| [D242](D242-sql-write-statements-for-cosmos-db-through-a-parser-in-the-root-package.md) | SQL write statements for Cosmos DB, through a parser in the root package | Proposed. Amends D190 |
+| [D241](D241-databend-reads-arrow-with-the-key-encoding.md) | Databend reads Arrow with the key encoding | Decided on 2026-12-16 |
+| [D242](D242-sql-write-statements-for-cosmos-db-through-a-parser-in-the-root-package.md) | SQL write statements for Cosmos DB, through a parser in the root package | Decided on 2026-12-16. Amends D190 |

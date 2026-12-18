@@ -1,6 +1,6 @@
 # D241. Databend reads Arrow with the key encoding
 
-Status: Proposed.
+Status: Decided on 2026-12-16.
 
 D239 approved Arrow for the Databend driver and put its code in the package `github.com/xo/dbimp/arrow`. This
 decision says how the driver uses it. It follows the measure in [DATABEND.md](../DATABEND.md), under "Arrow,
@@ -41,7 +41,7 @@ measured on 2026-12-14". It is the work of W17 in [BACKLOG.md](../BACKLOG.md).
 - There is no option for one statement. The key does not change from one statement to the next in practice, and
   D109 gives an option to a key that does.
 
-## What a maintainer must confirm
+## What a maintainer confirmed on 2026-12-16
 
 - That the name is `encoding`, and not `query_result_format`, which the Go driver uses.
 - That JSON stays the default.
