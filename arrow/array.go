@@ -406,7 +406,7 @@ func (b *batch) offsetBuffer(a *Array) error {
 		} else {
 			o = uint64(binary.LittleEndian.Uint32(v[4*i:]))
 		}
-		if o < prev || o > math.MaxInt32*2 {
+		if o < prev || o > math.MaxInt32*2 || o > math.MaxInt {
 			return fmt.Errorf("the offset %d at %d is not in order or too large: %w", o, i, ErrInvalid)
 		}
 		prev = o

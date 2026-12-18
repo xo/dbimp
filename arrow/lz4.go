@@ -49,13 +49,15 @@ func lz4Inflate(src []byte, size int64) ([]byte, error) {
 		if pos+4 > len(src) {
 			return nil, fmt.Errorf("decoding LZ4: the frame is cut short: %w", ErrInvalid)
 		}
-		n := int(binary.LittleEndian.Uint32(src[pos:]))
+		// The size stays a uint32 until the flag is cleared, because the
+		// flag does not fit in an int of 32 bits.
+		head := binary.LittleEndian.Uint32(src[pos:])
 		pos += 4
-		if n == 0 {
+		if head == 0 {
 			break
 		}
-		stored := n&0x80000000 != 0
-		n &^= 0x80000000
+		stored := head&0x80000000 != 0
+		n := int(head &^ 0x80000000)
 		if n > maxBlock || pos+n+blockSum > len(src) {
 			return nil, fmt.Errorf("decoding LZ4: a block of %d bytes: %w", n, ErrInvalid)
 		}
