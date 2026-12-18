@@ -1,0 +1,31 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/dbimp_wr/_update/m1",
+    "query": "refresh=true",
+    "header": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "REDACTED"
+      ],
+      "Accept": [
+        "application/json"
+      ]
+    },
+    "body": "{\"doc\":{\"n\":\"abc\"}}"
+  },
+  "response": {
+    "status": 400,
+    "header": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "X-Elastic-Product": [
+        "Elasticsearch"
+      ]
+    },
+    "body": "{\"error\":{\"root_cause\":[{\"type\":\"document_parsing_exception\",\"reason\":\"[1:6] failed to parse field [n] of type [long] in document with id 'm1'. Preview of field's value: 'abc'\"}],\"type\":\"document_parsing_exception\",\"reason\":\"[1:6] failed to parse field [n] of type [long] in document with id 'm1'. Preview of field's value: 'abc'\",\"caused_by\":{\"type\":\"illegal_argument_exception\",\"reason\":\"For input string: \\\"abc\\\"\"}},\"status\":400}"
+  }
+}

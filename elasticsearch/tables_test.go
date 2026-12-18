@@ -68,7 +68,7 @@ func TestTables(t *testing.T) {
 		"driver.Validator":                      "A connection holds nothing on the server, so it is always valid.",
 		"driver.NamedValueChecker":              "It keeps an Option and a uint64, which the driver refuses above the range of int64 (D167), and hands every other value to database/sql.",
 		"driver.QueryerContext":                 "The server binds each argument from the array params (D167).",
-		"driver.ExecerContext":                  "Exec reads the result to its end. SQL takes no write, so RowsAffected fails (D163).",
+		"driver.ExecerContext":                  "An `INSERT`, an `UPDATE` or a `DELETE` is a write to the document API, and RowsAffected counts the documents (D243). Any other statement goes to the SQL API, which Exec reads to its end. SQL takes no write, so RowsAffected of that result fails (D163).",
 		"driver.ConnPrepareContext":             "A prepared statement runs as its text, with its arguments, each time.",
 		"driver.ConnBeginTx":                    "BeginTx fails with dbimp.ErrNotSupported, because Elasticsearch has no transactions (D167).",
 		"driver.RowsColumnScanner":              "A value is decoded when its row is read, and assigned when it is scanned.",

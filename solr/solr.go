@@ -4,9 +4,11 @@
 //
 //	db, err := sql.Open("solr", "solr://admin:pass@localhost:8983/books")
 //
-// The driver reads only. The SQL of Solr refuses INSERT, UPDATE and DELETE,
-// and the driver returns that refusal (D163). The server binds no argument,
-// so the driver writes each one into the statement as a literal (D166). The
+// A SELECT runs on the SQL handler. The SQL of Solr refuses INSERT, UPDATE
+// and DELETE (D163), so Exec turns each of the three, on one document, into a
+// request to the update handler of the collection that its table names
+// (D243). The server binds no argument, so the driver writes each one of a
+// SELECT into the statement as a literal (D166). The
 // answer names no type, so the driver reads the type of each column from
 // metadata.COLUMNS and from the luke handler, once for each table and
 // connection, and decodes each value by it (D166). Each request asks for the

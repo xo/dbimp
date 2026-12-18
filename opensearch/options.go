@@ -20,6 +20,7 @@ type options struct {
 	fetchSize int
 	params    map[string]any
 	database  string
+	readonly  bool
 }
 
 // WithOptions returns a context that carries opts. Each statement started
@@ -38,11 +39,12 @@ func WithTimeout(d time.Duration) Option {
 	return func(o *options) { o.timeout = d }
 }
 
-// WithReadonly asks that the statement write nothing. SQL in OpenSearch takes
-// no write of any kind (D163), so every statement is read-only, and the
-// option changes nothing.
-func WithReadonly(bool) Option {
-	return func(*options) {}
+// WithReadonly asks that the statement write nothing. A statement of INSERT,
+// UPDATE or DELETE that runs with WithReadonly(true) fails with
+// dbimp.ErrInvalidValue before it sends a request (D243). A SELECT is not
+// affected.
+func WithReadonly(readonly bool) Option {
+	return func(o *options) { o.readonly = readonly }
 }
 
 // WithParameter sets any key of the body of POST /_plugins/_sql by its name,
@@ -51,8 +53,10 @@ func WithReadonly(bool) Option {
 // sets itself, as in Couchbase, so "fetch_size" replaces the page size of the
 // driver, and 0 turns paging off. The key applies to the first request of a
 // statement and not to the request for each next page, which sends only the
-// cursor. A statement with "filter" runs in the legacy engine of the server,
-// whose types, errors and pages differ (measured).
+// cursor. A statement of INSERT, UPDATE or DELETE ignores the key, because
+// it is no request of the SQL plugin (D243). A statement with "filter" runs in
+// the legacy engine of the server, whose types, errors and pages differ
+// (measured).
 func WithParameter(name string, value any) Option {
 	return func(o *options) {
 		if o.params == nil {

@@ -24,6 +24,7 @@ type options struct {
 	catalog   string
 	params    map[string]any
 	database  string
+	readonly  bool
 }
 
 // WithOptions returns a context that carries opts. Each statement started
@@ -42,11 +43,12 @@ func WithTimeout(d time.Duration) Option {
 	return func(o *options) { o.timeout = d }
 }
 
-// WithReadonly asks that the statement write nothing. SQL in Elasticsearch
-// takes no write of any kind (D163), so every statement is read-only, and
-// the option changes nothing.
-func WithReadonly(bool) Option {
-	return func(*options) {}
+// WithReadonly asks that the statement write nothing. With true, an INSERT,
+// an UPDATE or a DELETE fails with dbimp.ErrInvalidValue before it sends a
+// request (D243). A statement that the SQL API runs writes nothing in any
+// case (D163), so the option changes nothing for it.
+func WithReadonly(on bool) Option {
+	return func(o *options) { o.readonly = on }
 }
 
 // WithParameter sets any key of the body of POST /_sql by its name, such as

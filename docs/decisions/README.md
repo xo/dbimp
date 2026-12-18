@@ -183,7 +183,7 @@ D72 moved the decisions here from `docs/PLAN.md`. Work items are in
 | [D160](D160-avatica-keeps-the-calendar-and-binds-no-array.md) | Avatica keeps the calendar of the server and binds no array | Decided |
 | [D161](D161-a-driver-tests-each-product-it-recorded.md) | A driver tests each product that it recorded | Decided |
 | [D162](D162-six-http-targets-after-avatica.md) | Six HTTP targets after Avatica | Decided |
-| [D163](D163-read-only-targets-and-dynamodb-columns.md) | Read-only targets, the caps of OpenSearch, and DynamoDB columns | Decided |
+| [D163](D163-read-only-targets-and-dynamodb-columns.md) | Read-only targets, the caps of OpenSearch, and DynamoDB columns | Decided. Amended by D243 |
 | [D164](D164-the-druid-driver.md) | The Druid driver | Decided |
 | [D165](D165-the-drill-driver.md) | The Drill driver | Decided |
 | [D166](D166-the-solr-driver.md) | The Solr driver | Decided |
@@ -263,3 +263,4 @@ D72 moved the decisions here from `docs/PLAN.md`. Work items are in
 | [D240](D240-the-protocol-of-the-exasol-driver-defaults-to-3.md) | The key protocol of the Exasol driver defaults to 3 | Decided on 2026-12-14. Amends D205 |
 | [D241](D241-databend-reads-arrow-with-the-key-encoding.md) | Databend reads Arrow with the key encoding | Decided on 2026-12-16 |
 | [D242](D242-sql-write-statements-for-cosmos-db-through-a-parser-in-the-root-package.md) | SQL write statements for Cosmos DB, through a parser in the root package | Decided on 2026-12-16. Amends D190 |
+| [D243](D243-sql-write-statements-for-elasticsearch-opensearch-and-solr.md) | SQL write statements for Elasticsearch, OpenSearch and Solr | Proposed. Amends D163 and D242 |

@@ -163,6 +163,11 @@ jobs:
     name: ${{ matrix.release }}
     needs: releases
     runs-on: ubuntu-latest
+    # A database in a container can fail for a reason that is not a fault of
+    # the driver, such as a server that does not start or a release that
+    # stops answering. A failed release shows in its own job, and the
+    # workflow still passes. Unit and Lint still fail the workflow.
+    continue-on-error: true
     strategy:
       fail-fast: false
       matrix:

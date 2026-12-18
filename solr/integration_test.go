@@ -56,6 +56,10 @@ var (
 	collReviews = prefix + "_reviews"
 	collInf     = prefix + "_inf"
 	collAlias   = prefix + "_alias"
+	// collWrite takes the writes of D243, and collLossy has a field that an
+	// atomic update drops.
+	collWrite = prefix + "_write"
+	collLossy = prefix + "_lossy"
 )
 
 // visible bounds the time that a write takes to answer a query.
@@ -271,7 +275,7 @@ func (o orderedCommands) MarshalJSON() ([]byte, error) {
 
 // fixture makes the collections of the run, and fills them.
 func fixture(ctx context.Context, a *api) error {
-	for _, name := range []string{collMain, collAuthors, collBooks, collReviews, collInf} {
+	for _, name := range []string{collMain, collAuthors, collBooks, collReviews, collInf, collWrite, collLossy} {
 		if err := a.makeCollection(ctx, name); err != nil {
 			return fmt.Errorf("making %s: %w", name, err)
 		}
@@ -306,6 +310,15 @@ func fixture(ctx context.Context, a *api) error {
 		{collBooks, f{"add-field": []f{{"name": "title", "type": "string"}, {"name": "author_id", "type": "string"}, {"name": "pubyear", "type": "pint"}}}},
 		{collReviews, f{"add-field": []f{{"name": "book_id", "type": "string"}, {"name": "stars", "type": "pint"}, {"name": "body", "type": "text_general"}}}},
 		{collInf, f{"add-field": []f{{"name": "n_d", "type": "pdouble"}, {"name": "n_f", "type": "pfloat"}, {"name": "n_ds", "type": "pdoubles"}}}},
+		{collWrite, f{"add-field": []f{
+			{"name": "name", "type": "string"}, {"name": "n", "type": "pint"}, {"name": "big", "type": "plong"},
+			{"name": "d", "type": "pdouble"}, {"name": "dt", "type": "pdate"}, {"name": "bin", "type": "binary"},
+			{"name": "b", "type": "boolean"}, {"name": "u", "type": "string"}, {"name": "tags", "type": "strings"},
+			{"name": "note", "type": "text_general"}, {"name": "dvonly", "type": "string", "stored": false, "docValues": true},
+		}}},
+		{collLossy, f{"add-field": []f{
+			{"name": "name", "type": "string"}, {"name": "hidden", "type": "string", "stored": false, "docValues": false},
+		}}},
 	}
 	for _, s := range steps {
 		if err := a.schema(ctx, s.collection, s.body); err != nil {
@@ -338,7 +351,7 @@ func fixture(ctx context.Context, a *api) error {
 // teardown removes what fixture made.
 func teardown(ctx context.Context, a *api) error {
 	errs := []error{a.ok(ctx, http.MethodGet, "/solr/admin/collections?action=DELETEALIAS&name="+collAlias, nil)}
-	for _, name := range []string{collMain, collAuthors, collBooks, collReviews, collInf} {
+	for _, name := range []string{collMain, collAuthors, collBooks, collReviews, collInf, collWrite, collLossy} {
 		errs = append(errs, a.dropCollection(ctx, name))
 	}
 	return errors.Join(errs...)

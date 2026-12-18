@@ -2246,3 +2246,17 @@ sentence for each option, and check the others in the same way.
 The site `dbimp-site` asked for it on 2026-12-14 (its item W5). The table of drivers in `README.md` has no port for the
 hosted drivers and for `influxdb`, `libsql` and `dynamodb`, so the data of the site has an empty port for each. Add the
 port that the driver uses by default, or write that the driver has none because the service is hosted.
+
+## W60. Write documents in Elasticsearch, OpenSearch and Solr with INSERT, UPDATE and DELETE
+
+A maintainer asked for it on 2026-12-18, after W40. The survey of the drivers is in D243. The work is written and
+staged, and D243 is proposed.
+
+- Done: `elasticsearch`, `opensearch` and `solr` run the three statements on one document (`write.go` in each
+  package), with replay tests, an integration test `TestIntegrationWrite` and a recording under
+  `testdata/<driver>-write/`.
+- Open: a maintainer must confirm the choices at the end of D243. Then change D243 to `Decided`.
+- Done: Elasticsearch and OpenSearch share the rules of `refresh=true` and the guard of a missing index.
+- Open: `document`, `literal` and `rowError` are near copies in `cosmos`, `elasticsearch`, `opensearch` and `solr`.
+  Move them into the root package if a maintainer wants it.
+- Open: the requests to the consumers (step 16 of [DRIVER.md](DRIVER.md)) wait for a release.

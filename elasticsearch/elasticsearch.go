@@ -5,11 +5,12 @@
 //
 //	db, err := sql.Open("elasticsearch", "elasticsearch://elastic:pass@localhost:9200")
 //
-// The driver reads only. SQL in Elasticsearch takes SELECT, SHOW, DESCRIBE
-// and SYS, and the server refuses every write with a parse error, which the
-// driver returns (D163). A write goes through the document API of the
-// server, which the driver does not speak. The server binds each argument
-// from the array params. The driver reads each page one token at a time,
+// SQL in Elasticsearch takes SELECT, SHOW, DESCRIBE and SYS, and the server
+// refuses every write with a parse error (D163). The driver writes with
+// three statements instead, INSERT, UPDATE and DELETE, each on one document,
+// and sends each one to the document API of the server (D243). The table is
+// the index, and the column _id is the id of the document. The server binds
+// each argument of a query from the array params. The driver reads each page one token at a time,
 // follows the cursor to the last page, and closes the cursor of a result
 // that the caller leaves before the end (D167). A failure on a later page
 // wraps dbimp.ErrIncomplete (D107). The server cancels the statement when

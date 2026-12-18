@@ -44,7 +44,8 @@ measured says so. The sources, each read on 2026-10-01, are these:
   `EXPLAIN`, `SELECT`, `SHOW`, `SYS`, `WITH` and `(` (recorded: "crud:
   insert", "crud: update", "crud: delete", "schema: create table" and
   "begin a transaction"). A write goes through the document API, such as
-  `PUT /<index>/_doc/<id>` (recorded: "document: index a document").
+  `PUT /<index>/_doc/<id>` (recorded: "document: index a document"). The
+  driver sends `INSERT`, `UPDATE` and `DELETE` there (D243, and Writes below).
 - The priority is P1 ([TARGETS.md](TARGETS.md)). A maintainer gave Elasticsearch and
   OpenSearch a driver each (D162).
 - `dburl` has no scheme for Elasticsearch (measured with `grep` in
@@ -534,6 +535,73 @@ The match is false for:
   request that the manifest numbers 024).
 - Every other status.
 
+## Writes
+
+D243 amends D163. The SQL API of Elasticsearch takes no write, but the document API takes a write on one
+document, and the driver reads a statement of the three kinds below with `dbimp.ParseWrite`, as D242 does
+for Cosmos DB. `Exec` sends `INSERT`, `UPDATE` and `DELETE` to that API. `Query` still sends every statement
+to the SQL API. Every other statement that `Exec` receives goes to the SQL API, as before. The recorded
+requests are in `testdata/elasticsearch-write/` (measured on `elasticsearch-9.5.7` on 2026-12-18, the one
+release that `dbrun` lists now).
+
+- The table of the statement is the index, and the name of a table with a schema fails with
+  `dbimp.ErrNotSupported`. The column `_id` is the id of the document. It is never a field of the document,
+  because the server answers `document_parsing_exception` for a field of that name (measured with `curl`).
+- An id is text, or an integer that the driver writes in decimal. An id that is empty, `.` or `..`, or that
+  is longer than 512 bytes, fails with `dbimp.ErrInvalidValue` before any request. The driver escapes the id
+  and the index in the path (recorded: "an id with a space and a slash" and "an id with a letter outside
+  ASCII").
+- `INSERT INTO t (_id, a, b) VALUES (...)` is `PUT /t/_create/<id>`, which creates the document and fails with
+  HTTP 409 `version_conflict_engine_exception` for an id that exists (recorded: "an insert of an id that
+  exists"). `INSERT INTO t (a, b) VALUES (...)` has no `_id`, so it is `POST /t/_doc`, and the server makes
+  the id. A row is one request, and a statement with many rows sends one request for each row, in order. The
+  rows are not one transaction. The first row that fails stops the statement, the error names the row, and
+  the rows before it stay written.
+- The first request of an `INSERT` is `GET /t/_count?terminate_after=1`, which fails with HTTP 404
+  `index_not_found_exception` when the index `t` does not exist, and then no document is written (recorded: "the
+  guard of an insert: the index does not exist"). The reason is that `PUT /t/_create/<id>` makes the index with
+  the mapping that the server guesses (recorded: "an index that does not exist is made by an insert"), because
+  `action.auto_create_index` is true by default, and the SQL of Elasticsearch has no `CREATE TABLE`. A table
+  that does not exist is then a mistake of the caller (D243). The request needs only the permission to read.
+- `UPDATE t SET a = 1, b = 2 WHERE _id = 'x'` is two requests. The first is `GET /t/_doc/<id>?_source=false`,
+  and the second is `POST /t/_update/<id>` with the body `{"doc": {"a": 1, "b": 2}}` (recorded: "an update: the
+  document exists" and "the partial document"). The server merges that partial document into the source. A
+  column that the statement names is replaced, a column that it leaves out stays, and an object is merged
+  with the object that the document holds, so `SET o = {"a": 9}` keeps `o.b` (recorded: "an update: an object
+  that merges"). A `NULL` sets the field to null, and does not remove it. The `UPDATE` cannot remove a field.
+- The first request of an `UPDATE` is there because `POST /t/_update/<id>` makes the index `t` when it does
+  not exist, and then answers `document_missing_exception` (measured with `curl`: the index
+  `nope_idx2` existed after the request). `GET` makes no index. It answers HTTP 404 with `"found": false` for
+  a missing document, and HTTP 404 with `index_not_found_exception` for a missing index (recorded: "an update
+  of a document that does not exist: the read" and "an update of an index that does not exist: the read").
+- `DELETE FROM t WHERE _id = 'x'` is `DELETE /t/_doc/<id>`. A document that does not exist answers HTTP 404
+  with `"result": "not_found"`, and that is no error (recorded: "a delete of a document that does not
+  exist"). An index that does not exist answers HTTP 404 with `index_not_found_exception`, and that is an
+  error (recorded: "a delete in an index that does not exist").
+- The WHERE of an `UPDATE` and of a `DELETE` is one condition on `_id`. Another condition, an `OR`, a
+  range, or no WHERE fails with `dbimp.ErrNotSupported`, because the document API acts on one id. An
+  `UPDATE` that sets `_id` fails with `dbimp.ErrInvalidValue`.
+- `RowsAffected` is the number of documents that the statement created, updated or deleted. An `UPDATE` of a
+  document that holds the values already counts the document, although the server answers `"result":
+  "noop"` (recorded: "an update: the same values, which the server answers with noop"). An `UPDATE` or a
+  `DELETE` of a document that does not exist counts none. `LastInsertId` fails with `dbimp.ErrNotSupported`,
+  because the id is text.
+- The requests that change a document, and the last row of an `INSERT`, carry `refresh=true`. A search
+  reads a view of the shards that the server refreshes once a second, so a `SELECT` after an `INSERT` found no
+  row without it (measured with `curl`: `SELECT n FROM idx WHERE n=100` gave no row after the create). The
+  request then returns when the view holds the change. `refresh=wait_for` waits for the next refresh instead,
+  and never returns for an index whose `refresh_interval` is -1 (measured on OpenSearch, D243), so the driver
+  does not send it. The `GET` of an `UPDATE` is real time, and it needs no refresh.
+- `WithReadonly(true)` fails a write with `dbimp.ErrInvalidValue` before it sends a request. A write also
+  fails with `dbimp.ErrNotSupported` when `WithTimeout`, `WithParameter` or the key `catalog` is set, because
+  those apply to a query and the driver would drop them with no sign. A caller ends a write with its context.
+- The ordinary user of the dbmeta entry cannot write, and the server answers HTTP 403 (`TestIntegrationWrite`,
+  "the ordinary user"). The `Error` holds the status as for any request.
+- The tests are `write_test.go`, which replays the recording, and `TestIntegrationWrite`, which skips when
+  `ELASTICSEARCH_DSN` is empty. A recorded exchange of a release that `dbrun` no longer starts is not recorded
+  again. 8.19.22, 9.4.6 and 9.5.3 were not measured for writes, because `dbrun` lists `elasticsearch-9.5.7`
+  only, so a maintainer must run the integration test on each release that it lists later.
+
 ## Principals
 
 These facts were recorded as `dbmeta_user` on each release:
@@ -612,7 +680,7 @@ TestTables ./elasticsearch` to write it.
 | `driver.Validator` | no | A connection holds nothing on the server, so it is always valid. |
 | `driver.NamedValueChecker` | yes | It keeps an Option and a uint64, which the driver refuses above the range of int64 (D167), and hands every other value to database/sql. |
 | `driver.QueryerContext` | yes | The server binds each argument from the array params (D167). |
-| `driver.ExecerContext` | yes | Exec reads the result to its end. SQL takes no write, so RowsAffected fails (D163). |
+| `driver.ExecerContext` | yes | An `INSERT`, an `UPDATE` or a `DELETE` is a write to the document API, and RowsAffected counts the documents (D243). Any other statement goes to the SQL API, which Exec reads to its end. SQL takes no write, so RowsAffected of that result fails (D163). |
 | `driver.ConnPrepareContext` | yes | A prepared statement runs as its text, with its arguments, each time. |
 | `driver.ConnBeginTx` | yes | BeginTx fails with dbimp.ErrNotSupported, because Elasticsearch has no transactions (D167). |
 | `driver.RowsColumnScanner` | yes | A value is decoded when its row is read, and assigned when it is scanned. |
@@ -787,8 +855,9 @@ A count is a test or a subtest, and each principal is a subtest. The tests make
 their indices as the administrator, with the name of the run as the prefix,
 and the prefix starts with `dbmeta` so that the ordinary user can read it.
 `TestMain` removes every index of the run, also when a test fails. SQL takes no
-write, so the administrator writes through the document API, and each principal
-reads through the driver.
+write, so the administrator writes the indices of the other tests through the
+document API, and each principal reads through the driver. `TestIntegrationWrite`
+writes through the driver (Writes).
 
 The round trip stores every type that `features.json` marks yes in a field of
 that type, with the values of DRIVER.md: NULL, the zero value, the smallest and
@@ -845,8 +914,9 @@ above.
 
 The differences that a caller sees:
 
-- Every write fails with the parse error of the server, because SQL takes none
-  (D163).
+- The SQL API takes no write (D163), so the driver sends `INSERT`, `UPDATE` and
+  `DELETE` on one document to the document API (D243), where Couchbase runs
+  them as SQL++. Any other write fails with the parse error of the server.
 - A statement has no database, and `WithDatabase` fails (D167).
 - A result comes in pages, and an error on a later page fails the rows with
   `dbimp.ErrIncomplete` after exactly the rows that arrived (D167).
@@ -864,12 +934,12 @@ The differences that a caller sees:
 | --- | --- | --- |
 | Size, without tests, on 2026-10-07 | About 1300 lines in 8 files | About 1600 lines in 8 files |
 | `Config` | `QueryContext`, `ScanConsistency`, `Timeout`, `Durability`, `TxTimeout` | `Host`, `Port`, `TLS`, `Auth`, `User`, `Password`, `FetchSize`, `TimeZone`, `FieldMultiValueLeniency`, `Catalog` (D167) |
-| Options for one statement | Six `With` options for one statement, through `WithOptions` or an argument, and two for `BeginTx`, through `WithOptions` only (D40, D46 and D109). `WithDatabase` sets `query_context`, as `WithQueryContext` does. `WithParameter` sets any key of the body | `WithTimeout`, `WithReadonly`, `WithParameter`, `WithDatabase`, `WithFetchSize`, `WithTimeZone`, `WithFieldMultiValueLeniency` and `WithCatalog`, through `WithOptions` or an argument (D109). `WithTimeout` sends `request_timeout`. `WithReadonly` changes nothing, because every statement is read-only. `WithDatabase` gives `dbimp.ErrNotSupported`. `WithParameter` sets any key of the body of the first request |
+| Options for one statement | Six `With` options for one statement, through `WithOptions` or an argument, and two for `BeginTx`, through `WithOptions` only (D40, D46 and D109). `WithDatabase` sets `query_context`, as `WithQueryContext` does. `WithParameter` sets any key of the body | `WithTimeout`, `WithReadonly`, `WithParameter`, `WithDatabase`, `WithFetchSize`, `WithTimeZone`, `WithFieldMultiValueLeniency` and `WithCatalog`, through `WithOptions` or an argument (D109). `WithTimeout` sends `request_timeout`. `WithReadonly(true)` refuses an `INSERT`, an `UPDATE` and a `DELETE` before the driver sends a request (D243). `WithDatabase` gives `dbimp.ErrNotSupported`. `WithParameter` sets any key of the body of the first request |
 | Arguments | Sent to the server as `args` and `$name` | Sent as `params`, a JSON array of plain values. A `time.Time` is a string in ISO 8601 in UTC. A named argument, a `[]byte`, a `uint64` above `int64`, `NaN` and an infinity are refused (`elasticsearch/types.go` and `elasticsearch/conn.go`) |
 | Rows | `dbimp.ObjectRows` from the root package, after the driver reads the signature | `dbimp.ArrayRows` for each page, and a reader of the members of the page around it, which follows the cursor (`elasticsearch/rows.go`) |
 | Types of the columns | `ColumnTypeDatabaseTypeName` and `ColumnTypeScanType` from the signature, and `ColumnTypeNullable` | `ColumnTypeDatabaseTypeName`, the type in upper case, `ColumnTypeScanType` and `ColumnTypeNullable`. Every column can be NULL |
 | Values | `int64`, `float64`, or `*apd.Decimal` for an integer too large for `int64`. Bytes are decoded from base64 (D44) | By the type of the column, as the type table says: `uint64` for `unsigned_long`, `time.Time`, `dbimp.Date`, `dbimp.OffsetTime`, `dbimp.Interval` for a period of months, `time.Duration` for a length of time, `[]byte` and `string` for a geometry (D135 and D167) |
-| Result of `Exec` | `RowsAffected` from `metrics.mutationCount` | `RowsAffected` and `LastInsertId` return `dbimp.ErrNotSupported`, because SQL changes no rows (D163) |
+| Result of `Exec` | `RowsAffected` from `metrics.mutationCount` | `RowsAffected` counts the documents of an `INSERT`, an `UPDATE` or a `DELETE`. `LastInsertId` and the `RowsAffected` of any other statement return `dbimp.ErrNotSupported` (D163 and D243) |
 | Transactions | `BeginTx` sends `BEGIN WORK`. `ReadOnly` sends `readonly` | `BeginTx` returns `dbimp.ErrNotSupported` (D167) |
 | Reset of a session | `ResetSession`, which it keeps as a guard (D41 and D102), and `IsValid` | None. A connection holds nothing on the server |
 | Cancel | The request carries the context, and `net/http` stops it when the context ends (D36 and D42) | The same. The server cancels the task. Rows that the caller closes early close the cursor with `POST /_sql/close` and a limit of 5 seconds (D167) |
@@ -883,10 +953,11 @@ The differences that a caller sees:
   Couchbase gives JSON shapes (D135 and D167).
 - The ten day-time intervals are a `time.Duration`, and the year-month intervals
   are a `dbimp.Interval` (D167, item 3).
-- `RowsAffected` always returns an error, where Couchbase counts every
+- `RowsAffected` counts the documents of a write that the driver sends (D243),
+  and returns an error for any other statement, where Couchbase counts every
   statement by `mutationCount` (D163).
-- `WithReadonly` succeeds and does nothing, where Couchbase sends `readonly`,
-  because SQL takes no write (D163).
+- `WithReadonly(true)` refuses a write before the driver sends a request, where
+  Couchbase sends `readonly` (D243).
 - The rows keep the context of the statement for the next page, where the rows
   of Couchbase hold none (Open questions, 6).
 - `Close` before the end can read the rest of the current page to close the

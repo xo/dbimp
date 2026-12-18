@@ -27,7 +27,9 @@ import (
 // holds want.
 func refused(t *testing.T, db *sql.DB, query, want string) {
 	t.Helper()
-	_, err := db.ExecContext(t.Context(), query)
+	// Query sends every statement to the SQL API. Exec sends an INSERT, an
+	// UPDATE and a DELETE to the document API instead (D243).
+	_, _, err := readAll(t, db, query)
 	e, ok := errors.AsType[*elasticsearch.Error](err)
 	if !ok || e.HTTPStatus != http.StatusBadRequest || e.Type != "parsing_exception" || !strings.Contains(err.Error(), want) {
 		t.Errorf("%q gave %v, want the parse error of the server with %q", query, err, want)
@@ -61,8 +63,9 @@ func expect(t *testing.T, query string, want [][]any, opts ...any) {
 var crudMapping = map[string]any{"mappings": map[string]any{"properties": map[string]any{"id": m("integer"), "s": m("keyword"), "n": m("long")}}}
 
 // TestIntegrationCRUD holds each statement of CRUD on three indices. SQL
-// refuses INSERT, UPDATE and DELETE, and the driver returns the refusal
-// (D163). The administrator writes through the document API instead: an
+// refuses INSERT, UPDATE and DELETE, and the driver returns the refusal of a
+// query (D163). The driver writes them through Exec as D243 says, and
+// TestIntegrationWrite holds that. The administrator writes through the document API instead: an
 // index, an update, an upsert and a delete. Each principal reads the result
 // through the driver, and compares every value that it returns with the value
 // that the test wrote.

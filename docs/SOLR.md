@@ -54,7 +54,9 @@ that is not measured says so. The sources are these:
   write goes through the update handler, which is not SQL (recorded: "crud:
   sql insert", "crud: sql update", "crud: sql delete" and "crud: insert").
   DRIVER.md says to stop and ask a maintainer when a server refuses one of insert,
-  update and delete. See the open questions.
+  update and delete. D163 made the driver read only. D243 amends it: the
+  driver turns an `INSERT`, an `UPDATE` and a `DELETE` on one document into
+  requests to the update handler. See Writes.
 
 ## Requests
 
@@ -376,7 +378,133 @@ These facts come from the sources, and are not measured:
 - The JDBC driver has `commit` and `rollback` that do nothing (the JDBC
   driver).
 - A document can carry `_version_` for a check of optimistic concurrency on
-  one document (Gemini).
+  one document (Gemini). The driver uses it for a write, and Writes holds the
+  measure.
+
+## Writes
+
+D243 amends D163. An `INSERT`, an `UPDATE` or a `DELETE` that `dbimp.ParseWrite`
+reads goes to the update handler of the collection that its table names, and
+every other statement goes to the SQL handler as before. The measures below
+were made on `solr-9.9.0`, `solr-9.10.1`, `solr-10.0.0` and `solr-10.1.0` on
+2026-12-18, as the administrator, and the four releases gave the same answer
+unless the text says so. The exchanges are in `testdata/solr-write/`, with the
+script `requests.json` that recorded them.
+
+These facts were measured on the update handler:
+
+- `POST /solr/<collection>/update` takes an array of documents. One object is
+  a command, so `{"id":"a1"}` fails with HTTP 400 and the text `Unknown
+  command 'id'`.
+- A document with the field `_version_` of -1 is added only if no document has
+  its id. If one has, the server answers HTTP 409 and `version conflict for
+  b1 expected=-1 actual=...`, and the document stays as it was.
+- An atomic update is a document with `{"set": value}` for each field that
+  changes. With `_version_` of 1 it works only on a document that exists. For
+  one that does not, the server answers HTTP 409 and `Document not found for
+  update. id=zz`. With no version, the same update adds a new document with
+  the fields that it names.
+- A delete with `_version_` of 1 works only on a document that exists. For one
+  that does not, the server answers HTTP 409 and `version conflict for nope
+  expected=1 actual=-1`, with a negative number for a document that was
+  deleted. A delete with no version answers HTTP 200 for both.
+- With `commit=true`, the next statement sees the write. A request that fails
+  does not commit.
+- A request that holds several documents is not one step. When the second
+  document fails, the first stays in the index, with no sign in the answer,
+  and the next commit of any request shows it. The document that fails adds
+  nothing.
+- `{"set": null}` removes the value of a field. A null in a new document adds
+  no field.
+- An atomic update drops the value of a field that is indexed and neither
+  stored nor in `docValues`. The update of `name` on a document that held a
+  value in such a field answered HTTP 200, and a search on that field then
+  found nothing. A field with `docValues` and no store kept its value.
+- An atomic update of the unique key fails with HTTP 400 and `Updating unique
+  key, version or route field is not allowed`.
+- An object in a document is a child document, and in an atomic update it is a
+  command. `{"tags":[{"a":1}]}` fails with HTTP 400 and `Unknown operation for
+  the an atomic update: a`.
+- On the set `_default`, a document with no id gets an id that is a UUID, and
+  a field that the schema lacks is added to the schema with the type
+  `text_general`. A document with an empty id fails with HTTP 400 and `Document
+  is missing mandatory uniqueKey field: id`.
+- A `pdate` keeps milliseconds. The text `2026-12-16T01:02:03.123456789Z` reads
+  back as `2026-12-16T01:02:03.123Z`.
+- A `pdouble` takes the text `NaN`, `Infinity` and `-Infinity`. The SQL layer
+  cannot read the last two, and fails with a cast error (Types). The real-time
+  get shows each one as the text.
+- A `binary` field takes base64 text, and the SQL layer cannot read it in a
+  `SELECT`: it fails with `must have DocValues to use this feature`.
+- A number as the id, such as `77`, is stored as the text `77`.
+- A POST to the update handler of a collection that does not exist answers
+  HTTP 404 with a page of HTML on 9.9.0, 9.10.1 and 10.1.0, and HTTP 405 on
+  10.0.0, with JSON that has the member `message` and no member `error`.
+- The luke handler gives `schema.uniqueKeyField`, and for each field the
+  member `flags` and the list `copySources`. The letter `I` in `flags` is an
+  indexed field, `S` a stored one and `D` a field with `docValues`. Both
+  principals can read it (Principals).
+
+The driver sends these requests:
+
+| Statement | Requests |
+| --- | --- |
+| `INSERT` of one row | `POST /solr/<collection>/update?commit=true` with `[{"id":"i1","name":"one","_version_":-1}]` |
+| `INSERT` of n rows | One `POST` for each row, in order, with `commit=true` on the last one only |
+| `UPDATE ... WHERE id = v` | `GET .../admin/luke` once for each connection, then `POST ...?commit=true` with `[{"id":"v","_version_":1,"name":{"set":"x"}}]` |
+| `DELETE ... WHERE id = v` | The same `GET`, then `POST ...?commit=true` with `{"delete":{"_version_":1,"id":"v"}}` |
+
+These are the rules of the driver:
+
+- The table is the collection. A name before the dot of the table, such as
+  `db.items`, fails with `dbimp.ErrNotSupported`, because Solr has no schema
+  there. The collection of the DSN and `WithDatabase` do not apply to a write.
+- A statement with `INSERT` adds a document and never replaces one. The
+  version -1 makes the server refuse a document that exists, so the statement
+  fails with the HTTP 409 of the server in a `*solr.Error`.
+- The `WHERE` of an `UPDATE` and of a `DELETE` is one condition, which names
+  the unique key of the schema, as the luke handler gives it. The driver
+  compares the name without regard to case, as the SQL layer does. Any other
+  `WHERE` fails with `dbimp.ErrNotSupported`. The value is a string, an
+  integer or a UUID, and the driver sends its text. An empty id fails with
+  `dbimp.ErrInvalidValue`.
+- The unique key cannot change. A `SET` of it fails with
+  `dbimp.ErrNotSupported`, and a column named `_version_` fails with
+  `dbimp.ErrInvalidValue`, because the driver sets that field.
+- `RowsAffected` is 1 when the server changed a document, and 0 for an
+  `UPDATE` or a `DELETE` of a document that does not exist. That is no error.
+  The version 1 gives the answer in the same request, so no other write can
+  come between a read and the write.
+- A statement of several rows is not one transaction. The first row that
+  fails stops the statement, and the rows before it stay. The error says how
+  many, as `writing row 2 of 3, after 1 rows that stay written`. The driver
+  then sends a commit, so that a `SELECT` sees the rows that the error counts.
+  If the commit fails too, the error holds both. A context that ends has the
+  same effect, and the rows then wait for the next commit of the collection.
+- An `UPDATE` of a collection that has a field that an atomic update drops
+  fails with `dbimp.ErrNotSupported`, and the error names the fields. Such a
+  field is indexed, is neither stored nor in `docValues`, and no copy field
+  fills it. A field that starts with an underscore, such as `_text_`, is
+  not one. An `INSERT` and a `DELETE` do not need the check. A `docValues`
+  field with `useDocValuesAsStored` off is not checked, because the luke
+  handler does not say it.
+- A value is a JSON value of the field. `NULL` is `null`, a `[]byte` is base64,
+  a time is UTC with nanoseconds, a UUID is text, and a float that is not a
+  number is the text `NaN`, `Infinity` or `-Infinity`. A JSON object, and an
+  object in an array, fail with `dbimp.ErrNotSupported`, because Solr reads it
+  as a child document or a command.
+- `LastInsertId` fails with `dbimp.ErrNotSupported`, because the id of a
+  document is text. `WithReadonly(true)` fails the statement with
+  `dbimp.ErrInvalidValue` before any request, and `WithTimeout` fails as it does
+  for a query.
+- The ordinary user has the role `search`, and the update handler answers it
+  with HTTP 403. The driver sends the request and returns the `*solr.Error`.
+- The driver keeps the layout of a collection for the connection, as it keeps
+  the schema of a table (D166). A change of the schema is seen by a new
+  connection.
+- A `*solr.Error` of the update handler reads the member `error.msg` of the
+  JSON, or the member `message` for the answer of Jetty. The page of HTML of
+  the SQL handler is read as before.
 
 ## Errors
 
@@ -515,7 +643,8 @@ role `search`:
   the same answer as `admin`, `metadata.COLUMNS` and `metadata.TABLES`
   included (recorded).
 - `dbmeta_user` cannot write. The update handler answers HTTP 403 (recorded:
-  "crud: insert", "crud: update" and "crud: delete").
+  "crud: insert", "crud: update" and "crud: delete"). It answers the writes of
+  the driver the same way (recorded in `testdata/solr-write/`).
 - `dbmeta_user` cannot read the Schema API, the list of collections, or the
   version, which `/solr/admin/info/system` and `/api/node/system` give to
   `admin` as `lucene.solr-spec-version`, such as `10.0.0`. Each answers HTTP
@@ -564,7 +693,7 @@ Step 10 writes this table from the code.
 | `driver.Validator` | no | A connection holds nothing on the server, so it is always valid. |
 | `driver.NamedValueChecker` | yes | It keeps an Option, a decimal, a dbimp.Date, a dbimp.LocalDateTime and a uuid.UUID, which the driver writes as literals (D166). |
 | `driver.QueryerContext` | yes | The server binds no argument, so the driver writes each one into the statement as a literal (D166). |
-| `driver.ExecerContext` | yes | Exec reads the result to its end. The SQL of Solr takes no write, so RowsAffected fails (D163). |
+| `driver.ExecerContext` | yes | An INSERT, an UPDATE and a DELETE go to the update handler, and RowsAffected counts the documents (D243). Any other statement reads its result to the end, and RowsAffected fails. |
 | `driver.ConnPrepareContext` | yes | A prepared statement runs as its text, with its arguments, each time. |
 | `driver.ConnBeginTx` | yes | BeginTx fails with dbimp.ErrNotSupported, because Solr has no transactions (D166). |
 | `driver.RowsColumnScanner` | yes | A value is decoded when its row is read, and assigned when it is scanned. |
@@ -673,7 +802,9 @@ A maintainer settled the first seven questions of step 8a on 2026-10-02, and D16
 D166 hold the answers:
 
 1. The driver reads only. It sends what the SQL takes, and returns the
-   refusal of the server for `INSERT`, `UPDATE` and `DELETE` (D163).
+   refusal of the server for `INSERT`, `UPDATE` and `DELETE` (D163). D243
+   amends this answer: the driver sends the three statements to the update
+   handler, on one document.
 2. The driver reads the type of each column from `metadata.COLUMNS`, once for
    each table and connection (D166).
 3. A `BoolField` is a `bool`, a `BinaryField` a `[]byte` and a `UUIDField` a
@@ -734,6 +865,27 @@ answer of each one, and says so:
     of the columns takes the context of the statement, and the rows drop it before
     `QueryContext` returns, so hard rule 4 needs no new exception.
 
+The writes of D243 leave these choices for a maintainer to confirm:
+
+16. An `INSERT` adds a document only if its id is new, through the version -1.
+    The other choice is the plain add, which replaces a document that exists, as
+    the update handler does with no version.
+17. An `UPDATE` of a collection with a field that an atomic update drops fails
+    with `dbimp.ErrNotSupported`. The other choice is to send the update and
+    document the loss. The server gives no sign of it (Writes).
+18. The `WHERE` is one condition on the unique key. The other choices are a
+    delete by query, which has no count, and a second condition that the driver
+    checks with a read before the write.
+19. A statement of several rows sends one request for each row, and commits
+    once at the end. The other choices are one request for all the rows, which
+    cannot say how many rows it added when it fails, and a commit for each row,
+    which costs one commit for each document.
+20. A write ignores the collection of the DSN and `WithDatabase`, and the table
+    names the collection. The other choice is the collection of the DSN, as a
+    query uses it. An alias of one collection took an add, an atomic update, a
+    delete and the luke handler on 9.9.0, and no other release was measured for
+    it.
+
 ## Integration tests
 
 The tests that need a server are in `solr/integration_test.go`,
@@ -751,10 +903,14 @@ empty. Each test runs as each principal.
   of authors, books and reviews. One holds a document with `Infinity`. Each
   name starts with `dbimp_it_` and the time of the run, and `TestMain` removes
   the collections, the alias and the configuration sets at the end.
-- The administrator writes through the update handler and the Schema API,
-  because the SQL of Solr takes no write (D163), and the principal reads
-  through the driver. Each write commits, and the next statement sees it, so no
-  test sleeps.
+- The administrator writes the fixtures through the update handler and the
+  Schema API, and the principal reads through the driver. Each write commits,
+  and the next statement sees it, so no test sleeps.
+- `TestIntegrationWrite` runs the `INSERT`, `UPDATE` and `DELETE` of D243 as the
+  administrator, on two collections that `TestMain` makes for it, and as the
+  ordinary user, who gets HTTP 403. It skips when `SOLR_DSN` is empty. The
+  replay tests in `solr/replay_test.go` run the same statements on the
+  recordings of `testdata/solr-write/`.
 - `TestIntegrationCRUD` shows the refusal of `INSERT`, `UPDATE` and `DELETE`,
   each of the five operations of the update handler, and the refusal of the
   update handler to the ordinary user. It also makes the three collections of the
@@ -833,9 +989,10 @@ written on 2026-10-07 from the staged code. A fact of Couchbase comes from
 
 The differences that a caller sees:
 
-- Every write fails with the refusal of the server, because the SQL of Solr
-  takes none, and the driver does not send a write to the update handler
-  (D163).
+- An `INSERT`, an `UPDATE` and a `DELETE` on one document go to the update
+  handler, because the SQL of Solr takes no write, and Couchbase sends them to
+  its query service (D243). The `WHERE` must name the unique key, and an
+  `UPDATE` of a collection with a field that it would drop fails (Writes).
 - A statement needs a collection, from the path of the DSN or from
   `WithDatabase`, where Couchbase takes a statement with no `query_context`
   (D166).
@@ -854,12 +1011,12 @@ The differences that a caller sees:
 | --- | --- | --- |
 | Size, without tests, on 2026-10-07 | About 1300 lines in 8 files | About 1800 lines in 10 files |
 | `Config` | `QueryContext`, `ScanConsistency`, `Timeout`, `Durability`, `TxTimeout` | `Host`, `Port`, `TLS`, `User`, `Password`, `Collection`, `Mode` |
-| Options for one statement | Six `With` options for one statement, through `WithOptions` or an argument, and two for `BeginTx`, through `WithOptions` only (D40, D46 and D109). `WithDatabase` sets `query_context`, as `WithQueryContext` does. `WithParameter` sets any key of the body | `WithTimeout`, `WithReadonly`, `WithParameter` and `WithDatabase`, through `WithOptions` or an argument (D109). `WithTimeout` fails for a timeout other than zero, because `timeAllowed` cut nothing. `WithReadonly` changes nothing. `WithDatabase` names the collection of the path. `WithParameter` sets a field of the form, and replaces `includeMetadata` and `aggregationMode` |
+| Options for one statement | Six `With` options for one statement, through `WithOptions` or an argument, and two for `BeginTx`, through `WithOptions` only (D40, D46 and D109). `WithDatabase` sets `query_context`, as `WithQueryContext` does. `WithParameter` sets any key of the body | `WithTimeout`, `WithReadonly`, `WithParameter` and `WithDatabase`, through `WithOptions` or an argument (D109). `WithTimeout` fails for a timeout other than zero, because `timeAllowed` cut nothing. `WithReadonly(true)` fails a write with `dbimp.ErrInvalidValue`. `WithDatabase` names the collection of the path, and a write ignores it. `WithParameter` sets a field of the form, and replaces `includeMetadata` and `aggregationMode` |
 | Arguments | Sent to the server as `args` and `$name` | Written into the statement by `dbimp.Syntax.Bind`, as `NULL`, a number, `TRUE`, `FALSE`, a quoted text, a date in UTC with milliseconds, base64, a UUID and a decimal. A `?` or an `@name` is a placeholder, and one in a literal or a comment is not (`solr/literal.go`) |
 | Rows | `dbimp.ObjectRows` from the root package, after the driver reads the signature. `SELECT RAW` has a reader of its own | A reader of its own over `jsontext`, which reads one tuple at a time and keeps the order of the metadata (`solr/rows.go`) |
 | Types of the columns | `ColumnTypeDatabaseTypeName` and `ColumnTypeScanType` from the signature, and `ColumnTypeNullable` | The same three methods, from `metadata.COLUMNS` and the luke handler, which the driver reads once for each table and connection (`solr/schema.go`) |
 | Values | `int64`, `float64`, or `*apd.Decimal` for an integer too large for `int64`. Bytes are decoded from base64 (D44) | By the type of the column: `int64`, `float64`, `bool`, `string`, `time.Time`, `[]byte`, `uuid.UUID` and `[]any` for a multi-valued field. An aggregate reads by its JSON token (D166) |
-| Result of `Exec` | `RowsAffected` from `metrics.mutationCount` | `RowsAffected` and `LastInsertId` return `dbimp.ErrNotSupported`, because the SQL of Solr changes no rows (D163) |
+| Result of `Exec` | `RowsAffected` from `metrics.mutationCount` | `RowsAffected` counts the documents of an `INSERT`, an `UPDATE` and a `DELETE`, and fails for another statement. `LastInsertId` fails, because the id is text (D243) |
 | Transactions | `BeginTx` sends `BEGIN WORK`. `ReadOnly` sends `readonly` | `BeginTx` returns `dbimp.ErrNotSupported` (D166) |
 | Reset of a session | `ResetSession`, which it keeps as a guard (D41 and D102), and `IsValid` | None. A connection holds only the schemas that it read |
 | Cancel | The request carries the context, and `net/http` stops it when the context ends (D36 and D42) | The request carries the context, and `net/http` stops it. The driver sends no cancel (D166) |
@@ -874,9 +1031,10 @@ The differences that a caller sees:
 - A column costs no request when the connection knows its table, and the first
   statement on a table sends two more requests, one to `metadata.COLUMNS` and
   one to the luke handler (D166).
-- `WithReadonly` succeeds and does nothing, where Couchbase sends `readonly`,
-  because the SQL of Solr takes no write (D163).
-- `RowsAffected` always returns an error, where Couchbase counts every
-  statement by `mutationCount` (D163).
+- `WithReadonly(true)` changes nothing for a query, and fails a write before
+  any request, where Couchbase sends `readonly` (D243).
+- `RowsAffected` counts the documents of a write, where Couchbase counts every
+  statement by `mutationCount`. A statement that the SQL handler runs has no
+  count (D243).
 - `WithTimeout` fails for a timeout other than zero, where Couchbase sends
   `timeout` (D166).

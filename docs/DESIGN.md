@@ -26,7 +26,7 @@ The root package imports the standard library and `apd`, and nothing else
 | `version.go` | `IsVersionQuery` and `NewVersionRows`, which a driver uses to answer `SELECT version()` when its product has no query for the release (D181) |
 | `placeholder.go` | `Syntax` and `Placeholder`, which find placeholders and bind arguments (D34) |
 | `options.go` | `Option`, `WithOptions`, `IsOption`, `Resolve`, `Unsupported` and `MarshalParams`, the machinery of the options of every driver (D109) |
-| `write.go` | `ParseWrite`, `IsWrite`, `Write`, `WriteKind` and `Condition`, which read a statement of `INSERT`, `UPDATE` or `DELETE` that names one document, for a driver whose database takes a request on a document and no statement that writes (D242, proposed) |
+| `write.go` | `ParseWrite`, `IsWrite`, `Write`, `WriteKind` and `Condition`, which read a statement of `INSERT`, `UPDATE` or `DELETE` that names one document, for a driver whose database takes a request on a document and no statement that writes (D242 and D243) |
 | `sqlite.go` | `Affinity` and `AffinityOf`, which the drivers of the SQLite family, rqlite and libSQL, use to read a value from the type that its column declares (D140 and D147) |
 | `thrift.go` | `ThriftDecoder`, `NewThriftDecoder`, `ThriftEncoder`, `ThriftType` and `ThriftMessageType` with their constants, which read and write the binary protocol of Thrift (D232) |
 | `tls.go` | `TLS`, `ParseTLS`, `TLS.Values`, `TLS.Config` and the keys `KeyTLS`, `KeyTLSCA`, `KeyTLSServerName` and `KeyTLSSkipVerify`, which set up the check of a server certificate for the drivers that take `tls_ca`, `tls_server_name` and `tls_skip_verify` (D238) |

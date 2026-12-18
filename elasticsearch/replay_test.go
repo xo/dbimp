@@ -562,7 +562,8 @@ func TestReplayErrorAfterRows(t *testing.T) {
 
 // TestReplayWrites holds D163: SQL refuses every write and every statement of
 // a schema with a parse error that names the statements it takes, and the
-// driver returns the refusal.
+// driver returns the refusal. A query sends INSERT, UPDATE and DELETE to the
+// SQL API, and Exec sends them to the document API (D243).
 func TestReplayWrites(t *testing.T) {
 	t.Parallel()
 	for _, release := range releases {
@@ -571,6 +572,14 @@ func TestReplayWrites(t *testing.T) {
 			"INSERT INTO dbmeta_crud (id, s) VALUES (1, 'a')",
 			"UPDATE dbmeta_crud SET s = 'b' WHERE id = 1",
 			"DELETE FROM dbmeta_crud WHERE id = 1",
+		} {
+			_, _, err := readAll(t, db, query)
+			e := serverError(t, err)
+			if e.HTTPStatus != http.StatusBadRequest || e.Type != "parsing_exception" || !strings.Contains(e.Reason, "expecting {'DEBUG', 'DESC', 'DESCRIBE', 'EXPLAIN', 'SELECT', 'SHOW', 'SYS', 'WITH', '('}") {
+				t.Errorf("%s: the query %q gave %v, want the parse error of the server", release, query, err)
+			}
+		}
+		for _, query := range []string{
 			"CREATE TABLE dbmeta_x (a INT PRIMARY KEY)",
 			"CREATE VIEW dbmeta_v AS SELECT n FROM dbmeta_paging",
 			"BEGIN",

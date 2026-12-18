@@ -1,6 +1,6 @@
 # D163. Read-only targets, the caps of OpenSearch, and DynamoDB columns
 
-Status: Decided.
+Status: Decided. Amended by D243.
 
 A maintainer decided this on 2026-10-02, after step 8a of the six drivers of D162. It
 amends D162, which made ScyllaDB Alternator a flavor of `dynamodb`.

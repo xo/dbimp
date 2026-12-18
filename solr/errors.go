@@ -1,6 +1,9 @@
 package solr
 
 import (
+	"cmp"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"errors"
 	"html"
 	"net/http"
@@ -93,13 +96,29 @@ func checkStatus(res *http.Response) error {
 // answers an error with, such as "Error 401 require authentication".
 var title = regexp.MustCompile(`(?is)<title>\s*(?:Error\s+\d+\s*)?(.*?)\s*</title>`)
 
+// refusal is the body of JSON that the update handler answers a write with
+// when it refuses it, such as HTTP 400 for a value that the field cannot read
+// and HTTP 409 for a version that does not match. Jetty answers a request for
+// a path that no collection serves, such as 10.0.0 for POST to a collection
+// that does not exist, with the member message (measured).
+type refusal struct {
+	Error struct {
+		Msg string `json:"msg"`
+	} `json:"error"`
+	Message string `json:"message"`
+}
+
 // newError returns the *Error of a response whose status is not 2xx. The
-// body is a page of HTML, and the title of the page holds the message
-// (measured).
+// body of the SQL handler is a page of HTML, and the title of the page holds
+// the message. The body of the update handler is JSON, and its member msg
+// holds the message (measured).
 func newError(serr *dbimp.StatusError) *Error {
 	e := &Error{HTTPStatus: serr.Code, status: serr, Message: http.StatusText(serr.Code)}
 	text := strings.TrimSpace(serr.Body)
-	if m := title.FindStringSubmatch(text); m != nil {
+	var r refusal
+	if strings.HasPrefix(text, "{") && json.Unmarshal([]byte(text), &r, jsontext.AllowDuplicateNames(true)) == nil && (r.Error.Msg != "" || r.Message != "") {
+		e.Message = cmp.Or(r.Error.Msg, r.Message)
+	} else if m := title.FindStringSubmatch(text); m != nil {
 		if msg := strings.TrimSpace(html.UnescapeString(m[1])); msg != "" {
 			e.Message = msg
 		}

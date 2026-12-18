@@ -23,6 +23,8 @@ type conn struct {
 	// schemas holds the schema of each table by its name. A table that the
 	// server refuses has a nil schema.
 	schemas map[string]*schema
+	// layouts holds what a write needs of each collection by its name (D243).
+	layouts map[string]*layout
 }
 
 // ensure the interfaces.
@@ -82,10 +84,16 @@ func (c *conn) QueryContext(ctx context.Context, query string, args []driver.Nam
 	return r, nil
 }
 
-// ExecContext satisfies driver.ExecerContext. It reads the result to its
-// end. The SQL of Solr takes no write (D163), so a statement that writes
-// fails with the error of the server.
+// ExecContext satisfies driver.ExecerContext. An INSERT, an UPDATE or a
+// DELETE goes to the update handler of the collection that its table names
+// (D243). The SQL of Solr takes no write (D163), so the driver turns each of
+// these into a request on a document. Any other statement goes to the SQL
+// handler as a query, and ExecContext reads its result to the end, so a
+// statement that writes fails with the error of the server.
 func (c *conn) ExecContext(ctx context.Context, query string, args []driver.NamedValue) (driver.Result, error) {
+	if dbimp.IsWrite(query) {
+		return c.write(ctx, query, args)
+	}
 	r, err := c.query(ctx, query, args)
 	if err != nil {
 		return nil, err
@@ -252,18 +260,4 @@ func (s *stmt) ExecContext(ctx context.Context, args []driver.NamedValue) (drive
 
 func (s *stmt) QueryContext(ctx context.Context, args []driver.NamedValue) (driver.Rows, error) {
 	return s.c.QueryContext(ctx, s.query, args)
-}
-
-// result is the result of a statement that runs with Exec. The SQL of Solr
-// changes no rows, and has no id of an insert.
-type result struct{}
-
-// LastInsertId satisfies driver.Result.
-func (result) LastInsertId() (int64, error) {
-	return 0, fmt.Errorf("reading the id of the last insert: the SQL of Solr takes no insert: %w", dbimp.ErrNotSupported)
-}
-
-// RowsAffected satisfies driver.Result.
-func (result) RowsAffected() (int64, error) {
-	return 0, fmt.Errorf("reading the rows affected: the SQL of Solr changes no rows: %w", dbimp.ErrNotSupported)
 }

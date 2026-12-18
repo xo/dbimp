@@ -118,6 +118,35 @@ func (c *Connector) post(ctx context.Context, path string, body []byte, first bo
 	return res, nil
 }
 
+// request sends a request of the document API with body, which can be nil,
+// and returns the response with its status unchecked, so that a caller can
+// read an answer of HTTP 404 that is no fault. The caller closes the body. If
+// first is true, the request is the start of a statement, and an error that
+// comes before the connection was made wraps driver.ErrBadConn (D8).
+func (c *Connector) request(ctx context.Context, method, path string, body []byte, first bool) (*http.Response, error) {
+	var r io.Reader
+	if body != nil {
+		r = bytes.NewReader(body)
+	}
+	req, err := http.NewRequestWithContext(ctx, method, c.base+path, r)
+	if err != nil {
+		return nil, fmt.Errorf("making the request: %w", err)
+	}
+	if body != nil {
+		req.Header.Set("Content-Type", "application/json")
+	}
+	req.Header.Set("Accept", "application/json")
+	c.setAuth(req)
+	if first {
+		return dbimp.Send(c.client, req)
+	}
+	res, err := c.client.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("sending the request: %w", err)
+	}
+	return res, nil
+}
+
 // setAuth sets the credentials on req, as the key auth says (D94 and D167).
 func (c *Connector) setAuth(req *http.Request) {
 	if c.cfg.Auth == AuthAPIKey {

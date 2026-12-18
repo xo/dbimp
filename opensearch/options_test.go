@@ -59,7 +59,6 @@ func TestFetchSizeOfAPlainSelect(t *testing.T) {
 		{"", false},
 		{"SELECT", false},
 		{"/* SELECT a FROM t */", false},
-		{"INSERT INTO t VALUES (1)", false},
 	} {
 		if _, err := db.ExecContext(t.Context(), tt.query); err != nil {
 			t.Fatalf("%q: %v", tt.query, err)

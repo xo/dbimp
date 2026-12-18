@@ -1,0 +1,781 @@
+{
+  "driver": "opensearch",
+  "header": {
+    "administrator": {
+      "Accept": [
+        "application/json"
+      ]
+    },
+    "ordinary": {
+      "Accept": [
+        "application/json"
+      ]
+    }
+  },
+  "requests": [
+    {
+      "item": 1,
+      "name": "setup: drop the index",
+      "method": "DELETE",
+      "path": "/dbimp_wr",
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "setup: drop the index nosuch",
+      "method": "DELETE",
+      "path": "/nosuch",
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "setup: drop the index nosuch2",
+      "method": "DELETE",
+      "path": "/nosuch2",
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "setup: drop the index nosuch3",
+      "method": "DELETE",
+      "path": "/nosuch3",
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "setup: create the index",
+      "method": "PUT",
+      "path": "/dbimp_wr",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "mappings": {
+          "properties": {
+            "n": {
+              "type": "long"
+            },
+            "s": {
+              "type": "keyword"
+            },
+            "d": {
+              "type": "date"
+            },
+            "bin": {
+              "type": "binary"
+            },
+            "big": {
+              "type": "unsigned_long"
+            }
+          }
+        }
+      },
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "the guard of an index",
+      "method": "GET",
+      "path": "/dbimp_wr/_count?terminate_after=1",
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "the guard of an index that does not exist",
+      "method": "GET",
+      "path": "/nosuch/_count?terminate_after=1",
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "an insert with an id",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/1?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 1,
+        "s": "one"
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "an insert of an id that is taken",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/1?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 1,
+        "s": "dup"
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "an insert of an id with a space",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/a b?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 2
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "an insert of an integer id",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/42?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 42
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "an insert with no id",
+      "method": "POST",
+      "path": "/dbimp_wr/_doc?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 5,
+        "s": "auto"
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "row 1 of 3",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/m1",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 11
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "row 2 of 3",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/m2",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 12
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "row 3 of 3, with the refresh",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/m3?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 13
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "row 1 of 3, before a row that fails",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/p1",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 21
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "row 2 of 3, an id that is taken",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/1",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 22
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "an insert of every type",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/t1?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "s": null,
+        "b": true,
+        "f": 1.5,
+        "o": {
+          "a": 1
+        },
+        "l": [
+          1,
+          2
+        ],
+        "d": "2026-12-18",
+        "big": 12345678901234567890,
+        "dt": "2026-12-18T10:30:00.25",
+        "bin": "AAEC",
+        "tm": "10:30:00",
+        "ts": "2026-12-18T10:30:00.25Z"
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "an insert of a text in a long field",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/bad?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": "text"
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "an insert of an empty document",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/empty?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {},
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "a select after an insert",
+      "method": "POST",
+      "path": "/_plugins/_sql",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "query": "SELECT _id, n FROM dbimp_wr WHERE _id = '1'"
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "a document that exists",
+      "method": "GET",
+      "path": "/dbimp_wr/_doc/1?_source=false",
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "an update",
+      "method": "POST",
+      "path": "/dbimp_wr/_update/1?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "doc": {
+          "s": "b"
+        }
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "a document with the values of an update, for a noop",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/nm?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 7,
+        "s": "same"
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "a document that exists, for a noop",
+      "method": "GET",
+      "path": "/dbimp_wr/_doc/nm?_source=false",
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "an update that changes nothing",
+      "method": "POST",
+      "path": "/dbimp_wr/_update/nm?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "doc": {
+          "s": "same"
+        }
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "a document that does not exist",
+      "method": "GET",
+      "path": "/dbimp_wr/_doc/nope?_source=false",
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "a document in an index that does not exist",
+      "method": "GET",
+      "path": "/nosuch/_doc/1?_source=false",
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "a document with an object",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/mg?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "o": {
+          "a": 1,
+          "b": 2
+        },
+        "l": [
+          1,
+          2
+        ]
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "a document with an object, for a merge",
+      "method": "GET",
+      "path": "/dbimp_wr/_doc/mg?_source=false",
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "an update of an object and an array",
+      "method": "POST",
+      "path": "/dbimp_wr/_update/mg?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "doc": {
+          "o": {
+            "b": 3,
+            "c": 4
+          },
+          "l": [
+            9
+          ]
+        }
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "the document after the merge",
+      "method": "GET",
+      "path": "/dbimp_wr/_doc/mg",
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "an update of two fields, one NULL",
+      "method": "POST",
+      "path": "/dbimp_wr/_update/1?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "doc": {
+          "n": 10,
+          "s": null
+        }
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "an update of a document that another request deleted",
+      "method": "POST",
+      "path": "/dbimp_wr/_update/gone?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "doc": {
+          "n": 1
+        }
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "an update of a long field with text",
+      "method": "POST",
+      "path": "/dbimp_wr/_update/1?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "doc": {
+          "n": "text"
+        }
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "a document for a delete",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/del1?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 99
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "a delete",
+      "method": "DELETE",
+      "path": "/dbimp_wr/_doc/del1?refresh=true",
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "a delete of a document that does not exist",
+      "method": "DELETE",
+      "path": "/dbimp_wr/_doc/nope?refresh=true",
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "a delete in an index that does not exist",
+      "method": "DELETE",
+      "path": "/nosuch2/_doc/1?refresh=true",
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "an update in an index that does not exist, sent with no read first",
+      "method": "POST",
+      "path": "/nosuch/_update/1",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "doc": {
+          "s": "b"
+        }
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "the index that the update created",
+      "method": "GET",
+      "path": "/nosuch",
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "an insert in an index that does not exist, sent with no guard",
+      "method": "PUT",
+      "path": "/nosuch3/_create/1",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 1
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "the index that the insert created",
+      "method": "GET",
+      "path": "/nosuch3",
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "an insert with the id of the source",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/idsrc",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 1,
+        "_id": "x"
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "an index with a capital letter",
+      "method": "PUT",
+      "path": "/Bad/_create/1",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 1
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "head of an index",
+      "method": "HEAD",
+      "path": "/dbimp_wr",
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "the guard as the ordinary user",
+      "method": "GET",
+      "path": "/dbimp_wr/_count?terminate_after=1",
+      "principals": [
+        "ordinary"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "a read of a document as the ordinary user",
+      "method": "GET",
+      "path": "/dbimp_wr/_doc/1?_source=false",
+      "principals": [
+        "ordinary"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "an insert as the ordinary user",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/o1?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 1
+      },
+      "principals": [
+        "ordinary"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "a delete as the ordinary user",
+      "method": "DELETE",
+      "path": "/dbimp_wr/_doc/1?refresh=true",
+      "principals": [
+        "ordinary"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "teardown: drop the index",
+      "method": "DELETE",
+      "path": "/dbimp_wr",
+      "phase": "teardown"
+    },
+    {
+      "item": 1,
+      "name": "teardown: drop the index nosuch",
+      "method": "DELETE",
+      "path": "/nosuch",
+      "phase": "teardown"
+    },
+    {
+      "item": 1,
+      "name": "teardown: drop the index nosuch2",
+      "method": "DELETE",
+      "path": "/nosuch2",
+      "phase": "teardown"
+    },
+    {
+      "item": 1,
+      "name": "teardown: drop the index nosuch3",
+      "method": "DELETE",
+      "path": "/nosuch3",
+      "phase": "teardown"
+    }
+  ]
+}

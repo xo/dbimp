@@ -31,8 +31,6 @@ func TestReplayErrors(t *testing.T) {
 		{"a cast that fails in a row", "SELECT CAST(s AS INT) FROM dbmeta_rows", http.StatusBadRequest, "NumberFormatException", "Invalid SQL query"},
 		{"two columns with one name", "SELECT n, n FROM dbmeta_rows ORDER BY n LIMIT 2", http.StatusBadRequest, "IllegalArgumentException", "Invalid SQL query"},
 		{"two statements", "SELECT 1; SELECT 2", http.StatusBadRequest, "ParserException", "Invalid SQL query"},
-		{"an insert", "INSERT INTO dbmeta_rows (n, s) VALUES (301, 'row 301')", http.StatusBadRequest, "SQLFeatureNotSupportedException", "Invalid SQL query"},
-		{"an update", "UPDATE dbmeta_rows SET s = 'x' WHERE n = 1", http.StatusBadRequest, "SQLFeatureNotSupportedException", "Invalid SQL query"},
 		{"a create function", "CREATE FUNCTION f() RETURNS INT", http.StatusBadRequest, "SQLFeatureNotSupportedException", "Invalid SQL query"},
 		{"a create table", "CREATE TABLE dbmeta_new (a INT)", http.StatusBadRequest, "SQLFeatureNotSupportedException", "Invalid SQL query"},
 		{"a drop table", "DROP TABLE dbmeta_new", http.StatusBadRequest, "SQLFeatureNotSupportedException", "Invalid SQL query"},

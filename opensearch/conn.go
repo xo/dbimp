@@ -82,10 +82,15 @@ func (c *conn) QueryContext(ctx context.Context, query string, args []driver.Nam
 	return r, nil
 }
 
-// ExecContext satisfies driver.ExecerContext. It reads the result to its
-// end. SQL in OpenSearch takes no write (D163), so a statement that writes
-// fails with the error of the server.
+// ExecContext satisfies driver.ExecerContext. An INSERT, an UPDATE or a DELETE
+// runs as the requests on a document that D243 lists, because SQL in
+// OpenSearch takes no write (D163). Any other statement goes to the SQL plugin,
+// and ExecContext reads its result to its end, so a statement that the plugin
+// refuses fails with the error of the server.
 func (c *conn) ExecContext(ctx context.Context, query string, args []driver.NamedValue) (driver.Result, error) {
+	if dbimp.IsWrite(query) {
+		return c.write(ctx, query, args)
+	}
 	r, err := c.query(ctx, query, args)
 	if err != nil {
 		return nil, err
@@ -208,8 +213,9 @@ func (s *stmt) QueryContext(ctx context.Context, args []driver.NamedValue) (driv
 	return s.c.QueryContext(ctx, s.query, args)
 }
 
-// result is the result of a statement that runs with Exec. SQL in OpenSearch
-// changes no rows, and has no id of an insert.
+// result is the result of a statement that runs with Exec in the SQL plugin.
+// SQL in OpenSearch changes no rows, and has no id of an insert. A statement
+// of INSERT, UPDATE or DELETE has a rowsResult instead (D243).
 type result struct{}
 
 // LastInsertId satisfies driver.Result.

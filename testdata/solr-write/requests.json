@@ -1,0 +1,858 @@
+{
+  "driver": "solr",
+  "requests": [
+    {
+      "item": 1,
+      "name": "setup: remove the collection dbimp_wr of an earlier run",
+      "method": "GET",
+      "path": "/solr/admin/collections?action=DELETE&name=dbimp_wr",
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "setup: remove the collection dbimp_lossy of an earlier run",
+      "method": "GET",
+      "path": "/solr/admin/collections?action=DELETE&name=dbimp_lossy",
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "setup: remove the configuration set dbimp_wr of an earlier run",
+      "method": "GET",
+      "path": "/solr/admin/configs?action=DELETE&name=dbimp_wr",
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "setup: remove the configuration set dbimp_lossy of an earlier run",
+      "method": "GET",
+      "path": "/solr/admin/configs?action=DELETE&name=dbimp_lossy",
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "setup: make the configuration set dbimp_wr",
+      "method": "GET",
+      "path": "/solr/admin/configs?action=CREATE&name=dbimp_wr&baseConfigSet=_default",
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "setup: make the configuration set dbimp_lossy",
+      "method": "GET",
+      "path": "/solr/admin/configs?action=CREATE&name=dbimp_lossy&baseConfigSet=_default",
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "setup: make the collection dbimp_wr",
+      "method": "GET",
+      "path": "/solr/admin/collections?action=CREATE&name=dbimp_wr&numShards=1&replicationFactor=1&collection.configName=dbimp_wr",
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "setup: make the collection dbimp_lossy",
+      "method": "GET",
+      "path": "/solr/admin/collections?action=CREATE&name=dbimp_lossy&numShards=1&replicationFactor=1&collection.configName=dbimp_lossy",
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "setup: add the fields of dbimp_wr",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/schema",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "add-field": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "n",
+            "type": "pint"
+          },
+          {
+            "name": "big",
+            "type": "plong"
+          },
+          {
+            "name": "d",
+            "type": "pdouble"
+          },
+          {
+            "name": "dt",
+            "type": "pdate"
+          },
+          {
+            "name": "bin",
+            "type": "binary"
+          },
+          {
+            "name": "b",
+            "type": "boolean"
+          },
+          {
+            "name": "u",
+            "type": "string"
+          },
+          {
+            "name": "tags",
+            "type": "strings"
+          },
+          {
+            "name": "note",
+            "type": "text_general"
+          },
+          {
+            "name": "dvonly",
+            "type": "string",
+            "stored": false,
+            "docValues": true
+          }
+        ]
+      },
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "setup: add the fields of dbimp_lossy",
+      "method": "POST",
+      "path": "/solr/dbimp_lossy/schema",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "add-field": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "hidden",
+            "type": "string",
+            "stored": false,
+            "docValues": false
+          }
+        ]
+      },
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "INSERT one row",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "i1",
+          "name": "one",
+          "n": 1,
+          "_version_": -1
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "INSERT a document that exists: HTTP 409",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "i1",
+          "name": "two",
+          "n": 2,
+          "_version_": -1
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "INSERT three rows, the second exists: row 1 is added, no commit",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "s1",
+          "name": "a",
+          "_version_": -1
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "INSERT three rows, the second exists: row 2 fails with HTTP 409",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "i1",
+          "name": "b",
+          "_version_": -1
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "INSERT three rows, the second exists: the driver commits row 1",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "commit": {}
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "INSERT two rows: row 1, no commit",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "m1",
+          "name": "a",
+          "_version_": -1
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "INSERT two rows: row 2 commits",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "m2",
+          "name": "b",
+          "_version_": -1
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "INSERT a value that the field refuses: HTTP 400",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "bad",
+          "n": "abc",
+          "_version_": -1
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "read the unique key and the flags of the fields of dbimp_wr",
+      "method": "GET",
+      "path": "/solr/dbimp_wr/admin/luke?show=schema&numTerms=0",
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "UPDATE a document that exists",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "i1",
+          "_version_": 1,
+          "name": {
+            "set": "after"
+          },
+          "n": {
+            "set": 2
+          }
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "UPDATE a document that does not exist: HTTP 409",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "nothere",
+          "_version_": 1,
+          "name": {
+            "set": "ghost"
+          }
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "UPDATE a column to NULL",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "i1",
+          "_version_": 1,
+          "n": {
+            "set": null
+          }
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "UPDATE a column to an array",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "i1",
+          "_version_": 1,
+          "tags": {
+            "set": [
+              "p",
+              "q",
+              "r"
+            ]
+          }
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "DELETE a document that exists",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "delete": {
+          "_version_": 1,
+          "id": "m1"
+        }
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "DELETE the same document again: HTTP 409",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "delete": {
+          "_version_": 1,
+          "id": "m1"
+        }
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "DELETE a document that never existed: HTTP 409",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "delete": {
+          "_version_": 1,
+          "id": "never"
+        }
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "INSERT a row of many types",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "t1",
+          "big": 9223372036854775807,
+          "d": 1.5e+300,
+          "dt": "2026-12-16T01:02:03.123456789Z",
+          "bin": "AAEC/w==",
+          "b": true,
+          "u": "8a3f1c2e-0b7d-4f6e-9a1b-2c3d4e5f6a7b",
+          "note": null,
+          "_version_": -1
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "INSERT NaN, Infinity and -Infinity: row 1",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "t2",
+          "d": "NaN",
+          "_version_": -1
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "INSERT NaN, Infinity and -Infinity: row 2",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "t3",
+          "d": "Infinity",
+          "_version_": -1
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "INSERT NaN, Infinity and -Infinity: row 3",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "t4",
+          "d": "-Infinity",
+          "_version_": -1
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "INSERT an id with the characters of a URL",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "a b/c?d&e=f%#g",
+          "name": "odd",
+          "_version_": -1
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "UPDATE an id with the characters of a URL",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "a b/c?d&e=f%#g",
+          "_version_": 1,
+          "name": {
+            "set": "odder"
+          }
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "DELETE an id with the characters of a URL",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "delete": {
+          "_version_": 1,
+          "id": "a b/c?d&e=f%#g"
+        }
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "INSERT an integer id",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": 77,
+          "name": "num",
+          "_version_": -1
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "UPDATE an integer id",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "77",
+          "_version_": 1,
+          "name": {
+            "set": "num2"
+          }
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "DELETE an integer id",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "delete": {
+          "_version_": 1,
+          "id": "77"
+        }
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "read the unique key and the flags of the fields of dbimp_lossy",
+      "method": "GET",
+      "path": "/solr/dbimp_lossy/admin/luke?show=schema&numTerms=0",
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "INSERT a row into the collection with a field that an atomic update drops",
+      "method": "POST",
+      "path": "/solr/dbimp_lossy/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "l1",
+          "name": "n",
+          "hidden": "secret",
+          "_version_": -1
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "DELETE a row of the collection with the field",
+      "method": "POST",
+      "path": "/solr/dbimp_lossy/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "delete": {
+          "_version_": 1,
+          "id": "l1"
+        }
+      },
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "INSERT into a collection that does not exist",
+      "method": "POST",
+      "path": "/solr/dbimp_wr_nope/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "x",
+          "_version_": -1
+        }
+      ],
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "read the unique key of a collection that does not exist",
+      "method": "GET",
+      "path": "/solr/dbimp_wr_nope/admin/luke?show=schema&numTerms=0",
+      "principals": [
+        "administrator"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "INSERT as the ordinary user: HTTP 403",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": [
+        {
+          "id": "o1",
+          "_version_": -1
+        }
+      ],
+      "principals": [
+        "ordinary"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "read the unique key as the ordinary user",
+      "method": "GET",
+      "path": "/solr/dbimp_wr/admin/luke?show=schema&numTerms=0",
+      "principals": [
+        "ordinary"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "DELETE as the ordinary user: HTTP 403",
+      "method": "POST",
+      "path": "/solr/dbimp_wr/update?commit=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "delete": {
+          "_version_": 1,
+          "id": "o1"
+        }
+      },
+      "principals": [
+        "ordinary"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "teardown: remove the collection dbimp_wr",
+      "method": "GET",
+      "path": "/solr/admin/collections?action=DELETE&name=dbimp_wr",
+      "phase": "teardown"
+    },
+    {
+      "item": 1,
+      "name": "teardown: remove the collection dbimp_lossy",
+      "method": "GET",
+      "path": "/solr/admin/collections?action=DELETE&name=dbimp_lossy",
+      "phase": "teardown"
+    },
+    {
+      "item": 1,
+      "name": "teardown: remove the configuration set dbimp_wr",
+      "method": "GET",
+      "path": "/solr/admin/configs?action=DELETE&name=dbimp_wr",
+      "phase": "teardown"
+    },
+    {
+      "item": 1,
+      "name": "teardown: remove the configuration set dbimp_lossy",
+      "method": "GET",
+      "path": "/solr/admin/configs?action=DELETE&name=dbimp_lossy",
+      "phase": "teardown"
+    }
+  ]
+}

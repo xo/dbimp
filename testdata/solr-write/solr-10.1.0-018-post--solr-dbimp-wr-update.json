@@ -1,0 +1,43 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/solr/dbimp_wr/update",
+    "query": "commit=true",
+    "header": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "REDACTED"
+      ]
+    },
+    "body": "[{\"id\":\"bad\",\"n\":\"abc\",\"_version_\":-1}]"
+  },
+  "response": {
+    "status": 400,
+    "header": {
+      "Content-Length": [
+        "393"
+      ],
+      "Vary": [
+        "Accept-Encoding"
+      ],
+      "Content-Security-Policy": [
+        "default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'self'; font-src 'self'; frame-ancestors 'none'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self';"
+      ],
+      "X-Content-Type-Options": [
+        "nosniff"
+      ],
+      "X-Frame-Options": [
+        "SAMEORIGIN"
+      ],
+      "X-Xss-Protection": [
+        "1; mode=block"
+      ],
+      "Content-Type": [
+        "application/json;charset=utf-8"
+      ]
+    },
+    "body": "{\n  \"responseHeader\":{\n    \"rf\":1,\n    \"status\":400,\n    \"QTime\":1\n  },\n  \"error\":{\n    \"metadata\":{\n      \"error-class\":\"org.apache.solr.common.SolrException\",\n      \"root-error-class\":\"java.lang.NumberFormatException\"\n    },\n    \"errorClass\":\"org.apache.solr.common.SolrException\",\n    \"msg\":\"ERROR: [doc=bad] Error adding field 'n'='abc' msg=For input string: \\\"abc\\\"\",\n    \"code\":400\n  }\n}"
+  }
+}

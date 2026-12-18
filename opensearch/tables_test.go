@@ -52,7 +52,7 @@ func TestTables(t *testing.T) {
 		"driver.Validator":                      "A connection holds nothing on the server, so it is always valid.",
 		"driver.NamedValueChecker":              "It keeps an Option and a uint64, which the driver refuses above the range of a long (D168), and hands every other value to database/sql.",
 		"driver.QueryerContext":                 "The driver writes each argument into the statement as a literal, because the server writes each value into the text itself (D168).",
-		"driver.ExecerContext":                  "Exec reads the result to its end. SQL takes no write, so RowsAffected fails (D163).",
+		"driver.ExecerContext":                  "Exec runs INSERT, UPDATE and DELETE as requests on a document, and counts the documents (D243). Any other statement goes to the SQL plugin, and RowsAffected fails for it (D163).",
 		"driver.ConnPrepareContext":             "A prepared statement runs as its text, with its arguments, each time.",
 		"driver.ConnBeginTx":                    "BeginTx fails with dbimp.ErrNotSupported, because OpenSearch has no transactions (D168).",
 		"driver.RowsColumnScanner":              "A value is decoded when its row is read, and assigned when it is scanned.",

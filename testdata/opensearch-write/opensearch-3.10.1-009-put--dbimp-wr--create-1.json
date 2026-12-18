@@ -1,0 +1,31 @@
+{
+  "request": {
+    "method": "PUT",
+    "path": "/dbimp_wr/_create/1",
+    "query": "refresh=true",
+    "header": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Accept": [
+        "application/json"
+      ],
+      "Authorization": [
+        "REDACTED"
+      ]
+    },
+    "body": "{\"n\":1,\"s\":\"dup\"}"
+  },
+  "response": {
+    "status": 409,
+    "header": {
+      "X-Opensearch-Version": [
+        "OpenSearch/3.10.1 (opensearch)"
+      ],
+      "Content-Type": [
+        "application/json; charset=UTF-8"
+      ]
+    },
+    "body": "{\"error\":{\"root_cause\":[{\"type\":\"version_conflict_engine_exception\",\"reason\":\"[1]: version conflict, document already exists (current version [1])\",\"index\":\"dbimp_wr\",\"shard\":\"0\",\"index_uuid\":\"_J7X72aJTwuJrVnyN4R9TQ\"}],\"type\":\"version_conflict_engine_exception\",\"reason\":\"[1]: version conflict, document already exists (current version [1])\",\"index\":\"dbimp_wr\",\"shard\":\"0\",\"index_uuid\":\"_J7X72aJTwuJrVnyN4R9TQ\"},\"status\":409}"
+  }
+}

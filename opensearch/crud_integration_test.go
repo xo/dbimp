@@ -1,7 +1,6 @@
 package opensearch_test
 
 import (
-	"errors"
 	"net/http"
 	"net/url"
 	"reflect"
@@ -9,30 +8,29 @@ import (
 	"strconv"
 	"strings"
 	"testing"
-
-	"github.com/xo/dbimp/opensearch"
 )
 
 // TestIntegrationCRUD holds the entries of CRUD of features.json (step 14a). SQL
-// in OpenSearch reads only (D163): each statement that writes is refused with
-// HTTP 400, and the data stays as it was. A write goes through the document API,
-// which the administrator sends, and the driver reads what it wrote.
+// in OpenSearch reads only (D163): the SQL plugin refuses each statement that
+// writes with HTTP 400, and the data stays as it was. The test sends each
+// statement to the plugin itself, because the driver writes these statements as
+// requests on a document, which TestIntegrationWrite holds (D243).
 func TestIntegrationCRUD(t *testing.T) {
 	rows := rowsIndex(t)
 	s := newAdminAPI(t)
 
-	// refused sends a statement that writes, and holds the refusal and that no row
-	// changed.
+	// refused sends a statement that writes to the SQL plugin, and holds the
+	// refusal and that no row changed.
 	refused := func(t *testing.T, e *target, query string) {
 		t.Helper()
-		_, err := e.db.ExecContext(t.Context(), query)
-		oe, ok := errors.AsType[*opensearch.Error](err)
-		if !ok || oe.HTTPStatus != http.StatusBadRequest || !strings.HasPrefix(oe.Type, "SQLFeature") {
-			t.Errorf("%s gave %v, want the refusal of HTTP 400 with SQLFeatureNotSupportedException", query, err)
+		status, _, got := rawJSON(t, e.p, "/_plugins/_sql", map[string]any{"query": query})
+		failure, _ := got["error"].(map[string]any)
+		if typ, _ := failure["type"].(string); status != http.StatusBadRequest || !strings.HasPrefix(typ, "SQLFeature") {
+			t.Errorf("%s gave HTTP %d and %v, want the refusal of HTTP 400 with SQLFeatureNotSupportedException", query, status, got)
 		}
-		_, got, err := e.read(t, "SELECT n FROM "+rows+" WHERE n = 1 OR n = 301")
-		if err != nil || len(got) != 1 {
-			t.Errorf("after %s the rows with n of 1 or 301 are %v, %v, want the row 1 only", query, got, err)
+		_, got2, err := e.read(t, "SELECT n FROM "+rows+" WHERE n = 1 OR n = 301")
+		if err != nil || len(got2) != 1 {
+			t.Errorf("after %s the rows with n of 1 or 301 are %v, %v, want the row 1 only", query, got2, err)
 		}
 	}
 	feature(t, "insert", func(t *testing.T, e *target) {

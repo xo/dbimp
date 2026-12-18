@@ -1,0 +1,31 @@
+{
+  "request": {
+    "method": "PUT",
+    "path": "/BadIndex/_create/x",
+    "query": "refresh=true",
+    "header": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Accept": [
+        "application/json"
+      ],
+      "Authorization": [
+        "REDACTED"
+      ]
+    },
+    "body": "{\"n\":1}"
+  },
+  "response": {
+    "status": 400,
+    "header": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "X-Elastic-Product": [
+        "Elasticsearch"
+      ]
+    },
+    "body": "{\"error\":{\"root_cause\":[{\"type\":\"invalid_index_name_exception\",\"reason\":\"Invalid index name [BadIndex], must be lowercase\",\"index_uuid\":\"_na_\",\"index\":\"BadIndex\"}],\"type\":\"invalid_index_name_exception\",\"reason\":\"Invalid index name [BadIndex], must be lowercase\",\"index_uuid\":\"_na_\",\"index\":\"BadIndex\"},\"status\":400}"
+  }
+}

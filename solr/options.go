@@ -24,6 +24,7 @@ type options struct {
 	timeout    time.Duration
 	params     map[string]any
 	collection string
+	readonly   bool
 }
 
 // WithOptions returns a context that carries opts. Each statement started
@@ -40,11 +41,12 @@ func WithTimeout(d time.Duration) Option {
 	return func(o *options) { o.timeout = d }
 }
 
-// WithReadonly asks that the statement write nothing. The SQL of Solr takes
-// no write of any kind (D163), so every statement is read-only, and the
-// option changes nothing.
-func WithReadonly(bool) Option {
-	return func(*options) {}
+// WithReadonly asks that the statement write nothing. A query writes
+// nothing, so WithReadonly(true) changes nothing for it, and Exec of an
+// INSERT, an UPDATE or a DELETE with it fails with dbimp.ErrInvalidValue
+// before the driver sends a request (D243).
+func WithReadonly(readonly bool) Option {
+	return func(o *options) { o.readonly = readonly }
 }
 
 // WithParameter sets a field of the form of POST /solr/<collection>/sql by
@@ -76,15 +78,24 @@ func resolve(ctx context.Context, cfg *Config, args []driver.NamedValue) (option
 	return dbimp.Resolve(ctx, options{collection: cfg.Collection}, args)
 }
 
-// check returns an error for an option that the server cannot honor, or
-// whose value the DSN refuses.
-func (o options) check() error {
+// checkTimeout returns an error for a timeout that the server cannot honor.
+func (o options) checkTimeout() error {
 	switch {
 	case o.timeout < 0:
 		return fmt.Errorf("applying the option WithTimeout: %v: %w", o.timeout, dbimp.ErrInvalidValue)
 	case o.timeout > 0:
 		return dbimp.Unsupported("WithTimeout")
-	case o.collection == "":
+	}
+	return nil
+}
+
+// check returns an error for an option that the server cannot honor, or
+// whose value the DSN refuses.
+func (o options) check() error {
+	if err := o.checkTimeout(); err != nil {
+		return err
+	}
+	if o.collection == "" {
 		return fmt.Errorf("choosing the collection: the DSN has no path and the statement has no WithDatabase: %w", dbimp.ErrInvalidValue)
 	}
 	return nil

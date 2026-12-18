@@ -1,0 +1,31 @@
+{
+  "request": {
+    "method": "PUT",
+    "path": "/dbimp_wr/_create/bad",
+    "query": "refresh=true",
+    "header": {
+      "Authorization": [
+        "REDACTED"
+      ],
+      "Content-Type": [
+        "application/json"
+      ],
+      "Accept": [
+        "application/json"
+      ]
+    },
+    "body": "{\"n\":\"abc\"}"
+  },
+  "response": {
+    "status": 400,
+    "header": {
+      "X-Elastic-Product": [
+        "Elasticsearch"
+      ],
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "body": "{\"error\":{\"root_cause\":[{\"type\":\"document_parsing_exception\",\"reason\":\"[1:6] failed to parse field [n] of type [long] in document with id 'bad'. Preview of field's value: 'abc'\"}],\"type\":\"document_parsing_exception\",\"reason\":\"[1:6] failed to parse field [n] of type [long] in document with id 'bad'. Preview of field's value: 'abc'\",\"caused_by\":{\"type\":\"illegal_argument_exception\",\"reason\":\"For input string: \\\"abc\\\"\"}},\"status\":400}"
+  }
+}

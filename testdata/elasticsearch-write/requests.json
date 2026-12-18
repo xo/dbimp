@@ -1,0 +1,454 @@
+{
+  "driver": "elasticsearch",
+  "header": {
+    "administrator": {
+      "Accept": [
+        "application/json"
+      ]
+    }
+  },
+  "requests": [
+    {
+      "item": 1,
+      "name": "setup: drop the index",
+      "method": "DELETE",
+      "path": "/dbimp_wr",
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "setup: drop the index that an insert makes",
+      "method": "DELETE",
+      "path": "/dbimp_wr_auto",
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "setup: create the index",
+      "method": "PUT",
+      "path": "/dbimp_wr",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "mappings": {
+          "properties": {
+            "n": {
+              "type": "long"
+            },
+            "s": {
+              "type": "keyword"
+            }
+          }
+        }
+      },
+      "phase": "setup"
+    },
+    {
+      "item": 1,
+      "name": "teardown: drop the index",
+      "method": "DELETE",
+      "path": "/dbimp_wr",
+      "phase": "teardown"
+    },
+    {
+      "item": 1,
+      "name": "teardown: drop the index that an insert makes",
+      "method": "DELETE",
+      "path": "/dbimp_wr_auto",
+      "phase": "teardown"
+    },
+    {
+      "item": 1,
+      "name": "the guard of an insert: the index exists",
+      "method": "GET",
+      "path": "/dbimp_wr/_count?terminate_after=1"
+    },
+    {
+      "item": 1,
+      "name": "an insert of a document with an id",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/d1?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 1,
+        "s": "q"
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert of an id that exists",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/d1?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 2
+      }
+    },
+    {
+      "item": 1,
+      "name": "an insert of a document with no id",
+      "method": "POST",
+      "path": "/dbimp_wr/_doc?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 3
+      }
+    },
+    {
+      "item": 1,
+      "name": "the first row of an insert of two rows, which does not wait for the refresh",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/m1",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 1
+      }
+    },
+    {
+      "item": 1,
+      "name": "the last row of an insert of two rows",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/m2?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 2
+      }
+    },
+    {
+      "item": 1,
+      "name": "an id with a space and a slash",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/a%20b%2Fc?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 9
+      }
+    },
+    {
+      "item": 1,
+      "name": "an id with a letter outside ASCII",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/%C3%A9t%C3%A9?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "s": "\u00e9"
+      }
+    },
+    {
+      "item": 1,
+      "name": "an id that is an integer",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/77?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 7
+      }
+    },
+    {
+      "item": 1,
+      "name": "numbers as they are written, and a JSON object",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/big?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 1,
+        "o": {
+          "w": [
+            1,
+            2
+          ],
+          "y": null
+        }
+      }
+    },
+    {
+      "item": 1,
+      "name": "a document with a value that the mapping refuses",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/bad?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": "abc"
+      }
+    },
+    {
+      "item": 1,
+      "name": "the guard of an insert: the index does not exist",
+      "method": "GET",
+      "path": "/dbimp_wr_auto/_count?terminate_after=1"
+    },
+    {
+      "item": 1,
+      "name": "an index that does not exist is made by an insert",
+      "method": "PUT",
+      "path": "/dbimp_wr_auto/_create/x?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 1
+      }
+    },
+    {
+      "item": 1,
+      "name": "the guard of an insert: an index name that the server refuses",
+      "method": "GET",
+      "path": "/BadIndex/_count?terminate_after=1"
+    },
+    {
+      "item": 1,
+      "name": "an index name with a capital letter",
+      "method": "PUT",
+      "path": "/BadIndex/_create/x?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 1
+      }
+    },
+    {
+      "item": 1,
+      "name": "an update: the document exists",
+      "method": "GET",
+      "path": "/dbimp_wr/_doc/d1?_source=false"
+    },
+    {
+      "item": 1,
+      "name": "an update: the partial document",
+      "method": "POST",
+      "path": "/dbimp_wr/_update/d1?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "doc": {
+          "n": 10,
+          "o": {
+            "a": 1,
+            "b": 2
+          }
+        }
+      }
+    },
+    {
+      "item": 1,
+      "name": "an update: an object that merges",
+      "method": "POST",
+      "path": "/dbimp_wr/_update/d1?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "doc": {
+          "o": {
+            "a": 9
+          }
+        }
+      }
+    },
+    {
+      "item": 1,
+      "name": "an update: the same values, which the server answers with noop",
+      "method": "POST",
+      "path": "/dbimp_wr/_update/d1?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "doc": {
+          "n": 10
+        }
+      }
+    },
+    {
+      "item": 1,
+      "name": "an update of a document that does not exist: the read",
+      "method": "GET",
+      "path": "/dbimp_wr/_doc/nope?_source=false"
+    },
+    {
+      "item": 1,
+      "name": "an update of a document that another request deleted: the create",
+      "method": "PUT",
+      "path": "/dbimp_wr/_create/gone?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "n": 1
+      }
+    },
+    {
+      "item": 1,
+      "name": "an update of a document that another request deleted: the read",
+      "method": "GET",
+      "path": "/dbimp_wr/_doc/gone?_source=false"
+    },
+    {
+      "item": 1,
+      "name": "an update of a document that another request deleted: the delete",
+      "method": "DELETE",
+      "path": "/dbimp_wr/_doc/gone?refresh=true"
+    },
+    {
+      "item": 1,
+      "name": "an update of a document that another request deleted: the update",
+      "method": "POST",
+      "path": "/dbimp_wr/_update/gone?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "doc": {
+          "n": 2
+        }
+      }
+    },
+    {
+      "item": 1,
+      "name": "an update of an index that does not exist: the read",
+      "method": "GET",
+      "path": "/dbimp_wr_none/_doc/x?_source=false"
+    },
+    {
+      "item": 1,
+      "name": "an update of a document with a value that the mapping refuses: the read",
+      "method": "GET",
+      "path": "/dbimp_wr/_doc/m1?_source=false"
+    },
+    {
+      "item": 1,
+      "name": "an update of a document with a value that the mapping refuses: the update",
+      "method": "POST",
+      "path": "/dbimp_wr/_update/m1?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "doc": {
+          "n": "abc"
+        }
+      }
+    },
+    {
+      "item": 1,
+      "name": "an update of an id with a space and a slash: the read",
+      "method": "GET",
+      "path": "/dbimp_wr/_doc/a%20b%2Fc?_source=false"
+    },
+    {
+      "item": 1,
+      "name": "an update of an id with a space and a slash: the update",
+      "method": "POST",
+      "path": "/dbimp_wr/_update/a%20b%2Fc?refresh=true",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "doc": {
+          "n": 8
+        }
+      }
+    },
+    {
+      "item": 1,
+      "name": "a delete of a document",
+      "method": "DELETE",
+      "path": "/dbimp_wr/_doc/m2?refresh=true"
+    },
+    {
+      "item": 1,
+      "name": "a delete of a document that does not exist",
+      "method": "DELETE",
+      "path": "/dbimp_wr/_doc/nope?refresh=true"
+    },
+    {
+      "item": 1,
+      "name": "a delete in an index that does not exist",
+      "method": "DELETE",
+      "path": "/dbimp_wr_none/_doc/x?refresh=true"
+    },
+    {
+      "item": 1,
+      "name": "a delete of an id with a space and a slash",
+      "method": "DELETE",
+      "path": "/dbimp_wr/_doc/a%20b%2Fc?refresh=true"
+    },
+    {
+      "item": 1,
+      "name": "a select after the writes",
+      "method": "POST",
+      "path": "/_sql?format=json",
+      "header": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": {
+        "query": "SELECT COUNT(*) FROM dbimp_wr"
+      }
+    }
+  ]
+}

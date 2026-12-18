@@ -1,0 +1,43 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/solr/dbimp_wr/update",
+    "query": "commit=true",
+    "header": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "REDACTED"
+      ]
+    },
+    "body": "[{\"id\":\"nothere\",\"_version_\":1,\"name\":{\"set\":\"ghost\"}}]"
+  },
+  "response": {
+    "status": 409,
+    "header": {
+      "X-Frame-Options": [
+        "SAMEORIGIN"
+      ],
+      "X-Xss-Protection": [
+        "1; mode=block"
+      ],
+      "Content-Type": [
+        "application/json;charset=utf-8"
+      ],
+      "Content-Length": [
+        "365"
+      ],
+      "Vary": [
+        "Accept-Encoding"
+      ],
+      "Content-Security-Policy": [
+        "default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'self'; font-src 'self'; frame-ancestors 'none'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self';"
+      ],
+      "X-Content-Type-Options": [
+        "nosniff"
+      ]
+    },
+    "body": "{\n  \"responseHeader\":{\n    \"rf\":1,\n    \"status\":409,\n    \"QTime\":0\n  },\n  \"error\":{\n    \"metadata\":{\n      \"error-class\":\"org.apache.solr.common.SolrException\",\n      \"root-error-class\":\"org.apache.solr.common.SolrException\"\n    },\n    \"errorClass\":\"org.apache.solr.common.SolrException\",\n    \"msg\":\"Document not found for update.  id=nothere\",\n    \"code\":409\n  }\n}"
+  }
+}

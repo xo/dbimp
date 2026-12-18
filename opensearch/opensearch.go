@@ -5,12 +5,14 @@
 //
 //	db, err := sql.Open("opensearch", "opensearch://admin:pass@localhost:9200")
 //
-// The driver reads only. SQL in OpenSearch takes SELECT, SHOW and DESCRIBE,
-// and the server refuses every write, which the driver returns (D163). A
-// write goes through the document API of the server, which the driver does
-// not speak. The server binds no argument that it keeps apart from the text
-// of the statement, so the driver writes each argument into the statement as
-// a literal (D34 and D168).
+// SQL in OpenSearch takes SELECT, SHOW and DESCRIBE, and the server refuses
+// every write (D163). The driver reads INSERT, UPDATE and DELETE itself, and
+// sends each as the requests on one document of the document API. The table
+// is the index, the id of the document is the column _id, and a WHERE must
+// be _id = value (D243). Exec runs these statements, and Query sends every
+// statement to the SQL plugin. The server binds no argument that it keeps
+// apart from the text of the statement, so the driver writes each argument
+// into a SELECT as a literal (D34 and D168).
 //
 // The driver sends a page size with each plain SELECT, reads each page one
 // token at a time, follows the cursor to the last page, and closes the

@@ -113,11 +113,24 @@ func (c *Connector) post(ctx context.Context, path string, body []byte, first bo
 // newRequest returns the request that sends body to path with the credentials
 // of the DSN.
 func (c *Connector) newRequest(ctx context.Context, path string, body []byte) (*http.Request, error) {
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.base+path, bytes.NewReader(body))
+	return c.newMethodRequest(ctx, http.MethodPost, path, body)
+}
+
+// newMethodRequest returns the request with method that sends body, which can
+// be nil, to target. The target is the path and the query, already escaped.
+// A request with no body sends no content type.
+func (c *Connector) newMethodRequest(ctx context.Context, method, target string, body []byte) (*http.Request, error) {
+	var r io.Reader
+	if body != nil {
+		r = bytes.NewReader(body)
+	}
+	req, err := http.NewRequestWithContext(ctx, method, c.base+target, r)
 	if err != nil {
 		return nil, fmt.Errorf("making the request: %w", err)
 	}
-	req.Header.Set("Content-Type", "application/json")
+	if body != nil {
+		req.Header.Set("Content-Type", "application/json")
+	}
 	req.Header.Set("Accept", "application/json")
 	dbimp.SetAuth(req, dbimp.AuthBasic, "", c.cfg.User, c.cfg.Password)
 	return req, nil

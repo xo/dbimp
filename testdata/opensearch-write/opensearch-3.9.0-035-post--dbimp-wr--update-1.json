@@ -1,0 +1,31 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/dbimp_wr/_update/1",
+    "query": "refresh=true",
+    "header": {
+      "Accept": [
+        "application/json"
+      ],
+      "Authorization": [
+        "REDACTED"
+      ],
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "body": "{\"doc\":{\"n\":\"text\"}}"
+  },
+  "response": {
+    "status": 400,
+    "header": {
+      "X-Opensearch-Version": [
+        "OpenSearch/3.9.0 (opensearch)"
+      ],
+      "Content-Type": [
+        "application/json; charset=UTF-8"
+      ]
+    },
+    "body": "{\"error\":{\"root_cause\":[{\"type\":\"mapper_parsing_exception\",\"reason\":\"failed to parse field [n] of type [long] in document with id '1'. Preview of field's value: 'text'\"}],\"type\":\"mapper_parsing_exception\",\"reason\":\"failed to parse field [n] of type [long] in document with id '1'. Preview of field's value: 'text'\",\"caused_by\":{\"type\":\"illegal_argument_exception\",\"reason\":\"For input string: \\\"text\\\"\"}},\"status\":400}"
+  }
+}
