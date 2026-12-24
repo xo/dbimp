@@ -415,7 +415,7 @@ and 8.0.3:
 ## Flavors
 
 A maintainer decided on 2026-09-27 that Couchbase Analytics is part of this target,
-and not a target of its own. By his reading, it is the same as the query
+and not a target of its own. The maintainer sees it as the same as the query
 service. The models describe it as `POST /analytics/service` on port 8095,
 with the same fields in the request and in the response, no transactions,
 and a cancel that takes the `client_context_id`. `dbrun` does not publish

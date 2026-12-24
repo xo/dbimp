@@ -3,8 +3,8 @@
 Status: Decided.
 
 A maintainer decided on 2026-09-29 that each driver is compared with `couchbase`,
-the first driver, and that he reviews the comparison before the commit of
-step 18. He asked for it after a comparison of the ArangoDB driver with the
+the first driver, and that a maintainer reviews the comparison before the commit of
+step 18. The request came after a comparison of the ArangoDB driver with the
 Couchbase driver. That comparison showed a difference that a caller sees
 and that no decision had named: Couchbase takes options for one statement,
 and ArangoDB takes none.

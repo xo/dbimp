@@ -6,7 +6,7 @@ A maintainer decided on 2026-09-29 that dbimp writes no driver for CrateDB. `usq
 reaches CrateDB with `pgx`, which it already ships, on the PostgreSQL wire
 protocol, and `dbmeta` reads it through a dialect of its own. CockroachDB,
 which also speaks the wire protocol of PostgreSQL, is served in the same way.
-A maintainer asks the `dbmeta` session for both dialects himself. `dburl` has the
+A maintainer, and not this session, asks the `dbmeta` session for both dialects. `dburl` has the
 scheme `cratedb` on `pgx`, with the dialect `cratedb` (dburl D30).
 
 This amends D73, which placed CrateDB second after Neo4j, D74, which

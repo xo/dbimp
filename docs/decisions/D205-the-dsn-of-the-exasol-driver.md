@@ -2,7 +2,7 @@
 
 Status: Decided. Amended by D240.
 
-A maintainer answered the step 9 questions of [DRIVER.md](../DRIVER.md) for Exasol (W44) on 2026-10-11. This is his answer to item 3.
+A maintainer answered the step 9 questions of [DRIVER.md](../DRIVER.md) for Exasol (W44) on 2026-10-11. This is the answer to item 3.
 
 The DSN is a standard URL that `net/url` parses (D27). Its form is `exasol://user:password@host:port/schema?key=value`.
 

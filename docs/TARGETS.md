@@ -277,7 +277,7 @@ Held in P2 by a maintainer on 2026-09-29 (D87):
   the client listens, and never ends, so it stays in P2 until step 2 of
   [DRIVER.md](DRIVER.md) measures its push queries and its pull queries.
 
-Placed in P2 by a maintainer on 2026-09-27. These places are his opinion, and
+Placed in P2 by a maintainer on 2026-09-27. These places are an opinion, and
 nothing about these targets is measured:
 
 - Azure Cosmos DB. `usql` has a driver, and a Linux emulator exists. A maintainer moved it
@@ -314,7 +314,7 @@ nothing about these targets is measured:
   that is no request of HTTP for each statement. See
   [TDENGINE.md](TDENGINE.md).
 
-Placed in P3 by a maintainer on 2026-09-27. These places are his opinion, and
+Placed in P3 by a maintainer on 2026-09-27. These places are an opinion, and
 nothing about these targets is measured:
 
 - Kusto (Azure Data Explorer), which is KQL with a local emulator.

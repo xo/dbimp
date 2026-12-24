@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-A maintainer answered the step 9 questions of [DRIVER.md](../DRIVER.md) for Exasol (W44) on 2026-10-11. This is his answer to item 9, under D36.
+A maintainer answered the step 9 questions of [DRIVER.md](../DRIVER.md) for Exasol (W44) on 2026-10-11. This is the answer to item 9, under D36.
 
 When the context of a statement ends, the driver sends `abortQuery`. The command has no answer of its own. The statement that ran answers with the code `R0003`, and the driver reads that answer before it sends the next frame. The connection stays usable. The error wraps the error of the context, and it holds the error of the server.
 

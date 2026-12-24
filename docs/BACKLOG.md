@@ -512,7 +512,7 @@ to review: [INFLUXDB.md](INFLUXDB.md), [CRATEDB.md](CRATEDB.md),
 each lists its open questions for a maintainer at its end. D76 names the Databend,
 libSQL and CrateDB drivers ahead of their turn.
 
-A maintainer decided these on 2026-09-28, and they are staged for his review:
+A maintainer decided these on 2026-09-28, and they are staged for review:
 
 - D75: Flux meets S, so Flux does not rule out InfluxDB 2.
 - D77: a JSON result that is an array of objects becomes rows by rule 2 of
@@ -559,7 +559,7 @@ Steps 10 to 17 went in on 2026-09-28, staged for a maintainer to review:
   million inputs, and found nothing.
 - A maintainer decided D85 on the same day: the driver takes INSERT of the `influx`
   shell and sends it to `/write`, and sends DELETE to the server. On
-  2026-09-29 he accepted D86, the three fields that let RoundTrip serve
+  2026-09-29 the maintainer accepted D86, the three fields that let RoundTrip serve
   InfluxDB, and added the rule for the column time to D83.
 - Steps 14 and 14a: every integration test passed on all seven releases, one
   at a time, as both principals where the release has an ordinary user.
@@ -603,9 +603,9 @@ overtaken: the step 20 of `v0.5.0` in W13 reached `dburl`, `dbmeta` and
 CrateDB was second in the order after Neo4j (D73). A maintainer decided on
 2026-09-29 that dbimp writes no driver for it (D88). `usql` reaches it with
 `pgx` on the PostgreSQL wire protocol, which the `dbmeta` session measured
-on 6.4.5 that day, and `dbmeta` reads it through a dialect of its own. A maintainer
-asks the `dbmeta` session for the dialects of CrateDB and CockroachDB
-himself. Step 3 of the driver is in [CRATEDB.md](CRATEDB.md), which stays as
+on 6.4.5 that day, and `dbmeta` reads it through a dialect of its own. A maintainer,
+and not this session, asks the `dbmeta` session for the dialects of CrateDB and
+CockroachDB. Step 3 of the driver is in [CRATEDB.md](CRATEDB.md), which stays as
 the record of why. ArangoDB is the next driver.
 
 ## W13. Write the ArangoDB driver. Done.
@@ -787,8 +787,8 @@ Steps 5a to 8 went in on 2026-09-29:
 - Step 8: DATABEND.md holds the measured facts. Each entry of
   `features.json` has a verdict.
 
-Step 9 is D117 to D123, which a maintainer decided on 2026-09-29. D124, which he
-decided the same day, amends D120: a decimal argument goes as a string,
+Step 9 is D117 to D123, which a maintainer decided on 2026-09-29. D124, decided
+the same day, amends D120: a decimal argument goes as a string,
 because the server reads a JSON number with a fraction as a `Float64`.
 
 Steps 10 to 17a went in on 2026-09-29:
@@ -927,7 +927,7 @@ principals. The first measurements of step 6 found that the Broker refuses
 every insert, update and delete of rows, on both engines, and that the cursor
 pages a result (PINOT.md, Parameters). The work waited for a maintainer, as DRIVER.md
 says for a server that refuses one of insert, select, update and delete, and
-he decided D128 the same day: the driver runs queries and takes no write.
+D128 was decided the same day: the driver runs queries and takes no write.
 
 Steps 5a to 9 went in on 2026-09-30:
 

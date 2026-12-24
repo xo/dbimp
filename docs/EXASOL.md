@@ -699,7 +699,7 @@ Step 8a. The two models reviewed the type table on 2026-10-11 (Gemini 3.1 Pro an
 
 ## Open questions
 
-A maintainer answered the questions of step 9 on 2026-10-11 (D203 to D214), and on 2026-10-11 and 2026-10-14 he answered these
+A maintainer answered the questions of step 9 on 2026-10-11 (D203 to D214), and on 2026-10-11 and 2026-10-14 answered these
 later ones:
 
 - The default of the key `protocol` is 3, the version of every recording (D240). The server answers the version that it

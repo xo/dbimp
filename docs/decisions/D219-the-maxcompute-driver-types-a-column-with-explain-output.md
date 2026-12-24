@@ -5,7 +5,7 @@ Status: Decided.
 The CSV result of MaxCompute carries no type, and no call of the REST API returns a schema. The
 statement `EXPLAIN OUTPUT <query>;` answers the name and the exact type of each column as text,
 with no table and no privilege (recorded: "lead: explain output of every type"). A maintainer decided on
-2026-10-29 that the driver uses it, in place of the quoting rule that he had chosen before step 7.
+2026-10-29 that the driver uses it, in place of the quoting rule that was chosen before step 7.
 Decided:
 
 1. A query of `QueryContext` sends `EXPLAIN OUTPUT <query>;` first, and reads the type of each

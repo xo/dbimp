@@ -20,7 +20,7 @@ VelocyPack for ArangoDB, Smile for Elasticsearch, and the Arrow stream for
 InfluxDB 3 and Databricks. Most targets in [TARGETS.md](../TARGETS.md) also
 answer in JSON, so a binary encoding needs a reason that JSON cannot meet.
 
-Ask a maintainer before you add any package. When he approves one, add it to the
+Ask a maintainer before you add any package. When a maintainer approves one, add it to the
 `depguard` list in `.golangci.yml`, so that the list is the record of every
 package that the module can import.
 

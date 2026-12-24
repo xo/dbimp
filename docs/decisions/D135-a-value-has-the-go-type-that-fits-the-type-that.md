@@ -2,7 +2,7 @@
 
 Status: Amended by D138.
 
-A maintainer decided this on 2026-09-30, for every driver, when he kept D130 for the
+A maintainer decided this on 2026-09-30, for every driver, and kept D130 for the
 `JSON` column that Pinot names `STRING`. Gemini and DeepSeek reviewed the
 wording the same day. Both asked for a fixed table in place of "best
 fits", and for a rule for a type that has no Go type.

@@ -23,7 +23,7 @@ expect that it will pass.
 ## Where you stop and ask a maintainer
 
 Stop, and ask a maintainer, at each of these. Do not decide one yourself, and never
-write that a maintainer accepted something that he did not say in the conversation:
+write that a maintainer accepted something that is not in the conversation:
 
 - Which target comes next (step 1).
 - A target that fails R, H or S (step 2).
@@ -44,7 +44,7 @@ write that a maintainer accepted something that he did not say in the conversati
   that no decision explains.
 - A commit and a push (step 18), a tag and a release (step 19), and the
   requests to the consumers (step 20). A maintainer approves each one before you do
-  it. His approval of one is not his approval of the next, and his approval
+  it. Approval of one is not approval of the next, and approval
   of the staged changes covers those changes and nothing that you write
   after them.
 
@@ -56,7 +56,7 @@ write that a maintainer accepted something that he did not say in the conversati
 of the work, which a maintainer set in D73 and D74. The order can change, so ask a maintainer
 whether the next target in it is still next.
 
-Gate: a maintainer named the target, and his answer is in a decision in
+Gate: a maintainer named the target, and the answer is in a decision in
 [decisions/](decisions/README.md) or in [BACKLOG.md](BACKLOG.md), with the
 date. D73 and D74 name each target in the order.
 
@@ -363,7 +363,7 @@ fact stays in `docs/<PRODUCT>.md`. Each driver decides these:
 
 Gate: each item has a decision in [decisions/](decisions/README.md) that
 names this driver, and a maintainer accepted each one in the conversation. Change a status to `Decided`
-only after he said so.
+only after a maintainer said so.
 
 ### 10. Write the type table and the interface table
 
@@ -706,7 +706,7 @@ Then show the comparison to a maintainer, with the list of the differences that 
 decision explains.
 
 Gate: `TestEveryDriverIsComparedWithTheFirst` passes, and a maintainer reviewed the
-comparison in the conversation. His review is not his approval of step 18.
+comparison in the conversation. The review is not approval of step 18.
 
 ## Before you call it done
 
@@ -716,14 +716,14 @@ golangci-lint run ./...
 ```
 
 `gofmt -l .` must print nothing. Then stage the work and stop. A maintainer reviews
-the staged changes, with the comparison of step 17a. Steps 18 to 20 follow only when he approves each one.
+the staged changes, with the comparison of step 17a. Steps 18 to 20 follow only when a maintainer approves each one.
 
 ## Releasing it
 
 ### 18. Commit and push
 
 Commit the staged changes and push them only when a maintainer says so. If you change
-anything after he reviewed it, stage it and ask him again. Write the commit
+anything after the review, stage it and ask again. Write the commit
 message by the `simple-english` skill, and do not mix the decisions and the
 work items in one message.
 

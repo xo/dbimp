@@ -26,8 +26,8 @@ driver was complete. The review in [TARGETS.md](TARGETS.md) named a start:
 CrateDB, QuestDB, rqlite, libSQL, InfluxDB 3 and TDengine, by D17.
 
 On 2026-09-27, a maintainer named SurrealDB as the second target. W8 is that work.
-The same day, he named Neo4j as the third. W9 is that work. The same day,
-he set the order after Neo4j, in D73, and added Avatica after libSQL, in
+The same day, the maintainer named Neo4j as the third. W9 is that work. The same day,
+the maintainer set the order after Neo4j, in D73, and added Avatica after libSQL, in
 D74. "The order" in [TARGETS.md](TARGETS.md) holds the result.
 
 ### Q2. Which licence? Answered by D22.

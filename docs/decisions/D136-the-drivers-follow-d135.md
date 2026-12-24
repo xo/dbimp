@@ -2,7 +2,7 @@
 
 Status: Amends D39 and D119, and amended by D138.
 
-A maintainer decided this on 2026-09-30, when he accepted the five changes that an
+A maintainer decided this on 2026-09-30, and accepted the five changes that an
 audit of the seven drivers against D135 found. Each change holds in its
 driver, and a test holds each one.
 

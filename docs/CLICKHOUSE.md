@@ -433,7 +433,7 @@ is in the table of Types for each type, and here is the sum:
   Python decoder and from the other drivers of this module). Both need a
   parser of the type names, such as `Decimal(76, 40)` and `DateTime64(3,
   'America/New_York')`. A maintainer decides the format at step 9, and a binary format
-  needs his approval (D13).
+  needs the approval of a maintainer (D13).
 
 ## Types
 

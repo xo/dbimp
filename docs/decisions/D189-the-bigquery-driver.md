@@ -29,7 +29,7 @@ These are the answers to the step 9 questions of [BIGQUERY.md](../BIGQUERY.md)
    NULL because it arrives as the text `null`. A STRUCT column is a
    `map[string]any`. A struct whose members repeat a name or have none makes the
    driver return an error that names the column. A maintainer chose the map, and
-   he decided on 2026-10-10 to keep the error. A caller who needs such a struct
+   decided on 2026-10-10 to keep the error. A caller who needs such a struct
    casts it in SQL, for example with `TO_JSON_STRING`.
 8. The other proposals of step 9 stand as BIGQUERY.md writes them:
    - A NULL and a missing value are both nil.

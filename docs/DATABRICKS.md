@@ -968,7 +968,7 @@ source in the module cache, 2026-10-10):
 
 ## Open questions
 
-A maintainer decided the step 9 items on 2026-10-10, in D193, and he accepted the choices of the
+A maintainer decided the step 9 items on 2026-10-10, in D193, and accepted the choices of the
 package on 2026-10-11 (D193 item 12). The first six lines are the answers of D193. Questions 1, 2, 5 to 9,
 11, 12 and 14 are decided in D193, and questions 10, 13 and 15 in D199. Questions 3 and 4 are open.
 
