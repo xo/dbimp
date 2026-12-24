@@ -1,0 +1,40 @@
+# Publishes the GitHub release of a version tag when the tag is pushed. The
+# message of the annotated tag is the text of the release notes (step 19 of
+# docs/DRIVER.md). The workflow must be in the commit that the tag names. To
+# publish a tag that is older than this workflow, run it by hand from main.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The version tag to publish, which must exist
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Publish the release
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+        # The checkout can hold the tag as a lightweight one, so fetch it again.
+        run: |
+          git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"
+          if [ "$(git cat-file -t "refs/tags/$TAG")" != tag ]; then
+            echo "::error::$TAG is not an annotated tag, so it holds no notes"
+            exit 1
+          fi
+          if [ "$(git for-each-ref --format='%(contents)' "refs/tags/$TAG")" = "$TAG" ]; then
+            echo "::error::the message of $TAG holds only its name, and must hold the notes"
+            exit 1
+          fi
+          gh release create "$TAG" --verify-tag --title "$TAG" --notes-from-tag

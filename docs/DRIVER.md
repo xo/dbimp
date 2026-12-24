@@ -734,23 +734,25 @@ commit.
 ### 19. Tag and publish the release
 
 When the workflow has passed on the commit, ask a maintainer for the version and for
-his approval to tag it. The first release of the module was `v0.1.0`, and
-`git tag --list 'v*'` names every release. Tag that commit with the version
-that a maintainer named, and push the tag:
-
-```bash
-git tag -a <version> -m "<version>"
-git push origin <version>
-```
+approval to tag it. The first release of the module was `v0.1.0`, and
+`git tag --list 'v*'` names every release.
 
 Write the release notes from the commits since the last tag, by the
 `simple-english` skill. Name each driver that the release adds or changes,
 what a consumer must change, and each fault that it fixes. Show them to a maintainer.
-When he approves them, publish the release:
+When the maintainer approves them, tag the commit with the version that was named.
+The message of the tag is the text of the notes. Then push the tag:
 
 ```bash
-gh release create <version> --title <version> --notes-file <notes>
+git tag -a --cleanup=whitespace -F <notes> <version>
+git push origin <version>
 ```
+
+Without `--cleanup=whitespace`, git removes each heading of the notes, because a
+heading starts with `#`. The push of the tag starts
+`.github/workflows/release.yml`, which publishes the release with the message of
+the tag as its notes. The workflow must be in the commit that the tag names. It
+fails if the tag is not annotated, or if its message is only the version.
 
 Gate: `gh release view <version>` shows the release as public, and its URL
 is in the work item.
