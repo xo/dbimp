@@ -1,6 +1,6 @@
 # D243. SQL write statements for Elasticsearch, OpenSearch and Solr
 
-Status: Proposed. Amends D163 and D242.
+Status: Decided on 2026-12-25. Amends D163 and D242.
 
 A maintainer asked on 2026-12-18 for the parser of D242 in every driver that needs it. The survey found three. The
 SQL of Elasticsearch, OpenSearch and Solr takes no write (D163), and each has a document API that takes one request
@@ -40,7 +40,7 @@ grammar is the one of D242. A `Query` of a write statement still goes to the SQL
   rows. Each statement ends with `commit=true`. The driver reads the schema from the luke handler, and it refuses an
   `UPDATE` on a collection that has a field that an atomic update drops without a sign.
 
-## What a maintainer must confirm
+## What a maintainer confirmed on 2026-12-25
 
 1. The grammar and the one-document rule above, on all three.
 2. `INSERT` fails on an id that exists, on all three.

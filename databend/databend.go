@@ -9,7 +9,8 @@
 // at a time, and when the context ends, or the rows close before their end,
 // the driver kills the query on the server (D123). Every value arrives as
 // text, and the driver decodes it by the type of its column, an array, a map
-// and a tuple too (D118 and D119). A transaction and the settings of SET and
+// and a tuple too (D118 and D119). With the key encoding=arrow, a result
+// arrives in Arrow instead (D241). A transaction and the settings of SET and
 // USE are carried in the session of the connection (D121 and D122).
 // docs/DATABEND.md holds what the driver knows about the server.
 package databend

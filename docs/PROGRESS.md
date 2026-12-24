@@ -15,7 +15,9 @@ into a scratch folder, and run that copy.
    server of `dbrun` running at a time.
 3. Before you start a server, run `dbrun status` from `../dbmeta/test`, and
    remove each server of ours that no step needs.
-4. At each checkpoint, update this file, and stage the finished part in
+4. Read the result of each job in CI, and not only the result of the run. A failed
+   integration job does not fail the workflow since `v0.28.0`.
+5. At each checkpoint, update this file, and stage the finished part in
    the index. Do not commit and do not push. A maintainer decides when a change is
    committed and when `main` is pushed (AGENTS.md, standing rule 1).
 
@@ -49,6 +51,7 @@ the record.
 | MaxCompute | W47 | Released in `v0.21.0` | `maxcompute/`, its tests, MAXCOMPUTE.md, D218 to D221. The integration tests passed live on the project `dbimp` | Watch the `usql` and `dbmeta` sessions. The hosted project is deleted, so its integration tests need a new account |
 | Tablestore | W48 to W50 | Released in `v0.21.0`, the table helpers in `v0.22.0`, and the search indexes in `v0.23.0` | `tablestore/`, its tests, TABLESTORE.md, D222 to D226. The integration tests passed live on the instance `dbmeta` | Watch the `usql` and `dbmeta` sessions. `SHOW INDEX` lists an index only with `WithBaseData(false)` and a mapping made after the index (TABLESTORE.md, measured 2026-11-02). `dbmeta` has the answer |
 | Hive and Impala | W56 | Released in `v0.26.0`, and `v0.26.1` fixes the names of columns (D237) | `hive/`, its tests, HIVE.md and D232 to D237. CI leaves Hive out of the releases that it tests | The `dburl`, `dbmeta` and `usql` sessions check their side against `v0.26.1` |
+| Writes for Cosmos DB, Elasticsearch, OpenSearch and Solr | W40 and W60 | Cosmos DB is released in `v0.27.2`, and the other three in `v0.28.0` | `write.go` in the root package and in each driver, their tests, D242 and D243 | `dbtpl` must move from `v0.26.2` to `v0.28.0` |
 | ClickHouse | W32 | Released in `v0.13.0` | `clickhouse/`, its tests, CLICKHOUSE.md, D176 and D177. CI passed 32 of 32 jobs on the tagged commit, with the integration jobs of 25.8 and 26.9 | Step 20: the requests to `dburl` and `usql` (the request to `dbmeta` is done by its `v0.3.0`) |
 
 ## Next
@@ -68,6 +71,14 @@ method `ErrVerbose` (W54), and `v0.25.1` and `v0.25.2` write it in the layout of
 `psql` (W55). `v0.26.0` adds the Hive and Impala driver (W56), and `v0.26.1` and
 `v0.26.2` fix the names of its columns and inline three wrappers. The sessions `dburl`, `usql` and `dbmeta` have their requests, and they move to the
 new drivers when `dburl` names them.
+
+`v0.27.0` adds the keys `tls_ca`, `tls_server_name` and `tls_skip_verify` to four
+drivers (D238), and `v0.27.1` fixes a lint error. `v0.27.2` adds the package
+`arrow` and the key `encoding` of Databend (W17 and D241), and the writes of
+Cosmos DB (W40 and D242). It also makes 3 the default of the key `protocol` of
+Exasol (D240). `v0.28.0` adds the writes of Elasticsearch, OpenSearch and Solr
+(W60 and D243), and fixes the build for 32-bit targets. No work is in progress. The
+open items are W57, W58 and W59, which the site `dbimp-site` asked for.
 
 ## Waiting for a maintainer
 

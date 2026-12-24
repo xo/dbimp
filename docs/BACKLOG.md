@@ -2018,8 +2018,9 @@ written, and a maintainer confirmed D242 on 2026-12-16.
 - Open. The hosted account has not run the write requests, so the escape of a name
   with a slash or a tilde in a patch, an id that the service refuses, and the
   signature of an id with a space are not measured.
-- Open. The requests to the consumers (step 16 of [DRIVER.md](DRIVER.md)) wait for a
-  release. `usql` can then write to Cosmos DB through this driver, with the SQL of the
+- Open. `dbtpl` must move to a release that holds the writes, which is `v0.27.2` or later.
+  `usql` and `dbmeta` use `v0.28.0`. `dbtpl` uses `v0.26.2` (read on 2026-12-25).
+  `usql` can write to Cosmos DB through this driver, with the SQL of the
   grammar. It still loses the statements of `gocosmos` that the grammar leaves out,
   such as `UPSERT`, `CREATE DATABASE`, `DROP` and `WITH pk=`.
 
@@ -2247,16 +2248,15 @@ The site `dbimp-site` asked for it on 2026-12-14 (its item W5). The table of dri
 hosted drivers and for `influxdb`, `libsql` and `dynamodb`, so the data of the site has an empty port for each. Add the
 port that the driver uses by default, or write that the driver has none because the service is hosted.
 
-## W60. Write documents in Elasticsearch, OpenSearch and Solr with INSERT, UPDATE and DELETE
+## W60. Write documents in Elasticsearch, OpenSearch and Solr with INSERT, UPDATE and DELETE. Done.
 
-A maintainer asked for it on 2026-12-18, after W40. The survey of the drivers is in D243. The work is written and
-staged, and D243 is proposed.
+A maintainer asked for it on 2026-12-18, after W40. The survey of the drivers is in D243. The work is
+released in `v0.28.0`, and a maintainer confirmed D243 on 2026-12-25.
 
 - Done: `elasticsearch`, `opensearch` and `solr` run the three statements on one document (`write.go` in each
   package), with replay tests, an integration test `TestIntegrationWrite` and a recording under
   `testdata/<driver>-write/`.
-- Open: a maintainer must confirm the choices at the end of D243. Then change D243 to `Decided`.
 - Done: Elasticsearch and OpenSearch share the rules of `refresh=true` and the guard of a missing index.
-- Open: `document`, `literal` and `rowError` are near copies in `cosmos`, `elasticsearch`, `opensearch` and `solr`.
+- Not done: `document`, `literal` and `rowError` are near copies in `cosmos`, `elasticsearch`, `opensearch` and `solr`.
   Move them into the root package if a maintainer wants it.
-- Open: the requests to the consumers (step 16 of [DRIVER.md](DRIVER.md)) wait for a release.
+- Open: `dbtpl` must move to `v0.28.0`. `usql` and `dbmeta` use `v0.28.0`. `dbtpl` uses `v0.26.2` (read on 2026-12-25).

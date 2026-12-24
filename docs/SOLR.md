@@ -865,7 +865,7 @@ answer of each one, and says so:
     of the columns takes the context of the statement, and the rows drop it before
     `QueryContext` returns, so hard rule 4 needs no new exception.
 
-The writes of D243 leave these choices for a maintainer to confirm:
+A maintainer confirmed these choices for the writes on 2026-12-25 (D243):
 
 16. An `INSERT` adds a document only if its id is new, through the version -1.
     The other choice is the plain add, which replaces a document that exists, as

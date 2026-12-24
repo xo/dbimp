@@ -77,7 +77,7 @@ which is which.
   statement of UPDATE", "a statement of DELETE"). A write is a REST request on a
   document. Decided, D190: the driver sends a query as it is. D190 first decided
   that the driver reads only. W40 then gave the driver a small parser for `INSERT`,
-  `UPDATE` and `DELETE` (D242, proposed). `Exec` turns those three statements into
+  `UPDATE` and `DELETE` (D242). `Exec` turns those three statements into
   requests on a document, and it fails with `dbimp.ErrNotSupported` for every other
   statement. See Writes.
 - Whether it can be a driver: yes, and no condition of "When it cannot be a
