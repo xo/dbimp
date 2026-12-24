@@ -78,7 +78,7 @@ drivers (D238), and `v0.27.1` fixes a lint error. `v0.27.2` adds the package
 Cosmos DB (W40 and D242). It also makes 3 the default of the key `protocol` of
 Exasol (D240). `v0.28.0` adds the writes of Elasticsearch, OpenSearch and Solr
 (W60 and D243), and fixes the build for 32-bit targets. No work is in progress. The
-open items are W57, W58 and W59, which the site `dbimp-site` asked for.
+open item is W57, which the site `dbimp-site` asked for.
 
 ## Waiting for a maintainer
 

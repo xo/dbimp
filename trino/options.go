@@ -92,8 +92,9 @@ func WithTimeZone(name string) Option {
 	return func(o *options) { o.timeZone = name }
 }
 
-// WithSource sets the source of one statement, as the key source of the DSN
-// does.
+// WithSource sets the source of one statement, a name for the program that
+// sends it, which the server shows in its list of queries, as the key source of
+// the DSN does. The default is "dbimp".
 func WithSource(name string) Option {
 	return func(o *options) { o.source = name }
 }

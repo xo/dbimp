@@ -75,8 +75,9 @@ func WithCancel(how string) Option {
 	return func(o *options) { o.cancel = how }
 }
 
-// WithEngine sets the engine that runs the query, EngineMulti or
-// EngineSingle, as the key engine of the DSN does (D131).
+// WithEngine sets the engine that runs the query, EngineMulti, which returns
+// every row, or EngineSingle, which returns 10 rows of a query that has no
+// LIMIT, as the key engine of the DSN does (D131). The default is EngineMulti.
 func WithEngine(name string) Option {
 	return func(o *options) { o.engine = name }
 }

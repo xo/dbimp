@@ -84,38 +84,39 @@ the password of the URL.
 ## Drivers
 
 Each row is a driver that a release holds. The name of the driver links to its
-page on pkg.go.dev, and the version links to the release that first held it.
+page on pkg.go.dev, and the version links to the release that first held it. The
+port is the one that the driver uses when the DSN names none.
 
-| Driver | Database | First released in |
-| --- | --- | --- |
-| [`couchbase`](https://pkg.go.dev/github.com/xo/dbimp/couchbase) | Couchbase | [`v0.1.0`](https://github.com/xo/dbimp/releases/tag/v0.1.0) |
-| [`surrealdb`](https://pkg.go.dev/github.com/xo/dbimp/surrealdb) | SurrealDB | [`v0.2.0`](https://github.com/xo/dbimp/releases/tag/v0.2.0) |
-| [`neo4j`](https://pkg.go.dev/github.com/xo/dbimp/neo4j) | Neo4j | [`v0.3.0`](https://github.com/xo/dbimp/releases/tag/v0.3.0) |
-| [`influxdb`](https://pkg.go.dev/github.com/xo/dbimp/influxdb) | InfluxDB | [`v0.4.0`](https://github.com/xo/dbimp/releases/tag/v0.4.0) |
-| [`arangodb`](https://pkg.go.dev/github.com/xo/dbimp/arangodb) | ArangoDB | [`v0.5.0`](https://github.com/xo/dbimp/releases/tag/v0.5.0) |
-| [`databend`](https://pkg.go.dev/github.com/xo/dbimp/databend) | Databend | [`v0.6.0`](https://github.com/xo/dbimp/releases/tag/v0.6.0) |
-| [`pinot`](https://pkg.go.dev/github.com/xo/dbimp/pinot) | Apache Pinot | [`v0.7.0`](https://github.com/xo/dbimp/releases/tag/v0.7.0) |
-| [`rqlite`](https://pkg.go.dev/github.com/xo/dbimp/rqlite) | rqlite | [`v0.8.0`](https://github.com/xo/dbimp/releases/tag/v0.8.0) |
-| [`libsql`](https://pkg.go.dev/github.com/xo/dbimp/libsql) | libSQL and Turso | [`v0.9.0`](https://github.com/xo/dbimp/releases/tag/v0.9.0) |
-| [`avatica`](https://pkg.go.dev/github.com/xo/dbimp/avatica) | Apache Phoenix and Calcite Avatica | [`v0.10.0`](https://github.com/xo/dbimp/releases/tag/v0.10.0) |
-| [`druid`](https://pkg.go.dev/github.com/xo/dbimp/druid) | Apache Druid | [`v0.11.0`](https://github.com/xo/dbimp/releases/tag/v0.11.0) |
-| [`trino`](https://pkg.go.dev/github.com/xo/dbimp/trino) | Trino and Presto | [`v0.12.0`](https://github.com/xo/dbimp/releases/tag/v0.12.0) |
-| [`clickhouse`](https://pkg.go.dev/github.com/xo/dbimp/clickhouse) | ClickHouse | [`v0.13.0`](https://github.com/xo/dbimp/releases/tag/v0.13.0) |
-| [`drill`](https://pkg.go.dev/github.com/xo/dbimp/drill) | Apache Drill | [`v0.14.0`](https://github.com/xo/dbimp/releases/tag/v0.14.0) |
-| [`solr`](https://pkg.go.dev/github.com/xo/dbimp/solr) | Apache Solr | [`v0.14.0`](https://github.com/xo/dbimp/releases/tag/v0.14.0) |
-| [`elasticsearch`](https://pkg.go.dev/github.com/xo/dbimp/elasticsearch) | Elasticsearch | [`v0.14.0`](https://github.com/xo/dbimp/releases/tag/v0.14.0) |
-| [`opensearch`](https://pkg.go.dev/github.com/xo/dbimp/opensearch) | OpenSearch | [`v0.14.0`](https://github.com/xo/dbimp/releases/tag/v0.14.0) |
-| [`dynamodb`](https://pkg.go.dev/github.com/xo/dbimp/dynamodb) | Amazon DynamoDB | [`v0.14.0`](https://github.com/xo/dbimp/releases/tag/v0.14.0) |
-| [`snowflake`](https://pkg.go.dev/github.com/xo/dbimp/snowflake) | Snowflake | [`v0.16.0`](https://github.com/xo/dbimp/releases/tag/v0.16.0) |
-| [`databricks`](https://pkg.go.dev/github.com/xo/dbimp/databricks) | Databricks | [`v0.17.0`](https://github.com/xo/dbimp/releases/tag/v0.17.0) |
-| [`bigquery`](https://pkg.go.dev/github.com/xo/dbimp/bigquery) | Google BigQuery | [`v0.17.0`](https://github.com/xo/dbimp/releases/tag/v0.17.0) |
-| [`athena`](https://pkg.go.dev/github.com/xo/dbimp/athena) | Amazon Athena | [`v0.17.0`](https://github.com/xo/dbimp/releases/tag/v0.17.0) |
-| [`cosmos`](https://pkg.go.dev/github.com/xo/dbimp/cosmos) | Azure Cosmos DB | [`v0.17.0`](https://github.com/xo/dbimp/releases/tag/v0.17.0) |
-| [`spanner`](https://pkg.go.dev/github.com/xo/dbimp/spanner) | Google Cloud Spanner | [`v0.17.0`](https://github.com/xo/dbimp/releases/tag/v0.17.0) |
-| [`exasol`](https://pkg.go.dev/github.com/xo/dbimp/exasol) | Exasol | [`v0.20.0`](https://github.com/xo/dbimp/releases/tag/v0.20.0) |
-| [`maxcompute`](https://pkg.go.dev/github.com/xo/dbimp/maxcompute) | Alibaba Cloud MaxCompute | [`v0.21.0`](https://github.com/xo/dbimp/releases/tag/v0.21.0) |
-| [`tablestore`](https://pkg.go.dev/github.com/xo/dbimp/tablestore) | Alibaba Cloud Tablestore | [`v0.21.0`](https://github.com/xo/dbimp/releases/tag/v0.21.0) |
-| [`hive`](https://pkg.go.dev/github.com/xo/dbimp/hive) | Apache Hive and Apache Impala | [`v0.26.0`](https://github.com/xo/dbimp/releases/tag/v0.26.0) |
+| Driver | Database | First released in | Default port |
+| --- | --- | --- | --- |
+| [`couchbase`](https://pkg.go.dev/github.com/xo/dbimp/couchbase) | Couchbase | [`v0.1.0`](https://github.com/xo/dbimp/releases/tag/v0.1.0) | 8093, or 18093 with TLS |
+| [`surrealdb`](https://pkg.go.dev/github.com/xo/dbimp/surrealdb) | SurrealDB | [`v0.2.0`](https://github.com/xo/dbimp/releases/tag/v0.2.0) | 8000 |
+| [`neo4j`](https://pkg.go.dev/github.com/xo/dbimp/neo4j) | Neo4j | [`v0.3.0`](https://github.com/xo/dbimp/releases/tag/v0.3.0) | 7474, or 7473 with TLS |
+| [`influxdb`](https://pkg.go.dev/github.com/xo/dbimp/influxdb) | InfluxDB | [`v0.4.0`](https://github.com/xo/dbimp/releases/tag/v0.4.0) | 8181, or 8086 with `version=1` or `version=2` |
+| [`arangodb`](https://pkg.go.dev/github.com/xo/dbimp/arangodb) | ArangoDB | [`v0.5.0`](https://github.com/xo/dbimp/releases/tag/v0.5.0) | 8529 |
+| [`databend`](https://pkg.go.dev/github.com/xo/dbimp/databend) | Databend | [`v0.6.0`](https://github.com/xo/dbimp/releases/tag/v0.6.0) | 8000 |
+| [`pinot`](https://pkg.go.dev/github.com/xo/dbimp/pinot) | Apache Pinot | [`v0.7.0`](https://github.com/xo/dbimp/releases/tag/v0.7.0) | 8099 |
+| [`rqlite`](https://pkg.go.dev/github.com/xo/dbimp/rqlite) | rqlite | [`v0.8.0`](https://github.com/xo/dbimp/releases/tag/v0.8.0) | 4001 |
+| [`libsql`](https://pkg.go.dev/github.com/xo/dbimp/libsql) | libSQL and Turso | [`v0.9.0`](https://github.com/xo/dbimp/releases/tag/v0.9.0) | 443. A DSN with `tls=false` must name a port |
+| [`avatica`](https://pkg.go.dev/github.com/xo/dbimp/avatica) | Apache Phoenix and Calcite Avatica | [`v0.10.0`](https://github.com/xo/dbimp/releases/tag/v0.10.0) | 8765 |
+| [`druid`](https://pkg.go.dev/github.com/xo/dbimp/druid) | Apache Druid | [`v0.11.0`](https://github.com/xo/dbimp/releases/tag/v0.11.0) | 8888 |
+| [`trino`](https://pkg.go.dev/github.com/xo/dbimp/trino) | Trino and Presto | [`v0.12.0`](https://github.com/xo/dbimp/releases/tag/v0.12.0) | 8080, or 8443 with TLS |
+| [`clickhouse`](https://pkg.go.dev/github.com/xo/dbimp/clickhouse) | ClickHouse | [`v0.13.0`](https://github.com/xo/dbimp/releases/tag/v0.13.0) | 8123, or 8443 with TLS |
+| [`drill`](https://pkg.go.dev/github.com/xo/dbimp/drill) | Apache Drill | [`v0.14.0`](https://github.com/xo/dbimp/releases/tag/v0.14.0) | 8047 |
+| [`solr`](https://pkg.go.dev/github.com/xo/dbimp/solr) | Apache Solr | [`v0.14.0`](https://github.com/xo/dbimp/releases/tag/v0.14.0) | 8983 |
+| [`elasticsearch`](https://pkg.go.dev/github.com/xo/dbimp/elasticsearch) | Elasticsearch | [`v0.14.0`](https://github.com/xo/dbimp/releases/tag/v0.14.0) | 9200 |
+| [`opensearch`](https://pkg.go.dev/github.com/xo/dbimp/opensearch) | OpenSearch | [`v0.14.0`](https://github.com/xo/dbimp/releases/tag/v0.14.0) | 9200 |
+| [`dynamodb`](https://pkg.go.dev/github.com/xo/dbimp/dynamodb) | Amazon DynamoDB | [`v0.14.0`](https://github.com/xo/dbimp/releases/tag/v0.14.0) | 443, or 80 with `tls=false` |
+| [`snowflake`](https://pkg.go.dev/github.com/xo/dbimp/snowflake) | Snowflake | [`v0.16.0`](https://github.com/xo/dbimp/releases/tag/v0.16.0) | 443 |
+| [`databricks`](https://pkg.go.dev/github.com/xo/dbimp/databricks) | Databricks | [`v0.17.0`](https://github.com/xo/dbimp/releases/tag/v0.17.0) | 443 |
+| [`bigquery`](https://pkg.go.dev/github.com/xo/dbimp/bigquery) | Google BigQuery | [`v0.17.0`](https://github.com/xo/dbimp/releases/tag/v0.17.0) | None. The DSN takes no port |
+| [`athena`](https://pkg.go.dev/github.com/xo/dbimp/athena) | Amazon Athena | [`v0.17.0`](https://github.com/xo/dbimp/releases/tag/v0.17.0) | 443 |
+| [`cosmos`](https://pkg.go.dev/github.com/xo/dbimp/cosmos) | Azure Cosmos DB | [`v0.17.0`](https://github.com/xo/dbimp/releases/tag/v0.17.0) | 443, or 80 with `tls=false` |
+| [`spanner`](https://pkg.go.dev/github.com/xo/dbimp/spanner) | Google Cloud Spanner | [`v0.17.0`](https://github.com/xo/dbimp/releases/tag/v0.17.0) | 443, or 9020 with `tls=false` |
+| [`exasol`](https://pkg.go.dev/github.com/xo/dbimp/exasol) | Exasol | [`v0.20.0`](https://github.com/xo/dbimp/releases/tag/v0.20.0) | 8563 |
+| [`maxcompute`](https://pkg.go.dev/github.com/xo/dbimp/maxcompute) | Alibaba Cloud MaxCompute | [`v0.21.0`](https://github.com/xo/dbimp/releases/tag/v0.21.0) | 443 |
+| [`tablestore`](https://pkg.go.dev/github.com/xo/dbimp/tablestore) | Alibaba Cloud Tablestore | [`v0.21.0`](https://github.com/xo/dbimp/releases/tag/v0.21.0) | 443, or 80 with `tls=false` |
+| [`hive`](https://pkg.go.dev/github.com/xo/dbimp/hive) | Apache Hive and Apache Impala | [`v0.26.0`](https://github.com/xo/dbimp/releases/tag/v0.26.0) | 10001 |
 
 ### Drivers in other repositories
 

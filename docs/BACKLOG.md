@@ -2235,18 +2235,26 @@ do not agree on the oldest release that each driver supports, so no page of the 
 release to each `docs/<PRODUCT>.md`, with the evidence for it (a recorded exchange or a measurement), and make the
 documents and the releases that `dbrun` starts agree. The site reads the figure from the document.
 
-## W58. Say what each option does in the package comments
+## W58. Say what each option does in the package comments. Done.
 
 The site `dbimp-site` asked for it on 2026-12-14 (its item W4). The meaning of some options is not in the package
 comment of the driver, so the option tables of the site show only the signatures. These are `WithLevel` and
 `WithFreshness` of `rqlite`, `WithEngine` of `pinot`, `WithSource` of `trino` and `WithAutoLimit` of `drill`. Write one
 sentence for each option, and check the others in the same way.
 
-## W59. Give the port of each driver in its table of the README
+- Done on 2026-12-25: each option has a comment. The comments of `WithLevel`, `WithFreshness`, `WithEngine` and
+  `WithSource` now name the values, the meaning and the default. `WithAutoLimit` already did.
+- The site shows only the first sentence of each comment. So its page does not show that a driver refuses an option, such
+  as `WithReadonly` of `databend`. That is a change in `cmd/gen` of `dbimp-site`.
+
+## W59. Give the port of each driver in its table of the README. Done.
 
 The site `dbimp-site` asked for it on 2026-12-14 (its item W5). The table of drivers in `README.md` has no port for the
 hosted drivers and for `influxdb`, `libsql` and `dynamodb`, so the data of the site has an empty port for each. Add the
 port that the driver uses by default, or write that the driver has none because the service is hosted.
+
+- Done on 2026-12-25: the table has the column "Default port", and each port is the one that the code of the driver gives
+  to a DSN with no port. The generator of the site must read the column.
 
 ## W60. Write documents in Elasticsearch, OpenSearch and Solr with INSERT, UPDATE and DELETE. Done.
 

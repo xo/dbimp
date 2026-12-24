@@ -76,14 +76,16 @@ func WithDatabase(name string) Option {
 	return func(o *options) { o.database = name }
 }
 
-// WithLevel sets the read consistency of a query, as the key level of the
-// DSN does (D141).
+// WithLevel sets the read consistency of a query to LevelNone, LevelWeak,
+// LevelLinearizable, LevelStrong or LevelAuto, as the key level of the DSN
+// does (D141). With no level, the server reads at LevelWeak.
 func WithLevel(level string) Option {
 	return func(o *options) { o.level = level }
 }
 
-// WithFreshness sets how old the data of a read with LevelNone can be, as the
-// key freshness of the DSN does (D141).
+// WithFreshness sets how old the data of a node can be when it answers a read
+// with LevelNone, as the key freshness of the DSN does (D141). Zero sets no
+// bound.
 func WithFreshness(d time.Duration) Option {
 	return func(o *options) { o.freshness = d }
 }
