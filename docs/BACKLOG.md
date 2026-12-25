@@ -2278,9 +2278,12 @@ document. The design is in D244, which a maintainer confirmed the same day.
   passed on the emulator `cosmos-EN20261123`.
 - Open: a release, and a message to `dbmeta` with the tag and the columns.
 
-## W62. Let UPDATE and DELETE find the partition key when it is on /id in the Cosmos DB driver.
+## W62. Let UPDATE and DELETE find the partition key when it is on /id in the Cosmos DB driver. Done.
 
 Measured on 2026-12-25 with a fake server: if the partition key of a container is `/id`, `DELETE FROM c WHERE id = 'a'` and
 `UPDATE c SET n = 1 WHERE id = 'a'` fail with "the statement has no value for id". The statement has the value, but
-`target` in `cosmos/write.go` takes `id` out of the conditions before it looks for the key. `INSERT` works. Until the fix,
-a caller must name the key with `WithPartitionKey`. Add a test for the three statements on such a container.
+`target` in `cosmos/write.go` took `id` out of the conditions before it looked for the key. `INSERT` worked. In `v0.27.2`
+to `v0.28.0`, a caller must name the key with `WithPartitionKey`.
+
+- Done on 2026-12-25: `target` takes the id as the key of such a container. A test on a fake server and an integration
+  test run the three statements.

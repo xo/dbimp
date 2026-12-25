@@ -286,6 +286,28 @@ func TestIntegrationWrite(t *testing.T) {
 	})
 }
 
+// TestIntegrationWriteWithTheKeyOnTheID writes to a container whose partition
+// key is /id, with no key besides the id (W62).
+func TestIntegrationWriteWithTheKeyOnTheID(t *testing.T) {
+	a := getAccount(t, envEmulator)
+	a.container(t, "wr_id", map[string]any{"partitionKey": map[string]any{"paths": []string{"/id"}, "kind": "Hash"}})
+	db := a.open(t, "wr_id")
+	mustExec(t, db, 2, `INSERT INTO wr_id (id, n) VALUES ('d1', 1), ('d2', 1)`)
+	mustExec(t, db, 1, `UPDATE wr_id SET n = 2 WHERE id = 'd1'`)
+	if doc := stored(t, a, "wr_id", "d1", "d1"); doc["n"] != float64(2) {
+		t.Errorf("the document d1 is %v, want n = 2", doc)
+	}
+	mustExec(t, db, 1, `UPDATE wr_id SET "a/b" = 3 WHERE id = 'd1'`)
+	if doc := stored(t, a, "wr_id", "d1", "d1"); doc["a/b"] != float64(3) || doc["n"] != float64(2) {
+		t.Errorf("the document d1 is %v, want a/b = 3 and n = 2", doc)
+	}
+	mustExec(t, db, 1, `DELETE FROM wr_id WHERE id = 'd1'`)
+	mustExec(t, db, 0, `DELETE FROM wr_id WHERE id = 'd1'`)
+	if doc := stored(t, a, "wr_id", "d2", "d2"); doc["n"] != float64(1) {
+		t.Errorf("the document d2 is %v, want n = 1", doc)
+	}
+}
+
 // status returns the HTTP status of an *Error in err, and 0 for any other.
 func status(err error) int {
 	if cerr, ok := errors.AsType[*cosmos.Error](err); ok {

@@ -512,6 +512,48 @@ func TestAnArgumentIsOnlyAValue(t *testing.T) {
 	}
 }
 
+// TestThePartitionKeyIsTheID holds that each statement finds the key of a
+// container whose partition key is /id in the id that it names, so a caller
+// gives no key besides (W62).
+func TestThePartitionKeyIsTheID(t *testing.T) {
+	t.Parallel()
+	for _, tt := range []struct {
+		stmt, method, path string
+		err                error
+	}{
+		{`INSERT INTO w (id, n) VALUES ('d1', 1)`, http.MethodPost, "/dbs/dbimp_wr/colls/w/docs", nil},
+		{`UPDATE w SET n = 2 WHERE id = 'd1'`, http.MethodPatch, "/dbs/dbimp_wr/colls/w/docs/d1", nil},
+		{`UPDATE w SET "a/b" = 2 WHERE id = 'd1'`, http.MethodPut, "/dbs/dbimp_wr/colls/w/docs/d1", nil},
+		{`DELETE FROM w WHERE id = 'd1'`, http.MethodDelete, "/dbs/dbimp_wr/colls/w/docs/d1", nil},
+		{`UPDATE w SET id = 'd2' WHERE id = 'd1'`, "", "", dbimp.ErrNotSupported},
+		{`DELETE FROM w WHERE id = 'd1' AND n = 1`, "", "", dbimp.ErrNotSupported},
+	} {
+		t.Run(tt.stmt, func(t *testing.T) {
+			t.Parallel()
+			f := &writeFake{send: func(int, seen) (int, string) {
+				return http.StatusOK, `{"id":"w","partitionKey":{"paths":["/id"],"kind":"Hash"}}`
+			}}
+			srv := httptest.NewServer(f)
+			t.Cleanup(srv.Close)
+			n, err := openWrite(t, srv.URL, "w", "").exec(t, tt.stmt)
+			got := f.requests()
+			if tt.err != nil {
+				if !errors.Is(err, tt.err) || len(got) != 1 {
+					t.Fatalf("the statement gives %v after %d requests, want %v after the read of the container", err, len(got), tt.err)
+				}
+				return
+			}
+			if err != nil || n != 1 {
+				t.Fatalf("the statement gives %d rows and %v, want 1 row", n, err)
+			}
+			last := got[len(got)-1]
+			if last.method != tt.method || last.path != tt.path || last.header.Get("X-Ms-Documentdb-Partitionkey") != `["d1"]` {
+				t.Errorf("the write is %s %s with the key %s, want %s %s with the key [\"d1\"]", last.method, last.path, last.header.Get("X-Ms-Documentdb-Partitionkey"), tt.method, tt.path)
+			}
+		})
+	}
+}
+
 // TestADocumentIsWrittenInTheOrderOfTheStatement holds that the keys of a
 // document keep the order of the columns, and that a value of each type has the
 // JSON form that D190 gives it.

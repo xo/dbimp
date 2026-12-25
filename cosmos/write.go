@@ -337,8 +337,9 @@ func rowError(i int, w *dbimp.Write, written int64, err error) error {
 }
 
 // target reads the id and the partition key of the document that the WHERE of
-// w names. The id is the condition on id. Another condition must be on the
-// attribute of the partition key, and it gives the key. A key that an option
+// w names. The id is the condition on id, and it is also the key if the
+// partition key is on /id. Another condition must be on the attribute of the
+// partition key, and it gives the key. A key that an option
 // names wins, and the driver then reads the container only to check a
 // condition on another attribute.
 func (wr *writer) target(ctx context.Context, w *dbimp.Write) (string, string, error) {
@@ -371,6 +372,9 @@ func (wr *writer) target(ctx context.Context, w *dbimp.Write) (string, string, e
 		}
 	}
 	key, err := wr.key(ctx, func(attr string) (any, bool) {
+		if attr == "id" {
+			return id, true
+		}
 		v, ok := others[attr]
 		return v, ok
 	})
