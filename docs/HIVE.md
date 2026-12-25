@@ -1,5 +1,7 @@
 # Apache Hive and Apache Impala
 
+Oldest release tested: Hive 4.0.1 and Impala 4.4.1.
+
 This file holds what is known about Apache Hive and Apache Impala, for one driver, the package `hive`
 (W56 and D233). The headings are the template of [DRIVER.md](DRIVER.md). A fact is "measured", with the
 release and the date, or "not measured", with its source.

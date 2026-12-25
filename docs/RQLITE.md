@@ -1,5 +1,7 @@
 # rqlite
 
+Oldest release tested: rqlite 9.4.5.
+
 This file holds what is known about the HTTP API of rqlite, for the driver
 `rqlite`, which D73 places seventh after Neo4j. Its work item is W22. The
 headings are the template of [DRIVER.md](DRIVER.md).

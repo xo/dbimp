@@ -1,5 +1,7 @@
 # ClickHouse
 
+Oldest release tested: ClickHouse 25.3.
+
 This file holds what is known about ClickHouse over HTTP, for the driver
 `clickhouse` (W32 and D174). The headings are the template of
 [DRIVER.md](DRIVER.md).

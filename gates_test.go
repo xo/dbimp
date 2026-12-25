@@ -437,8 +437,12 @@ func gateTargets(root string) []string {
 	return problems
 }
 
+// oldestLine is the line of a product document that names the oldest release
+// of each server on which the driver was tested. The site dbimp-site reads it.
+var oldestLine = regexp.MustCompile(`(?m)^Oldest release tested: .+\.$`)
+
 // gateDocument holds step 8: each driver has docs/<PRODUCT>.md with
-// every heading of the template.
+// every heading of the template and one line of the oldest release.
 func gateDocument(root string) []string {
 	headings := templateHeadings(root)
 	var problems []string
@@ -453,6 +457,9 @@ func gateDocument(root string) []string {
 			if !regexp.MustCompile(`(?m)^## ` + regexp.QuoteMeta(h) + `$`).Match(body) {
 				problems = append(problems, fmt.Sprintf("step 8: %s has no heading %q from the template", name, "## "+h))
 			}
+		}
+		if n := len(oldestLine.FindAll(body, -1)); n != 1 {
+			problems = append(problems, fmt.Sprintf("step 8: %s has %d lines that start with %q and end with a period, want 1", name, n, "Oldest release tested: "))
 		}
 	}
 	return problems

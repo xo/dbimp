@@ -1,5 +1,7 @@
 # Trino and Presto
 
+Oldest release tested: Trino 476 and Presto 0.299.
+
 This file holds what is known about Trino and Presto, for the driver `trino`
 (W31 and D173). The headings are the template of [DRIVER.md](DRIVER.md).
 

@@ -1,5 +1,7 @@
 # Azure Cosmos DB
 
+Oldest release tested: Cosmos DB emulator EN20260907. The hosted service names no release.
+
 This file holds what is known about Azure Cosmos DB over its REST API, for the
 driver `cosmos` (W36, D184 and D190). The first release that held the driver was
 `v0.17.0`, on 2026-10-11. The headings are the template of

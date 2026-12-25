@@ -1,5 +1,7 @@
 # Couchbase
 
+Oldest release tested: Couchbase 7.2.9.
+
 This file holds what is known about the Couchbase query service, for the
 first driver, `github.com/xo/dbimp/couchbase` (D23 and D26 in
 [decisions/](decisions/README.md)). W5 in [BACKLOG.md](BACKLOG.md) is the work, and it

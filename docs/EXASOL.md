@@ -1,5 +1,7 @@
 # Exasol
 
+Oldest release tested: Exasol 2026.2.0.
+
 This file holds what is known about Exasol over its WebSocket API, for the driver
 `exasol` (W44, D200 and D203 to D215). The headings are the template of [DRIVER.md](DRIVER.md). A fact is
 "recorded", with the name of its request in quotes, "measured", with how and when, or "not

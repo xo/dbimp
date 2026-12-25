@@ -1,5 +1,7 @@
 # Databricks
 
+Oldest release tested: none. The service is hosted, and it names no release.
+
 This file holds what is known about Databricks over its SQL Statement Execution API, for the
 driver `databricks` (W39, D188 and D193). The first release that held the driver was
 `v0.17.0`, on 2026-10-11. The headings are the template of

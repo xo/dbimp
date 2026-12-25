@@ -1,5 +1,7 @@
 # Neo4j
 
+Oldest release tested: Neo4j 5.26.31.
+
 This file holds what is known about the HTTP interface of Neo4j, for the
 third driver, `github.com/xo/dbimp/neo4j`. W9 in [BACKLOG.md](BACKLOG.md) is
 the work, and it follows [DRIVER.md](DRIVER.md). The headings are the

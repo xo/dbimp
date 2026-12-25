@@ -1,5 +1,7 @@
 # Apache Drill
 
+Oldest release tested: Drill 1.21.2.
+
 This document holds what is known about Apache Drill, for its driver (W26,
 D162 and D165). Steps 3 to 8a of [DRIVER.md](DRIVER.md) filled it, and steps
 10 to 17a finished it on 2026-10-07. The headings are the template of

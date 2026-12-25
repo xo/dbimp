@@ -1,5 +1,7 @@
 # Databend
 
+Oldest release tested: Databend 1.2.881. The key `encoding=arrow` needs 1.2.899 or later.
+
 This file holds what is known about the HTTP interface of Databend, for a
 driver that D73 places fourth after Neo4j. Its work item comes when its turn
 comes. The headings are the template of [DRIVER.md](DRIVER.md).

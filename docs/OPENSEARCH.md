@@ -1,5 +1,7 @@
 # OpenSearch
 
+Oldest release tested: OpenSearch 2.19.6.
+
 This file holds what is known about OpenSearch, for the driver `opensearch`
 (W29 and D162). The headings are the template of [DRIVER.md](DRIVER.md).
 

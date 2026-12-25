@@ -1,5 +1,7 @@
 # InfluxDB
 
+Oldest release tested: InfluxDB 1.11.8, 2.8.0 and 3.9.13.
+
 This file holds what is known about InfluxDB, for the driver that D73 names
 first after Neo4j. W11 in [BACKLOG.md](BACKLOG.md) is the work, and it
 follows [DRIVER.md](DRIVER.md). The headings are the template of that file.

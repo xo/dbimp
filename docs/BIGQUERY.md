@@ -1,5 +1,7 @@
 # Google BigQuery
 
+Oldest release tested: BigQuery emulator 0.8.1. The hosted service names no release.
+
 This file holds what is known about Google BigQuery over its REST API, for the
 driver `bigquery` (W35, D184 and D189). The first release that held the driver was
 `v0.17.0`, on 2026-10-11. The headings are the template of

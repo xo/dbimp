@@ -42,7 +42,7 @@ func writeTree(t *testing.T, files map[string]string) string {
 func completeDriver(t *testing.T) map[string]string {
 	t.Helper()
 	var doc strings.Builder
-	doc.WriteString("# Good\n\n")
+	doc.WriteString("# Good\n\nOldest release tested: Good 1.0.\n\n")
 	for _, h := range templateHeadings(".") {
 		fmt.Fprintf(&doc, "## %s\n\nText.\n\n", h)
 	}

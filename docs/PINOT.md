@@ -1,5 +1,7 @@
 # Apache Pinot
 
+Oldest release tested: Pinot 1.4.0.
+
 This file holds what is known about Apache Pinot, for the driver `pinot`,
 which D73 places sixth after Neo4j. Its work item is W19.
 The headings are the template of [DRIVER.md](DRIVER.md).

@@ -1,5 +1,7 @@
 # Apache Druid
 
+Oldest release tested: Druid 36.0.0.
+
 This file holds what is known about Apache Druid, for the driver `druid`
 (W25, D154 and D162). The headings are the template of
 [DRIVER.md](DRIVER.md).

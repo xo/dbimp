@@ -80,8 +80,8 @@ Exasol (D240). `v0.28.0` adds the writes of Elasticsearch, OpenSearch and Solr
 (W60 and D243), and fixes the build for 32-bit targets. `v0.29.0` adds the statement
 `"$document_key_paths"` of Cosmos DB (W61 and D244), and fixes its writes for a
 partition key on `/id` (W62). The workflow `release.yml` published it from the push
-of the tag. No work is in progress. The open item is W57, which the site
-`dbimp-site` asked for.
+of the tag. No work is in progress. W57 is done:
+each product document names the oldest release tested. No item is open.
 
 ## Waiting for a maintainer
 

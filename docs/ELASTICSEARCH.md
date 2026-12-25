@@ -1,5 +1,7 @@
 # Elasticsearch
 
+Oldest release tested: Elasticsearch 8.19.22.
+
 This file holds what is known about Elasticsearch, for the driver
 `elasticsearch` (W28 and D162). The headings are the template of
 [DRIVER.md](DRIVER.md).

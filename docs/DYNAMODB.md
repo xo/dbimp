@@ -1,5 +1,7 @@
 # Amazon DynamoDB
 
+Oldest release tested: DynamoDB Local 3.2.0. The hosted service names no release.
+
 This document holds what is known about Amazon DynamoDB, for its driver
 `dynamodb` (W30, D162 and D169). ScyllaDB Alternator speaks the API of
 DynamoDB. D162 named it a flavor, and D163 dropped it, because it runs no

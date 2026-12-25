@@ -1,5 +1,7 @@
 # libSQL
 
+Oldest release tested: libSQL server 0.24.33. The hosted service Turso names no release.
+
 This file holds what is known about libSQL and Turso, for the driver
 `libsql`, which D73 places eighth after Neo4j. Its work item is W23. The
 headings are the template of [DRIVER.md](DRIVER.md).

@@ -1,5 +1,7 @@
 # Google Cloud Spanner
 
+Oldest release tested: Spanner emulator 1.5.58. The hosted service names no release.
+
 This file holds what is known about Google Cloud Spanner over its REST API, for the
 driver `spanner` (W38, D185, D187 and D191). The first release that held the driver was
 `v0.17.0`, on 2026-10-11. The headings are the template of

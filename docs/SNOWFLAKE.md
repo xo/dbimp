@@ -1,5 +1,7 @@
 # Snowflake
 
+Oldest release tested: none. The service is hosted, and it names no release.
+
 This file holds what is known about Snowflake over its SQL REST API, for the
 driver `snowflake` (W34, D182 and D183). The first release that held the driver
 was `v0.16.0`. The headings are the template of

@@ -1,5 +1,7 @@
 # SurrealDB
 
+Oldest release tested: SurrealDB 2.7.0.
+
 This file holds what is known about the HTTP interface of SurrealDB, for the
 second driver, `github.com/xo/dbimp/surrealdb`. W8 in
 [BACKLOG.md](BACKLOG.md) is the work, and it follows

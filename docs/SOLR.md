@@ -1,5 +1,7 @@
 # Apache Solr
 
+Oldest release tested: Solr 9.9.0.
+
 This document holds what is known about Apache Solr, for its driver (W27,
 D162 and D166). Steps 3 to 8a of [DRIVER.md](DRIVER.md) filled it, and steps
 10 to 17a finished it on 2026-10-07. The headings are the template of

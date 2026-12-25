@@ -809,6 +809,11 @@ change:
 
 ## The template for a product document
 
+Below the title, the document has a line of its own that starts with
+`Oldest release tested: ` and names the oldest release of each server on which the
+driver was tested. It is not a promise that an older release fails. If the service
+is hosted only, the line says `none` and why. The site `dbimp-site` reads the line.
+
 Each heading below is a section of `docs/<PRODUCT>.md`. Mark every fact
 "measured", with the release and the date, or "not measured", with its
 source.

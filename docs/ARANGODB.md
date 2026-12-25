@@ -1,5 +1,7 @@
 # ArangoDB
 
+Oldest release tested: ArangoDB 3.12.12.
+
 This file holds what is known about the HTTP interface of ArangoDB, for the
 driver that D73 places after InfluxDB, now that D88 removed CrateDB from
 before it. W13 in [BACKLOG.md](BACKLOG.md) is the work. The headings are

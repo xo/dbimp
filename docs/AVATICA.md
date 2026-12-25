@@ -1,5 +1,7 @@
 # Avatica
 
+Oldest release tested: Avatica 1.28.0 and Phoenix Query Server 2.0-5.0.
+
 This file holds what is known about Apache Calcite Avatica, for the driver
 `avatica`, which D74 places ninth after Neo4j. Its work item is W24. The
 headings are the template of [DRIVER.md](DRIVER.md).

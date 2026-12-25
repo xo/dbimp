@@ -1,5 +1,7 @@
 # Tablestore
 
+Oldest release tested: none. The service is hosted, and it names no release.
+
 This file holds what is known about Alibaba Cloud Tablestore (OTS), for the driver `tablestore`
 (W48). The headings are the template of [DRIVER.md](DRIVER.md). A fact is "recorded", with the
 name of its request in quotes, or "not measured", with its source.

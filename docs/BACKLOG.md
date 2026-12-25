@@ -2230,7 +2230,7 @@ ports, so `dbmeta` must add HTTP entries before step 5.
 
 Status: released. The Thrift codec is `thrift.go`, the recorder is `dbimptest/cmd/record/thrift.go`, and the recordings of four releases are in `testdata/hive/`. A maintainer accepted the type mapping and the DSN on 2026-11-09 (D234) and the other items of step 9 (D235). The driver in `hive/`, its tests and the recordings are staged. The integration tests passed on `hive-4.2.1` and `impala-4.5.3` on 2026-11-09. Released in `v0.26.0`. `v0.26.1` makes Hive name a column as the statement writes it (D237).
 
-## W57. Name the minimum release of each server in the product documents
+## W57. Name the minimum release of each server in the product documents. Done.
 
 The site `dbimp-site` asked for it on 2026-12-14 (its item W3). The documents of the drivers and the list of `dbrun`
 do not agree on the oldest release that each driver supports, so no page of the site states one. Add the minimum
@@ -2281,8 +2281,9 @@ What the list shows:
 - `dbrun` no longer starts the oldest tested release of ClickHouse, Druid, InfluxDB 2, InfluxDB 3, Avatica and Pinot. When
   CI moves to a newer commit of `dbmeta`, it stops testing them.
 
-Open: a maintainer must decide what "minimum" means. Then each document gets a line in one fixed form, which the site
-reads.
+Step 2 is done: a maintainer decided on 2026-12-25 that a document names the oldest release tested, and not a minimum.
+Each product document has the line `Oldest release tested: ...` below its title, and `TestEveryDriverHasItsDocument` holds
+it. The site can show the line after the next release of this module.
 
 ## W58. Say what each option does in the package comments. Done.
 

@@ -1,5 +1,7 @@
 # Amazon Athena
 
+Oldest release tested: none. The service is hosted, and it names no release.
+
 This file holds what is known about Amazon Athena over its JSON API, for the
 driver `athena` (W37, D184 and D192). The first release that held the driver was
 `v0.17.0`, on 2026-10-11. The headings are the template of
