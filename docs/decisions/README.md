@@ -264,3 +264,4 @@ D72 moved the decisions here from `docs/PLAN.md`. Work items are in
 | [D241](D241-databend-reads-arrow-with-the-key-encoding.md) | Databend reads Arrow with the key encoding | Decided on 2026-12-16 |
 | [D242](D242-sql-write-statements-for-cosmos-db-through-a-parser-in-the-root-package.md) | SQL write statements for Cosmos DB, through a parser in the root package | Decided on 2026-12-16. Amends D190 |
 | [D243](D243-sql-write-statements-for-elasticsearch-opensearch-and-solr.md) | SQL write statements for Elasticsearch, OpenSearch and Solr | Decided on 2026-12-25. Amends D163 and D242 |
+| [D244](D244-a-catalog-statement-for-the-key-of-a-document-in-cosmos-db.md) | A catalog statement for the key of a document in Cosmos DB | Decided on 2026-12-25 |

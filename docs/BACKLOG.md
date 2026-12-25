@@ -2268,3 +2268,19 @@ released in `v0.28.0`, and a maintainer confirmed D243 on 2026-12-25.
 - Not done: `document`, `literal` and `rowError` are near copies in `cosmos`, `elasticsearch`, `opensearch` and `solr`.
   Move them into the root package if a maintainer wants it.
 - Open: `dbtpl` must move to `v0.28.0`. `usql` and `dbmeta` use `v0.28.0`. `dbtpl` uses `v0.26.2` (read on 2026-12-25).
+
+## W61. Add a catalog statement for the key of a document in the Cosmos DB driver.
+
+`dbmeta` asked for it on 2026-12-25, because `dbtpl` needs the `id` and the paths of the partition key to write a
+document. The design is in D244, which a maintainer confirmed the same day.
+
+- Done: the statement `"$document_key_paths"`, its tests and its columns in [COSMOS.md](COSMOS.md). The integration test
+  passed on the emulator `cosmos-EN20261123`.
+- Open: a release, and a message to `dbmeta` with the tag and the columns.
+
+## W62. Let UPDATE and DELETE find the partition key when it is on /id in the Cosmos DB driver.
+
+Measured on 2026-12-25 with a fake server: if the partition key of a container is `/id`, `DELETE FROM c WHERE id = 'a'` and
+`UPDATE c SET n = 1 WHERE id = 'a'` fail with "the statement has no value for id". The statement has the value, but
+`target` in `cosmos/write.go` takes `id` out of the conditions before it looks for the key. `INSERT` works. Until the fix,
+a caller must name the key with `WithPartitionKey`. Add a test for the three statements on such a container.

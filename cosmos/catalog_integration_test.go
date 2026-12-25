@@ -186,6 +186,14 @@ func TestIntegrationCatalog(t *testing.T) {
 		if len(rows) != 3 || rows[1]["path"] != "/b" || rows[1]["position"] != int64(1) || rows[2]["key_position"] != int64(1) {
 			t.Errorf("the paths of the unique keys are %v, want /a and /b of the first key and /c of the second", rows)
 		}
+		_, rows = catalog(t, db, `SELECT * FROM "$document_key_paths" `+where)
+		if len(rows) != 6 {
+			t.Errorf("the paths of the keys are %v, want two for each of three containers", rows)
+		}
+		_, rows = catalog(t, db, stmt("$document_key_paths"))
+		if len(rows) != 2 || rows[0]["path"] != "/id" || rows[0]["document_id"] != true || rows[1]["path"] != "/pk" || rows[1]["partition_key_position"] != int64(0) || rows[1]["partition_key_kind"] != "Hash" {
+			t.Errorf("the paths of the key are %v, want /id and /pk", rows)
+		}
 		_, rows = catalog(t, db, stmt("$partition_key_ranges"))
 		if len(rows) < 1 || rows[0]["id"] == nil || rows[0]["max_exclusive"] == nil || rows[0]["status"] != "online" {
 			t.Errorf("the ranges are %v, want at least one online", rows)

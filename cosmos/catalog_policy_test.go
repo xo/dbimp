@@ -107,6 +107,60 @@ func TestCatalogUniqueKeys(t *testing.T) {
 	}
 }
 
+// TestCatalogDocumentKeyPaths holds the paths that identify a document. The
+// containers of the first server are written by hand, in the shape of the
+// recorded ones.
+func TestCatalogDocumentKeyPaths(t *testing.T) {
+	t.Parallel()
+	path := func(coll, path string, id bool, position, kind any) map[string]any {
+		return map[string]any{
+			"database": "d", "container": coll, "path": path, "document_id": id,
+			"partition_key_position": position, "partition_key_kind": kind,
+		}
+	}
+	db := catalogFake(t, map[string]string{
+		"/dbs/d/colls": `{"DocumentCollections":[
+			{"id":"w","partitionKey":{"paths":["/pk"],"kind":"Hash"}},
+			{"id":"hier","partitionKey":{"paths":["/tenant","/user"],"kind":"MultiHash","version":2}},
+			{"id":"nest","partitionKey":{"paths":["/address/city"],"kind":"Hash"}},
+			{"id":"self","partitionKey":{"paths":["/id"],"kind":"Hash"}},
+			{"id":"both","partitionKey":{"paths":["/tenant","/id"],"kind":"MultiHash","version":2}},
+			{"id":"none"}]}`,
+		"/dbs/d/colls/w": `{"id":"w","partitionKey":{"paths":["/pk"],"kind":"Hash"}}`,
+	})
+	want := []map[string]any{
+		path("w", "/id", true, nil, nil), path("w", "/pk", false, int64(0), "Hash"),
+		path("hier", "/id", true, nil, nil), path("hier", "/tenant", false, int64(0), "MultiHash"), path("hier", "/user", false, int64(1), "MultiHash"),
+		path("nest", "/id", true, nil, nil), path("nest", "/address/city", false, int64(0), "Hash"),
+		path("self", "/id", true, int64(0), "Hash"),
+		path("both", "/id", true, int64(1), "MultiHash"), path("both", "/tenant", false, int64(0), "MultiHash"),
+		path("none", "/id", true, nil, nil),
+	}
+	cols, rows := catalog(t, db, `SELECT * FROM "$document_key_paths" WHERE database = 'd'`)
+	if !reflect.DeepEqual(cols, []string{"database", "container", "path", "document_id", "partition_key_position", "partition_key_kind"}) {
+		t.Errorf("the columns are %q", cols)
+	}
+	if !reflect.DeepEqual(rows, want) {
+		t.Errorf("the paths are %v, want %v", rows, want)
+	}
+	if _, rows = catalog(t, db, `SELECT * FROM "$document_key_paths" WHERE database = 'd' AND container = 'w'`); !reflect.DeepEqual(rows, want[:2]) {
+		t.Errorf("the paths of w are %v, want %v", rows, want[:2])
+	}
+	// Each server answers the list with one request, and each of its containers
+	// has the partition key /pk (recorded).
+	forEachServer(t, func(t *testing.T, _ string, db *sql.DB) {
+		t.Helper()
+		_, rows := catalog(t, db, `SELECT * FROM "$document_key_paths" WHERE database = 'dbimp_it'`)
+		got := map[any][]any{}
+		for _, r := range rows {
+			got[r["container"]] = append(got[r["container"]], r["path"])
+		}
+		if !reflect.DeepEqual(got["kv"], []any{"/id", "/pk"}) {
+			t.Errorf("the paths of kv are %v, want /id and /pk", got["kv"])
+		}
+	})
+}
+
 // TestCatalogRoutines holds the stored procedures and the functions in one set
 // of rows. The first has the shape that the creation of a stored procedure
 // recorded (the body, the rid, the etag and the _ts).

@@ -97,7 +97,7 @@ which is which.
   driver sends a query as it is, does not plan or merge a query across
   partitions, and returns the HTTP 400 of the gateway. The caller names the
   partition key. The facts are under The cross partition query.
-- Catalog statements. Decided, D190 item 17 and D201: the driver answers fourteen read-only
+- Catalog statements. Decided, D190 item 17 and D201: the driver answers sixteen read-only
   statements, one flat set of rows for each, through `QueryContext`, as a `SELECT`
   against a reserved name such as `"$containers"`. They are for `dbmeta`, which
   needs the partition key, the policies and the throughput of a container. See
@@ -1165,7 +1165,7 @@ The grammar is one form:
 
     SELECT * FROM "$containers" WHERE database = 'db' AND container = 'c'
 
-- The name after `FROM` is one of the fourteen reserved names below, in double quotes
+- The name after `FROM` is one of the sixteen reserved names below, in double quotes
   or bare. The list after `SELECT` is `*`. A statement with another list, with a
   reserved name, is an error that says so. A statement with any other name is not
   a catalog statement, and it goes to the container as a query, as before.
@@ -1353,6 +1353,17 @@ The grammar is one form:
 | `position` | `int64` | the position of the path inside its key, from 0 |
 | `path` | `string` | the path |
 
+`SELECT * FROM "$document_key_paths" WHERE database = '...' [AND container = '...']`
+
+| Column | Type | Source |
+| --- | --- | --- |
+| `database` | `string` | the WHERE |
+| `container` | `string` | id of the container |
+| `path` | `string` | /id, or the path in partitionKey.paths, such as /pk or /address/city |
+| `document_id` | `bool` | true for the path /id, which every document has |
+| `partition_key_position` | `int64` | the position of the path in partitionKey.paths, from 0, and nil for a path that is not in the partition key |
+| `partition_key_kind` | `string` | partitionKey.kind, such as Hash or MultiHash, and nil for a path that is not in the partition key |
+
 `SELECT * FROM "$routines" WHERE database = '...' AND container = '...'`
 
 | Column | Type | Source |
@@ -1413,6 +1424,17 @@ Decided, D201. Five statements follow the same grammar, and they are in the tabl
   container, and a split of a partition. The tests use the shapes that Microsoft
   documents, and the integration test reads them on the emulator and on the hosted
   account.
+
+Decided, D244. `"$document_key_paths"` gives the paths that identify a document:
+
+- The first row of a container is `/id`, which every document has. The paths of the
+  partition key follow. If the partition key is on `/id`, one row is both.
+- With no container in the `WHERE`, the statement lists every container of the
+  database. It sends the same requests as `"$containers"`.
+- The column `path` is the text that the service holds. The driver does not
+  write every path that this statement lists. `INSERT`, `UPDATE` and `DELETE`
+  read the key from the statement for one path of one name only (D242). A
+  nested path, such as `/address/city`, needs `WithPartitionKey`.
 
 What the recordings show, and what they do not:
 
@@ -1825,7 +1847,7 @@ The differences that a caller sees:
 | Cancel | The request carries the context, and `net/http` stops it when the context ends (D36 and D42) | The same. The rows keep the context for the request of each later page (D190 item 12 and D194 item 2) |
 | Errors | `*ResponseError`, with the HTTP status, the status of the body, and a list of `Error{Code, Msg}` | `*Error{HTTPStatus, SubStatus, Code, Message, RetryAfter}`, which unwraps to `*dbimp.StatusError` |
 | Authentication | Basic | A signature of the master key, written in the package with the standard library. The driver follows no redirect, so the signature goes to the host of the DSN only (D190 item 12) |
-| Catalog | None in the driver | Fourteen read-only statements, as a `SELECT` against `"$databases"`, `"$containers"`, `"$stored_procedures"`, `"$triggers"`, `"$functions"`, `"$offers"`, `"$users"`, `"$permissions"`, `"$account"`, `"$index_paths"`, `"$unique_keys"`, `"$unique_key_paths"`, `"$routines"`, `"$partition_key_ranges"` and `"$session"`, each with its own columns (D190 item 17, D201 and Catalog statements) |
+| Catalog | None in the driver | Sixteen read-only statements, as a `SELECT` against `"$databases"`, `"$containers"`, `"$stored_procedures"`, `"$triggers"`, `"$functions"`, `"$offers"`, `"$users"`, `"$permissions"`, `"$account"`, `"$index_paths"`, `"$unique_keys"`, `"$unique_key_paths"`, `"$document_key_paths"`, `"$routines"`, `"$partition_key_ranges"` and `"$session"`, each with its own columns (D190 item 17, D201, D244 and Catalog statements) |
 | Other exports | The `With` options and `Option` | The `With` options and `Option`, `Error`, `Config`, `ParseDSN` and `NewConnector` |
 
 The differences that a caller sees:

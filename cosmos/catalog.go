@@ -202,6 +202,20 @@ func catalogs() []catalog {
 			fetch: fetchUniqueKeyPaths,
 		},
 		{
+			Name:   "$document_key_paths",
+			Needs:  []string{"database"},
+			Allows: []string{"container"},
+			Columns: []column{
+				{"database", "string", "the WHERE"},
+				{"container", "string", "id of the container"},
+				{"path", "string", "/id, or the path in partitionKey.paths, such as /pk or /address/city"},
+				{"document_id", "bool", "true for the path /id, which every document has"},
+				{"partition_key_position", "int64", "the position of the path in partitionKey.paths, from 0, and nil for a path that is not in the partition key"},
+				{"partition_key_kind", "string", "partitionKey.kind, such as Hash or MultiHash, and nil for a path that is not in the partition key"},
+			},
+			fetch: fetchDocumentKeyPaths,
+		},
+		{
 			Name:  "$routines",
 			Needs: []string{"database", "container"},
 			Columns: []column{
@@ -821,14 +835,7 @@ func containerRow(db string, d map[string]any) []any {
 
 func fetchContainers(ctx context.Context, c *Connector, w map[string]string) ([][]any, error) {
 	db := w["database"]
-	if name := w["container"]; name != "" {
-		d, err := c.resource(ctx, collURL(db, name))
-		if err != nil {
-			return nil, err
-		}
-		return [][]any{containerRow(db, d)}, nil
-	}
-	list, err := c.list(ctx, dbURL(db)+"/colls", "DocumentCollections")
+	list, err := c.containers(ctx, db, w["container"])
 	if err != nil {
 		return nil, err
 	}
@@ -837,6 +844,19 @@ func fetchContainers(ctx context.Context, c *Connector, w map[string]string) ([]
 		rows[i] = containerRow(db, d)
 	}
 	return rows, nil
+}
+
+// containers returns the definition of the container that name names, or of
+// every container of the database when name is empty.
+func (c *Connector) containers(ctx context.Context, db, name string) ([]map[string]any, error) {
+	if name == "" {
+		return c.list(ctx, dbURL(db)+"/colls", "DocumentCollections")
+	}
+	d, err := c.resource(ctx, collURL(db, name))
+	if err != nil {
+		return nil, err
+	}
+	return []map[string]any{d}, nil
 }
 
 // fetchScripts returns the fetch function of the stored procedures, the triggers

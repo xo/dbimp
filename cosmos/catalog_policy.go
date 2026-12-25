@@ -8,9 +8,9 @@ import (
 	"time"
 )
 
-// The catalog statements of D201: the paths of the indexing policy, the unique
-// keys, the routines, the ranges of the partition keys and the session. They
-// follow the form of the statements in catalog.go.
+// The catalog statements of D201 and D244: the paths of the indexing policy, the unique
+// keys, the paths that identify a document, the routines, the ranges of the
+// partition keys and the session. They follow the form of the statements in catalog.go.
 
 // indexPathColumns are the columns of $index_paths, one row for each path of
 // one entry of the indexing policy.
@@ -125,6 +125,32 @@ func fetchUniqueKeyPaths(ctx context.Context, c *Connector, w map[string]string)
 		paths, _ := at(k, "paths").([]any)
 		for j, p := range paths {
 			rows = append(rows, []any{db, coll, int64(i), int64(j), str(p)})
+		}
+	}
+	return rows, nil
+}
+
+// fetchDocumentKeyPaths returns the paths that identify a document of a
+// container (D244): /id, and then each path of the partition key. A partition
+// key on /id gives one row, which is both.
+func fetchDocumentKeyPaths(ctx context.Context, c *Connector, w map[string]string) ([][]any, error) {
+	db := w["database"]
+	list, err := c.containers(ctx, db, w["container"])
+	if err != nil {
+		return nil, err
+	}
+	rows := [][]any{}
+	for _, d := range list {
+		coll, kind := str(d["id"]), str(at(d, "partitionKey", "kind"))
+		id := []any{db, coll, "/id", true, nil, nil}
+		rows = append(rows, id)
+		paths, _ := at(d, "partitionKey", "paths").([]any)
+		for i, p := range paths {
+			if p == "/id" {
+				id[4], id[5] = int64(i), kind
+				continue
+			}
+			rows = append(rows, []any{db, coll, str(p), false, int64(i), kind})
 		}
 	}
 	return rows, nil

@@ -51,7 +51,7 @@ func TestTheCatalogsAreComplete(t *testing.T) {
 		}
 		seen[c.Name] = true
 	}
-	for _, name := range []string{"$databases", "$containers", "$stored_procedures", "$triggers", "$functions", "$offers", "$users", "$permissions", "$account", "$index_paths", "$unique_keys", "$unique_key_paths", "$routines", "$partition_key_ranges", "$session"} {
+	for _, name := range []string{"$databases", "$containers", "$stored_procedures", "$triggers", "$functions", "$offers", "$users", "$permissions", "$account", "$index_paths", "$unique_keys", "$unique_key_paths", "$document_key_paths", "$routines", "$partition_key_ranges", "$session"} {
 		if !seen[name] {
 			t.Errorf("the catalog %s is missing (D190 item 17)", name)
 		}
