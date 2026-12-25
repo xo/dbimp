@@ -599,8 +599,8 @@ release that `dbrun` lists now).
   "the ordinary user"). The `Error` holds the status as for any request.
 - The tests are `write_test.go`, which replays the recording, and `TestIntegrationWrite`, which skips when
   `ELASTICSEARCH_DSN` is empty. A recorded exchange of a release that `dbrun` no longer starts is not recorded
-  again. 8.19.22, 9.4.6 and 9.5.3 were not measured for writes, because `dbrun` lists `elasticsearch-9.5.7`
-  only, so a maintainer must run the integration test on each release that it lists later.
+  again. The recording of the writes is from 9.5.7. `TestIntegrationWrite` also passed on 8.19.22, 9.4.6 and 9.5.3
+  in the workflow (2026-12-25).
 
 ## Principals
 

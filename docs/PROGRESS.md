@@ -87,7 +87,5 @@ of the tag. No work is in progress. The open item is W57, which the site
 
 - The next target. The usql drivers that this repository does not cover have a
   binary wire protocol (Thrift, gRPC or their own), or are embedded.
-- A MaxCompute account. The hosted project is deleted, so the integration tests
-  of `maxcompute` skip until a person supplies a new one.
 - The rqlite rule for a refused credential: it matches every HTTP 401, because
   the server sends the same 401 for a missing permission (RQLITE.md).

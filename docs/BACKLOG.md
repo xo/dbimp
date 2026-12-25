@@ -2126,6 +2126,8 @@ code copied from the SDK.
 
 Status: released in `v0.21.0`. The driver, its tests, MAXCOMPUTE.md and D218 to D221 are in. The
 integration tests passed live on the project `dbimp` on 2026-10-29. D220 and D221 are `Decided`.
+The hosted project is deleted. A maintainer decided on 2026-12-25 not to make another account, so the
+integration tests of `maxcompute` stay skipped, and the replay tests cover the driver.
 
 ## W48. Write the Tablestore driver. Done.
 
@@ -2234,6 +2236,53 @@ The site `dbimp-site` asked for it on 2026-12-14 (its item W3). The documents of
 do not agree on the oldest release that each driver supports, so no page of the site states one. Add the minimum
 release to each `docs/<PRODUCT>.md`, with the evidence for it (a recorded exchange or a measurement), and make the
 documents and the releases that `dbrun` starts agree. The site reads the figure from the document.
+
+Step 1 is done: this list, read on 2026-12-25 from the manifests in `testdata/`, the jobs of the workflow and `dbrun list`.
+"CI" means that the integration tests passed on that release in the workflow of 2026-12-25, which pins an older commit of
+`dbmeta`. "Recorded" means that `testdata/` holds its answers.
+
+| Driver | Server | Oldest release tested | Evidence | Oldest in `dbrun` now | Limit |
+| --- | --- | --- | --- | --- | --- |
+| `arangodb` | ArangoDB | 3.12.12 | CI, recorded | 3.12.14 |  |
+| `avatica` | Avatica | 1.28.0 | CI, recorded | 1.29.0 |  |
+| `avatica` | Phoenix | 2.0-5.0 | CI, recorded | 2.0-5.0 |  |
+| `clickhouse` | ClickHouse | 25.3 | CI, recorded | 25.8 |  |
+| `couchbase` | Couchbase | 7.2.9 | CI, recorded | 7.2.9 |  |
+| `databend` | Databend | 1.2.881 | CI, recorded | 1.2.881 | `encoding=arrow` needs 1.2.899 |
+| `drill` | Drill | 1.21.2 | CI, recorded | 1.21.2 |  |
+| `druid` | Druid | 36.0.0 | Recorded. CI starts at 37.0.0 | 37.0.0 |  |
+| `dynamodb` | DynamoDB Local | 3.2.0 | CI, recorded | 3.2.0 |  |
+| `elasticsearch` | Elasticsearch | 8.19.22 | CI, recorded. Writes: CI only | 8.19.26 |  |
+| `exasol` | Exasol | 2026.2.0 | CI, recorded | 2025.2.1, which was not run | `protocol=5` needs 8.32.0, by its documents |
+| `hive` | Hive | 4.0.1 | Recorded, not in CI | 4.0.1 |  |
+| `hive` | Impala | 4.4.1 | Recorded, not in CI | 4.4.1 |  |
+| `influxdb` | InfluxDB 1 | 1.11.8 | CI, recorded | 1.11.8 |  |
+| `influxdb` | InfluxDB 2 | 2.8.0 | CI, recorded | 2.9.1 |  |
+| `influxdb` | InfluxDB 3 | 3.9.13 | Recorded. CI starts at 3.10.6 | 3.10.6 |  |
+| `libsql` | libSQL server | 0.24.33 | CI, recorded | 0.24.33 |  |
+| `neo4j` | Neo4j | 5.26.31 | CI, recorded | 5.26.35 |  |
+| `opensearch` | OpenSearch | 2.19.6 | CI, recorded. Writes: CI only | 2.19.8 |  |
+| `pinot` | Pinot | 1.4.0 | CI, recorded | 1.5.1 |  |
+| `rqlite` | rqlite | 9.4.5 | CI, recorded | 9.4.5 |  |
+| `solr` | Solr | 9.9.0 | CI, recorded | 9.9.0 |  |
+| `surrealdb` | SurrealDB | 2.7.0 | CI, recorded | 2.7.0 |  |
+| `trino` | Trino | 476 | CI, recorded | 476 |  |
+| `trino` | Presto | 0.299 | CI, recorded | 0.299 |  |
+| `bigquery` | BigQuery emulator | 0.8.1 | CI, recorded | 0.8.1 | 0.7.2 is recorded, and D189 does not support it |
+| `cosmos` | Cosmos DB emulator | EN20260907 | CI, recorded | EN20261123 |  |
+| `spanner` | Spanner emulator | 1.5.58 | CI, recorded | 1.5.61 |  |
+
+What the list shows:
+
+- No release older than the third column was tested, except BigQuery 0.7.2. So the column is the oldest release that is
+  known to work, and not the release below which a driver fails.
+- `athena`, `databricks`, `maxcompute`, `snowflake` and `tablestore` serve a hosted service only, which has no release to
+  name. The same holds for the hosted side of `bigquery`, `cosmos`, `dynamodb` and `spanner`.
+- `dbrun` no longer starts the oldest tested release of ClickHouse, Druid, InfluxDB 2, InfluxDB 3, Avatica and Pinot. When
+  CI moves to a newer commit of `dbmeta`, it stops testing them.
+
+Open: a maintainer must decide what "minimum" means. Then each document gets a line in one fixed form, which the site
+reads.
 
 ## W58. Say what each option does in the package comments. Done.
 
